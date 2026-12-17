@@ -13,7 +13,7 @@ on:
 permissions: { contents: read }
 jobs:
   ipa:
-    runs-on: macos-latest
+    runs-on: macos-15-intel   # на arm64 (macos-latest) у GitHub в декабре 2026 не хватает машин
     timeout-minutes: 60
     defaults: { run: { working-directory: ios } }
     env:
@@ -37,7 +37,9 @@ jobs:
         if: steps.core.outputs.cache-hit != 'true'
         run: ./build-core.sh
       - name: Проект Xcode
-        run: brew install xcodegen && xcodegen
+        run: |
+          ls -d /Applications/Xcode_*.app; xcodebuild -version
+          brew install xcodegen && xcodegen
       - name: IPA без подписи
         if: env.METHOD == 'unsigned'
         run: |
