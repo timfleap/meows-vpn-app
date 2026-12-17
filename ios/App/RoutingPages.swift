@@ -147,7 +147,7 @@ struct ProfilesPage: View {
     }
 
     private func row<M: View>(key: String, _ title: String, _ desc: String, _ chips: [(String, Bool)], _ sel: String, @ViewBuilder menu: () -> M) -> some View {
-        let on = key == sel, busy = vm.applying == Pref.routeProfile
+        let on = key == sel, busy = vm.applying == Pref.routeProfile, items = menu()
         return Cell {
             Button { if !busy && !on { vm.prefs.set(key, Pref.routeProfile); vm.applyRoute() } } label: {
                 HStack(spacing: 16) {
@@ -164,7 +164,7 @@ struct ProfilesPage: View {
                 }
             }
             .buttonStyle(.plain)
-            Menu { menu() } label: { Image(systemName: "ellipsis").rotationEffect(.degrees(90)).frame(width: 36, height: 44) }.foregroundStyle(t.onSurfaceVariant).accessibilityLabel(tr("Действия"))
+            Menu { items } label: { Image(systemName: "ellipsis").rotationEffect(.degrees(90)).frame(width: 36, height: 44) }.foregroundStyle(t.onSurfaceVariant).accessibilityLabel(tr("Действия"))
         }
     }
 }
