@@ -148,7 +148,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     // MARK: сеть и обход
 
-    private func pathChanged(_ p: NWPath) {
+    private func pathChanged(_ p: Network.NWPath) {
         online = p.status == .satisfied
         let k: NetKind = !online ? .none : p.usesInterfaceType(.wifi) || p.usesInterfaceType(.wiredEthernet) ? .wifi : p.usesInterfaceType(.cellular) ? .cell : .none
         Prefs.shared.set(k.rawValue, "net")

@@ -43,7 +43,7 @@ jobs:
       - name: IPA без подписи
         if: env.METHOD == 'unsigned'
         run: |
-          xcodebuild archive -project Meows.xcodeproj -scheme Meows -configuration Release -destination 'generic/platform=iOS' \
+          xcodebuild archive -quiet -project Meows.xcodeproj -scheme Meows -configuration Release -destination 'generic/platform=iOS' \
             -archivePath build/Meows.xcarchive CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" MEOWS_CRYPT_KEY="$CRYPT"
           mkdir -p build/out/Payload
           cp -R build/Meows.xcarchive/Products/Applications/Meows.app build/out/Payload/
@@ -55,7 +55,7 @@ jobs:
           [ -n "$TEAM" ] && [ -n "$KEY_ID" ] && [ -n "$ISSUER" ] && [ -n "$P8" ] || { echo "::error::Добавьте секреты APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8"; exit 1; }
           KEY="$RUNNER_TEMP/AuthKey.p8"; printf '%s' "$P8" > "$KEY"; trap 'rm -f "$KEY"' EXIT
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
-          xcodebuild archive -project Meows.xcodeproj -scheme Meows -configuration Release -destination 'generic/platform=iOS' \
+          xcodebuild archive -quiet -project Meows.xcodeproj -scheme Meows -configuration Release -destination 'generic/platform=iOS' \
             -archivePath build/Meows.xcarchive DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" MEOWS_CRYPT_KEY="$CRYPT" "${AUTH[@]}"
           cat > build/export.plist <<P
           <?xml version="1.0" encoding="UTF-8"?>
