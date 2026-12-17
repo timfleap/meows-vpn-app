@@ -1,0 +1,8 @@
+.build/
+Frameworks/
+*.xcodeproj/
+App/Info.plist
+Tunnel/Info.plist
+Widget/Info.plist
+*.entitlements
+build/

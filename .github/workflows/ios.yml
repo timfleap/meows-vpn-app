@@ -1,0 +1,65 @@
+# Сборка IPA на Mac от GitHub. Запуск: Actions → «iOS IPA» → Run workflow.
+name: iOS IPA
+on:
+  push:
+    branches: [ios]           # отправка в ветку ios собирает IPA без подписи
+  workflow_dispatch:
+    inputs:
+      method:
+        description: "Что собрать"
+        type: choice
+        default: unsigned
+        options: [unsigned, release-testing, app-store-connect]
+permissions: { contents: read }
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults: { run: { working-directory: ios } }
+    env:
+      METHOD: ${{ inputs.method || 'unsigned' }}
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+      CRYPT: ${{ secrets.MEOWS_CRYPT_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.27.x", cache: false }
+      - name: Тесты общей логики
+        run: ./Tools/test.sh
+      - uses: actions/cache@v4
+        id: core
+        with:
+          path: ios/Frameworks
+          key: core-${{ hashFiles('core/*.go', 'ios/CoreBridge/*.go', 'ios/build-core.sh') }}
+      - name: Ядро Xray
+        if: steps.core.outputs.cache-hit != 'true'
+        run: ./build-core.sh
+      - name: Проект Xcode
+        run: brew install xcodegen && xcodegen
+      - name: IPA без подписи
+        if: env.METHOD == 'unsigned'
+        run: |
+          xcodebuild archive -project Meows.xcodeproj -scheme Meows -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath build/Meows.xcarchive CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" MEOWS_CRYPT_KEY="$CRYPT"
+          mkdir -p build/out/Payload
+          cp -R build/Meows.xcarchive/Products/Applications/Meows.app build/out/Payload/
+          (cd build/out && zip -qry ../Meows-unsigned.ipa Payload)
+      - name: IPA с подписью
+        if: env.METHOD != 'unsigned'
+        env: { P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: |
+          [ -n "$TEAM" ] && [ -n "$KEY_ID" ] && [ -n "$ISSUER" ] && [ -n "$P8" ] || { echo "::error::Добавьте секреты APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8"; exit 1; }
+          KEY="$RUNNER_TEMP/AuthKey.p8"; printf '%s' "$P8" > "$KEY"; trap 'rm -f "$KEY"' EXIT
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild archive -project Meows.xcodeproj -scheme Meows -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath build/Meows.xcarchive DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" MEOWS_CRYPT_KEY="$CRYPT" "${AUTH[@]}"
+          cat > build/export.plist <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict><key>method</key><string>$METHOD</string><key>teamID</key><string>$TEAM</string><key>signingStyle</key><string>automatic</string><key>destination</key><string>export</string></dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath build/Meows.xcarchive -exportPath build/export -exportOptionsPlist build/export.plist "${AUTH[@]}"
+          cp build/export/*.ipa "build/Meows-$METHOD.ipa"
+      - uses: actions/upload-artifact@v4
+        with: { name: "Meows-${{ inputs.method || 'unsigned' }}", path: ios/build/*.ipa, if-no-files-found: error }

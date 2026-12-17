@@ -1,0 +1,7 @@
+// Единственное место с идентификаторами. Если публикуете под своим аккаунтом Apple — поменяйте MEOWS_ID на свой.
+MEOWS_ID = app.meows.vpn
+MEOWS_GROUP = group.$(MEOWS_ID)
+MARKETING_VERSION = 1.14.0
+CURRENT_PROJECT_VERSION = 1
+// Ключ зашифрованных ссылок meows://crypt/ (тот же, что CRYPT_KEY у Android: PKCS#8 в base64). Передаётся при сборке, в репозиторий не кладём.
+MEOWS_CRYPT_KEY =
