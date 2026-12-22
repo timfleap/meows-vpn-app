@@ -7,6 +7,7 @@
 |---|---|
 | `01-fish-2d/` | «Кот и рыбки», 15 с, 2D-анимация кодом (SVG → кадры в Chromium → ffmpeg) |
 | `02-fish-ai/` | Тот же сюжет, гибрид: клип Wan 2.2 (`src/wake.mp4`), арт кота в капюшоне и вставки из `01-fish-2d` |
+| `03-last-message/` | «Последнее сообщение», 52 с: взрыв в Галифаксе 1917 года, 3D на three.js, стиль `style-bible.md` |
 
 ## Собрать `01-fish-2d`
 Нужны Node с Playwright, Python с `torch` и `numpy`, ffmpeg и модель голоса `https://models.silero.ai/models/tts/ru/v4_ru.pt`.

@@ -1,0 +1,34 @@
+// Всё плоское поверх 3D: субтитры, метки, телеграмма, титр, виньетка, зерно.
+import { clamp, ease, lerp, rng } from './kit.js';
+const W = 1080, H = 1920, COL = { y: '#ffcf3f', r: '#ff3b3b', b: '#7fd0ff', g: '#66e08a', w: '#fff3dc' };
+const pop = t => { const k = clamp(t / .22) - 1; return 1 + 2.7 * k * k * k + 1.7 * k * k; };
+function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+export function plate(g, x, y, text, c = 'w', t = 1, size = 38) {
+  if (t <= 0) return; const k = pop(t); g.save(); g.translate(x, y); g.scale(k, k); g.globalAlpha = clamp(t / .1); g.font = `900 ${size}px MB`; const w = g.measureText(text).width + size * 1.1, h = size * 1.62;
+  g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 18; g.fillStyle = 'rgba(16,17,25,.92)'; rr(g, -w / 2, -h / 2, w, h, 10); g.fill(); g.shadowBlur = 0; g.strokeStyle = COL[c]; g.lineWidth = 4; g.stroke(); g.fillStyle = '#fff3dc'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, 3); g.restore();
+}
+export function label(g, p, text, c, t) { if (p.z > 1) return; g.save(); g.globalAlpha = clamp(t / .1); g.strokeStyle = COL[c]; g.lineWidth = 4; const k = clamp(t / .2); if (t > 0) { g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x, p.y - 58 * k); g.stroke(); g.fillStyle = COL[c]; g.beginPath(); g.arc(p.x, p.y, 9 * k, 0, 7); g.fill(); } g.restore(); plate(g, clamp(p.x, 190, W - 190), p.y - 88, text, c, t); }
+export function big(g, [text, t, c = 'w', sub, y = 330]) { if (t <= 0) return; if (!sub) return plate(g, W / 2, y, text, c, t, 58); plate(g, W / 2, 470, sub, c, t - .12, 46); const k = pop(t); g.save(); g.translate(W / 2, 330); g.scale(k, k); g.globalAlpha = clamp(t / .1); g.font = '900 170px MB'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 26; g.fillStyle = '#fff3dc'; g.fillText(text, 0, 0); g.restore(); }
+function parse(s) { const out = []; let st = 'w'; for (const part of s.split(/([*!])/)) { if (part === '*') st = st === 'y' ? 'w' : 'y'; else if (part === '!') st = st === 'r' ? 'w' : 'r'; else for (const w of part.split(/\s+/).filter(Boolean)) /^[.,:»]+$/.test(w) && out.length ? out.at(-1).w += w : out.push({ w, c: st }); } return out.map(o => ({ ...o, w: o.w.toUpperCase() })); }
+export function subtitle(g, line, T) {
+  const ws = parse(line.text), len = ws.reduce((s, w) => s + w.w.length + 1, 0); let acc = 0; g.save(); g.font = '900 66px MB'; g.textBaseline = 'middle'; g.textAlign = 'left'; const sp = 19, rows = [[]]; let cur = 0;
+  for (const w of ws) { w.at = line.start + (line.end - line.start) * acc / len; acc += w.w.length + 1; w.px = g.measureText(w.w).width; if (cur && cur + w.px > 830) { rows.push([]); cur = 0; } rows.at(-1).push(w); cur += w.px + sp; }
+  g.globalAlpha = Math.min(clamp((T - line.start + .1) / .1), clamp((line.hold - T) / .08)); g.lineJoin = 'round';
+  rows.forEach((row, i) => { let x = W / 2 - (row.reduce((s, w) => s + w.px + sp, -sp)) / 2; const y = 1262 + (i - (rows.length - 1) / 2) * 76; for (const w of row) { const on = T >= w.at - .04; g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = 16; g.shadowOffsetY = 5; g.strokeStyle = 'rgba(12,12,18,.8)'; g.lineWidth = 9; g.strokeText(w.w, x, y); g.shadowBlur = 0; g.shadowOffsetY = 0; g.fillStyle = on ? { w: '#fff3dc', y: COL.y, r: COL.r }[w.c] : '#8f8d99'; g.fillText(w.w, x, y); x += w.px + sp; } }); g.restore();
+}
+export function telegram(g, lines, T, t) { // бланк, текст печатается вместе с голосом
+  const k = 1 - Math.pow(1 - clamp(t / .4), 3); g.save(); g.translate(W / 2, lerp(1700, 800, k)); g.scale(1.13, 1.13); g.rotate(lerp(.12, -.022, k)); g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 50; g.shadowOffsetY = 18; g.fillStyle = '#eadcb9'; g.fillRect(-410, -420, 820, 850); g.shadowBlur = 0; g.shadowOffsetY = 0;
+  const r = rng(12); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(110,70,20,${r() * .06})`; g.fillRect(-410 + r() * 805, -420 + r() * 835, 4 + r() * 12, 2 + r() * 5); } g.strokeStyle = '#5a4630'; g.lineWidth = 3; g.strokeRect(-385, -395, 770, 800); g.fillStyle = '#3b2c1c'; g.textAlign = 'center'; g.font = '900 54px MB'; g.fillText('ТЕЛЕГРАММА', 0, -320); g.fillRect(-385, -290, 770, 3); g.font = '27px PM'; g.fillText('6 ДЕКАБРЯ 1917 · СТАНЦИЯ РИЧМОНД', 0, -250); g.fillRect(-385, -228, 770, 2);
+  g.textAlign = 'left'; g.font = '46px PM'; let y = -155; for (const ln of lines) { if (T < ln.start) break; const s = ln.text.replace(/[*!«»]/g, '').toUpperCase(), n = Math.ceil(s.length * clamp((T - ln.start) / (ln.end - ln.start) * 1.05)); const rows = ['']; for (const w of s.split(' ')) (rows.at(-1) + w).length > 24 ? rows.push(w) : rows[rows.length - 1] += (rows.at(-1) ? ' ' : '') + w; let left = n; g.fillStyle = /ВЗОРВ|ПОСЛЕД/.test(s) ? '#a3231c' : '#2a2018'; for (const row of rows) { g.fillText(row.slice(0, Math.max(0, left)), -345, y); if (left > 0 && left < row.length) g.fillRect(-345 + left * 27.6, y - 34, 22, 40); left -= row.length + 1; y += 58; } y += 24; } g.restore();
+}
+let grain; export function grade(g, frame, { fade = 0, white = 0 } = {}) {
+  let q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, 'rgba(8,9,16,.62)'); q.addColorStop(.2, 'rgba(8,9,16,0)'); q.addColorStop(.58, 'rgba(8,9,16,0)'); q.addColorStop(1, 'rgba(8,9,16,.86)'); g.fillStyle = q; g.fillRect(0, 0, W, H); q = g.createRadialGradient(W / 2, H * .45, 500, W / 2, H * .45, 1250); q.addColorStop(0, 'rgba(5,5,10,0)'); q.addColorStop(1, 'rgba(5,5,10,.6)'); g.fillStyle = q; g.fillRect(0, 0, W, H);
+  if (!grain) { grain = document.createElement('canvas'); grain.width = grain.height = 256; const c = grain.getContext('2d'), d = c.createImageData(256, 256), r = rng(9); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = r() * 255; d.data[i + 3] = 13; } c.putImageData(d, 0, 0); }
+  const r = rng(frame * 37 + 5); r(); g.save(); g.translate(-r() * 256, -r() * 256); g.fillStyle = g.createPattern(grain, 'repeat'); g.fillRect(0, 0, W + 256, H + 256); g.restore();
+  if (white > 0) { g.fillStyle = `rgba(255,248,232,${white})`; g.fillRect(0, 0, W, H); } if (fade > 0) { g.fillStyle = `rgba(6,7,12,${fade})`; g.fillRect(0, 0, W, H); }
+}
+export function title(g, t) {
+  g.fillStyle = '#06070c'; g.fillRect(0, 0, W, H); g.textAlign = 'center'; const L = (s, y, f, c, a) => { g.save(); g.globalAlpha = ease(t, a, a + .5); g.font = f; g.fillStyle = c; g.fillText(s, W / 2, y); g.restore(); };
+  L('ВИНС КОУЛМАН', 830, '900 104px MB', '#fff3dc', .1); L('1872 — 1917', 930, '800 56px MB', '#ffcf3f', .45); L('телеграфист, Галифакс', 1040, '800 42px MB', '#a8a5b2', .8); L('Реальная история', 1190, '800 42px MB', '#a8a5b2', 1.1);
+  g.save(); g.globalAlpha = ease(t, 1.5, 1.8) * (t > 2.35 && t < 2.48 ? 0 : 1); g.fillStyle = '#8dff2a'; g.shadowColor = '#8dff2a'; g.shadowBlur = 24; for (const x of [-26, 26]) { g.beginPath(); g.ellipse(W / 2 + x, 1370, 13, 10, 0, 0, 7); g.fill(); } g.restore();
+}
