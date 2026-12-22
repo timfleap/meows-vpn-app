@@ -16,12 +16,12 @@ function atHome(t) { // коту хорошо, потом сайт ломает�
     + table + laptop(dead ? '#e7e9f2' : '#6fe0ff') + paw(318, 1236) + paw(762, 1236);
 }
 
-function phone(t) { // крупно: телефон и лапа
+export function phone(t, backdrop = atHome(t)) { // крупно: телефон и лапа
   const up = lerp(1900, 0, back(t, T.phone, T.phone + .5)), on = t > T.tap;
   const reach = ease(t, 7.15, 7.7), hit = clamp(1 - Math.abs(t - T.tap) / .13);
   const py = lerp(2120, 1140, reach) - hit * 90, press = 1 - hit * .1;
   const ring = on ? prog(t, T.tap, T.tap + .5) : 0, pulse = on ? 0 : (t * 1.1) % 1;
-  return `<g opacity="${1 - ease(t, T.phone, T.phone + .4) * .55}">${atHome(t)}</g>` + g(`translate(0 ${up})`, `
+  return `<g opacity="${1 - ease(t, T.phone, T.phone + .4) * .55}">${backdrop}</g>` + g(`translate(0 ${up})`, `
     <rect x="200" y="190" width="680" height="1290" rx="96" fill="#0c0e18"/><rect x="226" y="216" width="628" height="1238" rx="74" fill="#1b1e2c"/>
     <rect x="455" y="246" width="170" height="38" rx="19" fill="#0c0e18"/>
     <text x="540" y="410" class="t" font-size="92" fill="#fff">Meows</text>
@@ -33,13 +33,17 @@ function phone(t) { // крупно: телефон и лапа
     + (ring ? `<circle cx="540" cy="860" r="${200 + ring * ring * 1500}" fill="${C.lime}" opacity="${ring < .12 ? 0 : 1}"/>` : '');
 }
 
-function party(t) { // рыбки вылетают из экрана
-  const k = t - T.home, jump = Math.abs(wave(t, .84, 46));
-  const fly = SCHOOL.concat([['#5ee0ff', 0, .9, .5], ['#c48bff', 0, .8, .15]]).map(([c, , s, p], i) => {
+export function flock(t) { // рыбки вылетают из экрана: [глубина, svg]
+  const k = t - T.home;
+  return SCHOOL.concat([['#5ee0ff', 0, .9, .5], ['#c48bff', 0, .8, .15]]).map(([c, , s, p], i) => {
     const out = back(t, T.home + .25 + i * .12, T.home + 1 + i * .12), a = k * 1.7 + i * 1.257;
     const x = lerp(540, 540 + Math.cos(a) * 400, out), y = lerp(480, 960 + Math.sin(a) * 330, out);
     return [Math.sin(a), out <= 0 ? '' : fish(x, y, s * 1.25 * clamp(out, .1, 1.2), Math.sin(a) > 0 ? -1 : 1, c, t, p)];
   });
+}
+
+function party(t) {
+  const k = t - T.home, jump = Math.abs(wave(t, .84, 46)), fly = flock(t);
   return room(t) + browser(t, { empty: true })
     + fly.filter(f => f[0] <= 0).map(f => f[1]).join('')
     + cat(t, { x: 540, y: 1040 - jump, s: 1.12, tilt: wave(t, .84, 7), hood: true, mood: k < .45 ? 'wow' : 'happy' })

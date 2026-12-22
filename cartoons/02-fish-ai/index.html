@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:N;src:url(../01-fish-2d/node_modules/@fontsource/nunito/files/nunito-cyrillic-900-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:N;src:url(../01-fish-2d/node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+body{margin:0;background:#000}svg{display:block;width:1080px;height:1920px}.t{font-family:N;font-weight:900;text-anchor:middle}
+</style>
+<svg viewBox="0 0 1080 1920"><defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#4a4fae"/><stop offset="1" stop-color="#8b7fdc"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#6fe0ff"/><stop offset="1" stop-color="#1c86d8"/></linearGradient>
+<radialGradient id="brand" cx=".35" cy=".25" r="1"><stop stop-color="#c4ff66"/><stop offset="1" stop-color="#6cf01a"/></radialGradient>
+<radialGradient id="eye"><stop stop-color="#e4ff6b"/><stop offset="1" stop-color="#7fe61f"/></radialGradient>
+<clipPath id="screen"><path d="M110 270 H970 V672 Q970 700 942 700 H138 Q110 700 110 672 Z"/></clipPath>
+<radialGradient id="halo"><stop stop-color="#b6ff3c"/><stop offset="1" stop-color="#b6ff3c" stop-opacity="0"/></radialGradient>
+</defs><g id="s"></g></svg>
+<script type="module">
+import { frame, preload } from "./scenes.js";
+import { captions } from '../01-fish-2d/captions.js';
+window.seek = t => { document.getElementById('s').innerHTML = frame(t) + captions(t); };
+await preload(); seek(0);
+await document.fonts.load('900 40px N', 'Кот'); await document.fonts.load('900 40px N', 'Meows');
+window.ready = true;
+</script>

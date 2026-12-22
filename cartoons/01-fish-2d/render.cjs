@@ -1,10 +1,11 @@
 // node render.cjs           — все кадры в out/frames
 // node render.cjs 1 4.5 8   — только указанные секунды в out/stills
+// PAGE=02-fish-ai node …    — другой ролик
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http');
-const FPS = 30, N = 450, WORKERS = 4, root = __dirname;
+const FPS = 30, N = 450, WORKERS = 4, root = path.dirname(__dirname), film = process.env.PAGE || path.basename(__dirname);
 const times = process.argv.slice(2).map(Number);
-const dir = path.join(root, 'out', times.length ? 'stills' : 'frames');
+const dir = path.join(root, film, 'out', times.length ? 'stills' : 'frames');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2' };
 
 (async () => {
@@ -21,7 +22,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/w
   await Promise.all(Array.from({ length: WORKERS }, async () => {
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
     page.on('pageerror', e => { console.error(e); process.exit(1); });
-    await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
+    await page.goto(`http://127.0.0.1:${server.address().port}/${film}/index.html`);
     await page.waitForFunction('window.ready');
     for (let j; (j = jobs.shift());) {
       await page.evaluate(t => window.seek(t), j[0]);
