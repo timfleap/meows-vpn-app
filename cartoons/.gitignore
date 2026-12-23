@@ -3,3 +3,4 @@ out/
 *.pt
 *.mp4
 !*/src/*.mp4
+__pycache__/
