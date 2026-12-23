@@ -20,7 +20,7 @@
 | `covers/` | Обложки серий 1080x1920: `node covers/render.cjs` → `covers/out/cover-N.png` |
 | `logos/` | Аватарки канала под четыре названия: `node logos/render.cjs` → `logos/out/logo-*.png` и примерка `preview.png` |
 | `guide/` | Набор для ребят: `guide.html` — инструкция, `prompt.md` — промпты, `kit/` — правила для Claude и установка. `./pack.sh` → `out/cartoon-kit.zip` и `out/guide.pdf` |
-| `series-extra.md` | Сериал «Лишний», хоррор на 6 серий: сюжет (ждёт «да») |
+| `extra/` | Сериал «Лишний», хоррор на 6 серий: библия, сценарии, подсказки (сценарий ждёт «да») |
 | `series-hole.md` | Сериал «Дыра»: сюжет пяти серий (в работе) |
 | `series-outage.md` | Сериал «Плановое отключение»: сюжет и промпт (отложен) |
 
