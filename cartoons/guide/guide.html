@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Как делать мультики с Claude</title><style>
+@font-face{font-family:M;font-weight:800;src:url(../04-zero-gravity/node_modules/@fontsource/montserrat/files/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:M;font-weight:800;src:url(../04-zero-gravity/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@page{size:A4;margin:17mm 18mm}body{font:11.5pt/1.5 "DejaVu Sans","Liberation Sans",sans-serif;color:#1d2230;margin:0}h1{font:800 27pt/1.12 M;margin:0 0 8pt}h2{font:800 15pt/1.2 M;margin:20pt 0 6pt;color:#a51524;break-after:avoid}p{margin:0 0 7pt}ol,ul{margin:0 0 8pt;padding-left:19pt}li{margin-bottom:4pt}table{border-collapse:collapse;width:100%;margin:4pt 0 10pt;font-size:10.5pt}td,th{border-bottom:1px solid #cfd4de;padding:6pt 8pt 6pt 0;text-align:left;vertical-align:top}tr,li{break-inside:avoid}code{font:10pt "DejaVu Sans Mono",monospace;background:#eef0f5;padding:1pt 3pt}pre{background:#eef0f5;padding:9pt 11pt;font:10pt/1.45 "DejaVu Sans Mono",monospace;white-space:pre-wrap;break-inside:avoid;margin:4pt 0 9pt}.lead{font-size:13pt}</style>
+<h1>Как делать мультики с Claude</h1>
+<p class="lead">Мультик делает Claude Code: пишет сюжет, рисует сцены кодом, озвучивает через ElevenLabs и собирает готовый mp4. Ты даёшь идею и говоришь, что поправить.</p>
+<h2>Где это делать</h2>
+<table><tr><th>Место<th>Подходит?<th>Почему
+<tr><td><b>Claude Code в облаке</b><br>claude.ai/code<td>Да, начни с него<td>Работает в браузере и с телефона. Рендер идёт не на твоём компьютере.
+<tr><td><b>Claude Code на компьютере</b><td>Да<td>Нужно самому поставить программы, список ниже.
+<tr><td><b>Обычный чат Claude</b><td>Для сюжета<td>Хорош, чтобы придумать историю и реплики. Мы собирали ролики в Claude Code.</table>
+<h2>Что понадобится</h2>
+<ul><li><b>Платная подписка Claude</b> (Pro и выше). Бесплатный тариф в списке для Claude Code не указан.</li>
+<li><b>Аккаунт ElevenLabs</b> для голосов. На бесплатном дают 10 000 кредитов в месяц. На «Последний звонок» ушло 1 735 кредитов на первую часть и 944 на вторую.</li>
+<li><b>Аккаунт GitHub</b> для облака: Claude работает с проектом из репозитория.</li>
+<li><b>Архив <code>cartoon-kit.zip</code></b>: код двух готовых роликов, персонажи, звуки и правила для Claude.</li></ul>
+<h2>Первый запуск в облаке</h2>
+<ol><li>Создай на GitHub пустой закрытый репозиторий, например <code>my-cartoons</code>. Распакуй архив и загрузи туда содержимое папки <code>cartoon-kit</code>, чтобы <code>CLAUDE.md</code> лежал в корне.</li>
+<li>Подключи ElevenLabs: <code>claude.ai/customize/connectors</code>. Найди его в списке, нажми «Подключить» и войди в свой аккаунт.</li>
+<li>Открой <code>claude.ai/code</code>, подключи GitHub и выбери свой репозиторий.</li>
+<li>Вставь основной промпт из <code>prompt.md</code>, впиши свою идею и отправь.</li>
+<li>Claude покажет сюжет. Поправь его или ответь «ок». Дальше он работает сам и присылает mp4.</li></ol>
+<h2>Если делать на своём компьютере</h2>
+<ol><li>Поставь Node.js 22, Python 3 и ffmpeg. На Windows проще всего работать через WSL: сборка идёт bash-скриптами.</li>
+<li>Поставь Claude Code. Mac, Linux, WSL:<pre>curl -fsSL https://claude.ai/install.sh | bash</pre></li>
+<li>Распакуй архив и подготовь его один раз:<pre>cd cartoon-kit
+./setup.sh</pre></li>
+<li>Проверь, что всё работает: собери готовую вторую часть. Видео появится в <code>07-last-call-2/out/</code>.<pre>cd 07-last-call-2 && ./build.sh</pre></li>
+<li>Вернись в папку <code>cartoon-kit</code>, запусти <code>claude</code>, войди в аккаунт и вставь промпт.</li></ol>
+<h2>Как ролик получается</h2>
+<table><tr><th>Шаг<th>Что делает Claude<th>Что делаешь ты
+<tr><td>1. Сюжет<td>Крючок, реплики, поворот, список сцен<td>Говоришь «ок» или правишь
+<tr><td>2. Голос<td>Озвучивает героев, получает время каждого слова<td>Слушаешь ударения
+<tr><td>3. Картинка<td>Рисует сцены, проверяет отдельные кадры<td>Ничего
+<tr><td>4. Звук<td>Создаёт шумы и музыку, сводит с голосом<td>Слушаешь в наушниках
+<tr><td>5. Сборка<td>Рендерит кадры, собирает и проверяет mp4<td>Смотришь и пишешь правки</table>
+<h2>Что делает ролик сильным</h2>
+<ul><li><b>Первые три секунды.</b> Сразу угроза или вопрос: «Через двенадцать минут диспетчер перестанет дышать».</li>
+<li><b>Одна сильная мысль на историю.</b> У нас это «звонил не он».</li>
+<li><b>Тишина перед испугом.</b> Без неё громкий звук не пугает.</li>
+<li><b>Подсказка заранее.</b> Деталь из первой части объясняет поворот во второй.</li>
+<li><b>Серия подписана.</b> «Часть 1» в начале и «Продолжение следует» в конце.</li></ul>
+<h2>Если что-то не так</h2>
+<table><tr><td>Claude не видит ElevenLabs<td>Подключи коннектор и отправь новое сообщение. Не помогло — начни новую сессию.
+<tr><td>«Генерации заняты»<td>На бесплатном тарифе бывает. Подожди минуту и попроси повторить.
+<tr><td>Кончились кредиты<td>Дождись обновления в следующем месяце или возьми платный тариф. Картинку и звук можно править без них.
+<tr><td>Сайт заблокирован в облаке<td>Добавь его в разрешённые: настройки окружения → Network access → Allowed domains.
+<tr><td>Неверное ударение<td>Попроси переозвучить только эту реплику.</table>
+<h2>Перед публикацией</h2>
+<ul><li>Послушай ролик целиком. Claude проверяет громкость по замерам, но ударения и интонацию на слух не оценивает.</li>
+<li>Предупреди зрителей о резких звуках и мелькании.</li>
+<li>Хочешь зарабатывать на роликах — сначала прочитай условия ElevenLabs: у бесплатного тарифа есть ограничения.</li>
+<li>Не выкладывай чужие сюжеты и видео. Бери приём, историю придумывай свою.</li>
+<li>Никому не показывай пароли и ключи и не вставляй их в чат.</li></ul></html>
