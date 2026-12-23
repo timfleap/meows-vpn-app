@@ -1,0 +1,1 @@
+{ "name": "meows-ink", "private": true, "type": "module", "dependencies": { "@fontsource/sofia-sans-extra-condensed": "^5", "@fontsource/rubik-dirt": "^5" } }

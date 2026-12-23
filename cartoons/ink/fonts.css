@@ -1,0 +1,5 @@
+@font-face{font-family:SX;font-weight:900;src:url(node_modules/@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-cyrillic-900-normal.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:SX;font-weight:900;src:url(node_modules/@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:RD;src:url(node_modules/@fontsource/rubik-dirt/files/rubik-dirt-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:RD;src:url(node_modules/@fontsource/rubik-dirt/files/rubik-dirt-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+body{margin:0;background:#000}canvas{display:block}

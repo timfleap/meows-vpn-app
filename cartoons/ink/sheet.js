@@ -1,0 +1,22 @@
+// Лист стиля: постоянные герои, выражения, места и палитра. node sheet.cjs -> out/sheet.png
+import { C, at, fillAll, hatch, pen, rect, shape } from './src/pen.js';
+import { dots, halo } from './src/paper.js';
+import { txt } from './src/type.js';
+import { babayka, hidden } from './src/babayka.js';
+import { linda, lindaSide } from './src/linda.js';
+import { henry } from './src/henry.js';
+import { emily, ghost } from './src/emily.js';
+import { hall, tower } from './src/places.js';
+import { church, clouds, doorway, graves, manFar, sky } from './src/church.js';
+await Promise.all(['900 40px SX', '40px RD'].flatMap(f => [document.fonts.load(f, 'Привет'), document.fonts.load(f, '#09af')])); const g = document.getElementById('c').getContext('2d'); g.canvas.width = 2160; g.canvas.height = 3990; pen.f = 1;
+g.fillStyle = C.bone; g.fillRect(0, 0, 2160, 3990); txt(g, 'БАБАЙКА', 52, 140, 156, C.ink, { fam: 'RD', align: 'left' }); txt(g, 'ЛИСТ СТИЛЯ: ТУШЬ, БУМАГА, ЖЁСТКИЙ СВЕТ', 58, 252, 54, C.red, { align: 'left' });
+Object.entries({ тушь: C.ink, ночь: C.navy, холод: C.blue, туман: C.mist, бумага: C.bone, слива: C.plum, кровь: C.red, лампа: C.amber }).forEach(([n, c], i) => { const x = 960 + i * 142; shape(g, rect(x, 66, 124, 124, i * 3), c, { w: 8, s: i }); txt(g, n.toUpperCase(), x + 62, 218, 36, C.ink); txt(g, c, x + 62, 254, 32, C.blue); });
+const cell = (col, row, h, bg, name, fn) => { const x = 44 + col * 524, y = 310 + row, w = 500; g.save(); shape(g, rect(x, y, w, h, col), bg, { w: 12, s: col + row, inside: () => { g.save(); g.translate(x + w / 2, y); fn(); g.restore(); } }); g.restore(); at(g, x + 22, y + h - 30, () => { g.font = '900 40px SX'; const p = g.measureText(name).width + 34; shape(g, rect(0, -30, p, 56, 2), C.bone, { w: 6 }); txt(g, name, p / 2, 0, 40, C.ink); }, -.02); };
+const face = (fn, z = .74, y = 330) => () => at(g, 0, y, fn, 0, z), R = '#2b0a16';
+[[C.ink, 'ДО ОБЛОЖКИ', face(() => babayka(g, { grin: 0, look: [-.8, 0], rim: C.navy }), .72, 360)], [C.plum, 'ЛИЦО КАНАЛА', face(() => babayka(g, { rim: C.amber }), .72, 360)], [C.red, 'ХОХОЧЕТ', face(() => babayka(g, { rim: C.bone, open: .9 }), .72, 350)], ['#0e1526', 'НАЙДИ МЕНЯ', () => { for (let i = -2; i < 3; i++) shape(g, rect(i * 170 - 60, 40, 110, 330, i), C.blue, { w: 8 }); at(g, 96, 330, () => hidden(g), 0, .8); }]].forEach(([b, n, f], i) => cell(i, 0, 660, b, 'БАБАЙКА: ' + n, f));
+[[C.navy, 'СПОКОЙНА', face(() => linda(g, {}))], [C.navy, 'В ПРОФИЛЬ', face(() => lindaSide(g, { j: .5, hand: 1 }))], ['#1b2a45', 'ГОВОРИТ', face(() => linda(g, { j: .8, look: [.5, 0], sad: .4 }))], [R, 'СТРАХ', face(() => linda(g, { light: 'red', side: -1, fear: 1 }))]].forEach(([b, n, f], i) => cell(i, 690, 620, b, 'ЛИНДА: ' + n, f));
+[['#4b1f36', 'СПОКОЕН', face(() => henry(g, { light: 'warm', wet: 0 }))], ['#0f1626', 'НА ТЕЛЕФОНЕ', face(() => henry(g, { phone: 1, fear: .6, look: [-.6, 0] }))], ['#0f1626', 'КРИЧИТ', face(() => henry(g, { j: 1, fear: 1 }))], [R, 'УЖАС', face(() => henry(g, { light: 'red', fear: 1, j: .3 }))]].forEach(([b, n, f], i) => cell(i, 1340, 620, b, 'ГЕНРИ: ' + n, f));
+[[C.plum, 'МОЛЧИТ', face(() => emily(g, {}))], [C.red, 'КРИЧИТ', face(() => emily(g, { open: 1, light: 'red' }), .7, 300)], ['#0a0d17', 'УЛЫБКА', face(() => emily(g, { grin: 1 }))], [C.amber, 'ЧУЖИЕ ГОЛОСА', () => { at(g, -112, 210, () => ghost(g, 0, .7), -.15, .78); at(g, 118, 190, () => ghost(g, 1, .9), .12, .72); at(g, 30, 440, () => ghost(g, 2, .6), 0, .74); }]].forEach(([b, n, f], i) => cell(i, 1990, 620, b, 'ЭМИЛИ: ' + n, f));
+const place = fn => () => { g.scale(.52, .52); g.translate(-540, 0); fn(); };
+[['БАШНЯ 911', place(() => { sky(g); clouds(g); tower(g, 1); })], ['ПУСТОЙ ЗАЛ', place(() => { g.translate(0, -60); hall(g, 0); })], ['СТАРАЯ ЦЕРКОВЬ', place(() => { sky(g); clouds(g); church(g); graves(g); at(g, 260, 1690, () => manFar(g)); })], ['ДВЕРИ', place(() => doorway(g, { reach: 1, tilt: .6 }))]].forEach(([n, f], i) => cell(i, 2640, 990, C.navy, n, f));
+window.ready = true;
