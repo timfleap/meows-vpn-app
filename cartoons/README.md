@@ -9,6 +9,7 @@
 | `02-fish-ai/` | Тот же сюжет, гибрид: клип Wan 2.2 (`src/wake.mp4`), арт кота в капюшоне и вставки из `01-fish-2d` |
 | `03-last-message/` | «Последнее сообщение», 52 с: взрыв в Галифаксе 1917 года, 3D на three.js, стиль `style-bible.md` |
 | `04-zero-gravity/` | «Гравитацию отключат на 60 секунд», часть 1, 78 с: плоское 2D, голос ElevenLabs, стиль `style-bible-whatif.md` |
+| `series-outage.md` | Сериал «Плановое отключение»: сюжет пяти серий и промпт для сценария; `04-zero-gravity` — пилот |
 
 ## Собрать `01-fish-2d`
 Нужны Node с Playwright, Python с `torch` и `numpy`, ffmpeg и модель голоса `https://models.silero.ai/models/tts/ru/v4_ru.pt`.
