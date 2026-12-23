@@ -69,7 +69,13 @@ t = tl(4); add(hits, S["after"] + .1, band(glide(700 + 250 * np.sin(2 * np.pi * 
 [add(hits, S["line"] + .2 + i, beep(1000, .06), .06) for i in range(5)]; q = W("line", 0, 5); wide(hits, q, boom(3), .6); add(hits, q + .5, breath(1.4, 2000), .14, .7)
 q = S["call"]; hush *= 1 - .9 * (np.clip((tt - q + .1) * 10, 0, 1) * (tt < q + .05)); mel = [(0, 1318), (.16, 1046), (.32, 1318), (.48, 1568), (.8, 1318), (.96, 1046)]
 for r in range(2): [add(hits, q + .1 + r * 2 + a, fade(np.sin(2 * np.pi * f * tl(.16)) + .3 * np.sin(4 * np.pi * f * tl(.16)), .004, .05), .13) for a, f in mel]; add(hits, q + .1 + r * 2, fade(np.sign(np.sin(2 * np.pi * 150 * tl(1.))) * noise(1., 80, 400), .01, .02), .14)
-p = T["total"] - .5; wide(hits, p, boom(.5), 1.); add(hits, p, fade(strings(.2, (1661, 1760, 1864)), .001, .02), .45); hush *= 1 - .97 * (tt > p + .22)
+p = S["next"] - .5; wide(hits, p, boom(.5), 1.); add(hits, p, fade(strings(.2, (1661, 1760, 1864)), .001, .02), .45); hush *= 1 - .97 * ((tt > p + .22) & (tt < S["next"] + .85))
+# концовка: ровный тон, удар сердца, глаза, титр и шёпот (моменты — из src/next.js)
+q = S["next"]; add(hits, q + .9, fade(np.sin(2 * np.pi * 990 * tl(2.6)), .3, .02), .06); bed(cluster(5.4, 36), q + .9, q + 6.3, .2, 1.5, .1)
+for b in (3.5, 4.15): add(hits, q + b, beep(1250, .16), .12); wide(hits, q + b, heart(), .7)
+wide(hits, q + 4.75, boom(3), .9); add(hits, q + 4.75, breath(1.0, 5000)[:int(.5 * SR)], .5); bed(strings(1.5, (1396, 1480, 1568), 1.25), q + 4.75, q + 6.25, .13, .02, .05); bed(riser(1.4), q + 4.9, q + 6.3, .3, .1, .03)
+wide(hits, q + 6.3, boom(4), 1.); bed(cluster(4.3, 33), q + 6.3, T["total"], .3, .3, 1.2); a, b = [int(x * SR) for x in json.load(open("voice/words.json"))["it"][6][1:]]
+for k, (y, v) in enumerate(((low, .7), (sub, .7), (raw["it"], .25))): wide(hits, q + 8.6 + k * .03, fade(y[a:b + int(.1 * SR)], .02, .1), v); add(hits, q + 8.6 + k * .03, fade(y[a:b + int(.1 * SR)], .02, .1), v, (-.4, 0, .5)[k])
 
 # --- сведение
 k = int(.12 * SR); env = np.convolve(np.abs(vox).max(0)[::48], np.ones(k // 48) / (k // 48), "same"); env = np.interp(np.arange(N), np.arange(len(env)) * 48, env); duck = 1 - .5 * np.minimum(1, env * 12)

@@ -1,0 +1,21 @@
+// «Следователь»: крупно в шляпе, сидя на стуле, и отражение в окне, которое его выдаёт.
+import { W, H, at, box, clamp, ease, el, glow, lerp, lg, line, path, rg } from '../../04-zero-gravity/src/kit.js';
+import { dust, lit, rain } from '../../06-last-call/src/atmo.js';
+import { back, face, limb, palm, strands } from '../../06-last-call/src/emily.js';
+import { human } from '../../06-last-call/src/people.js';
+const COAT = ['#11151d', '#3a4557'];
+export function hat(g, s = 1) { at(g, 0, 0, () => { path(g, 'M-196 -86 C-150 -128 150 -128 196 -86 C150 -52 -150 -52 -196 -86 Z', '#0d1017', '#3d4a5e', 4); path(g, 'M-112 -96 C-122 -210 -86 -246 -30 -232 Q0 -216 30 -232 C86 -246 122 -210 112 -96 Q0 -72 -112 -96 Z', lg(g, -110, 0, 110, 0, '#2f3949', '#141922')); path(g, 'M-113 -112 Q0 -84 113 -112 L112 -92 Q0 -66 -112 -92 Z', '#05070b'); }, 0, s); }
+// Крупный план. grin 0..1 — улыбка растягивается шире, чем бывает; ghost — отражение в окне
+export function sleuth(g, t, { mouth = 0, grin = 0, ghost = 0, z = 2.3, y = 830, fl = 0 } = {}) {
+  g.fillStyle = lg(g, 0, 0, W, 0, '#101a24', '#22333f'); g.fillRect(-300, -300, W + 600, H + 600); box(g, 560, 120, 620, 860, fl > .1 ? '#a9c4e0' : '#1d324e', 0, '#4f6a80', 22); if (ghost > 0) { g.save(); g.globalAlpha = ghost; at(g, 850, 1390, () => back(g, t, { turn: 1, mouth: .1 }), 0, .98); g.restore(); } g.save(); g.beginPath(); g.rect(571, 131, 598, 838); g.clip(); rain(g, t, 90, .5); g.restore(); line(g, [[860, 130], [860, 970]], '#4f6a80', 14); glow(g, 860, 520, 600, '#6fa3e0', .22 + fl * .6);
+  lit(g, k => at(k, 430, y, () => { path(k, 'M-300 420 C-270 260 -150 210 -70 170 L70 170 C150 210 270 260 300 420 L320 760 L-320 760 Z', lg(k, -260, 0, 260, 0, COAT[1], COAT[0])); human(k, { t, mouth, blink: true }); if (grin > 0) { const w = 34 + 58 * grin, u = 74 * grin; path(k, `M${-w} ${80 - u * .5} Q0 ${76 + 10 * grin} ${w} ${80 - u * .5} Q${w * .5} ${98 + 34 * grin} 0 ${98 + 36 * grin} Q${-w * .5} ${98 + 34 * grin} ${-w} ${80 - u * .5} Z`, '#12060a', '#4a2430', 4); for (let i = -5; i <= 5; i++) { const x = i * w / 6, q = 1 - (i / 6) ** 2, Y = 78 - u * .5 * (i / 6) ** 2 + 6 * q; path(k, `M${x - 5} ${Y - 2} L${x + 5} ${Y - 2} L${x + 2} ${Y + 6 + 22 * q * grin} L${x - 3} ${Y + 5 + 20 * q * grin} Z`, '#d8cfae'); } }
+    path(k, 'M-112 -100 L112 -100 L116 -2 Q0 34 -116 -2 Z', lg(k, 0, -70, 0, 20, '#04060af6', '#04060ad0', '#04060a00')); path(k, 'M-190 460 C-190 250 -150 170 -104 96 L-30 250 Z M190 460 C190 250 150 170 104 96 L30 250 Z', '#1a212c', '#465468', 5); hat(k); if (grin > .5) for (const s of [-1, 1]) { el(k, s * 44, -34, 5, 5, '#fff'); } }, Math.sin(t * .8) * .012, z), { rim: '#a9cbea', dx: -8, dy: -4, a: .85 });
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = '#a9bccc'; g.fillRect(0, 0, W, H); g.restore(); dust(g, t, 24, '#cfe0f0', .3);
+}
+// Сидит на стуле, рост сидя ~640, ноль — сиденье. up 0..1 — поднимает голову, hair 0..1 — из-под шляпы сыплются волосы
+export function seated(g, t, { up = 0, hair = 0, hatOn = 1, eyes = 0, mouth = .1, reach = 0 } = {}) {
+  for (const s of [-1, 1]) { line(g, [[s * 46, -10], [s * 78, 30], [s * 74, 196]], COAT[0], 62); path(g, `M${s * 74 - 34} 210 L${s * 74 + 34} 210 Q${s * 74 + 30} 176 ${s * 74} 172 Z`, '#07090d'); } path(g, 'M-128 -330 C-90 -372 90 -372 128 -330 L122 -20 Q0 24 -122 -20 Z', lg(g, -120, 0, 120, 0, COAT[1], COAT[0])); line(g, [[0, -340], [0, -10]], '#0008', 5); const w = hair > .3;
+  for (const s of [-1, 1]) { const y = lerp(-30, -90, reach); limb(g, [[s * 112, -318], [s * 162, -170], [s * 76, y]], 58, COAT[1]); palm(g, s * 76, y, s * .12, .8 + .55 * hair, w ? '#cfdcdc' : '#a98a78', 1 + hair); }
+  at(g, 0, -430 + 14 * (1 - up), () => { if (hair > 0) { strands(g, 13, -88, -46, -30, 420 * hair, t, '#0b0c12', 13, 4, 10); strands(g, 13, 46, 88, -30, 420 * hair, t, '#0b0c12', 13, 5, 10); at(g, 0, 10, () => face(g, { t, eyes: eyes, mouth, hair: 1 }), (1 - up) * .1, .56); } else { el(g, 0, 0, 56, 72, rg(g, -10, 20, 80, '#8a6f62', '#4a3a3a', '#1a161c')); path(g, 'M-54 34 L54 34 L70 90 L-70 90 Z', COAT[0]); }
+    if (!up || !hair) path(g, 'M-60 -60 L60 -60 L58 14 Q0 30 -58 14 Z', `rgba(4,6,10,${.92 * (1 - up)})`); if (hatOn) at(g, 0, lerp(24, -4, up), () => hat(g, .62)); }, (1 - up) * .16);
+}
