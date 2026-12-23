@@ -38,7 +38,7 @@
 | Windows-версия | `docs/windows/overview.md` |
 | Что за магазин и как с ним связано приложение | `docs/business-context.md` |
 | Почему сделано именно так | `docs/decisions.md` |
-| Мультики про кота Meows (не часть приложения) | `cartoons/README.md` |
+| Мультики (не часть приложения) | `cartoons/README.md` |
 
 ## Быстрые факты
 
