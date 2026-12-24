@@ -3,8 +3,10 @@ import { W, H, at, el, lg, rg } from '../../04-zero-gravity/src/kit.js';
 import { layer } from '../../06-last-call/src/atmo.js';
 const cv = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, w | 0), height: Math.max(1, h | 0) }), S = {};
 export function blur(src, n) { let c = src; const steps = [[src.width, src.height]]; for (let i = 0; i < n; i++) { const d = cv(c.width / 2, c.height / 2), x = d.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, d.width, d.height); c = d; steps.push([d.width, d.height]); } for (let i = n - 1; i >= Math.min(1, n - 1); i--) { const d = cv(...steps[i]), x = d.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, d.width, d.height); c = d; } return c; }
+// Холодный тон «Последнего звонка»: цвета комнаты сводятся к синей стали, warm(q) возвращает поверх красное и огни
+function chill(c, q, warm) { q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'color'; q.globalAlpha = .72; q.fillStyle = '#4a6478'; q.fillRect(0, 0, c.width, c.height); q.globalAlpha = 1; q.globalCompositeOperation = 'multiply'; q.fillStyle = '#7488a2'; q.fillRect(0, 0, c.width, c.height); q.restore(); warm?.(q); }
 export function decor(g, id, box, paint, soft = 0) { // box = [x, y, w, h] в координатах мира
-  const [x, y, w, h] = box; S[id] ??= {}; if (!S[id][0]) { const c = cv(w, h), q = c.getContext('2d'); q.translate(-x, -y); paint(q); S[id][0] = c; } S[id][soft] ??= blur(S[id][0], soft); g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(S[id][soft], x, y, w, h); g.restore();
+  const [x, y, w, h] = box; S[id] ??= {}; if (!S[id][0]) { const c = cv(w, h), q = c.getContext('2d'); q.translate(-x, -y); paint(q); chill(c, q, paint.warm); S[id][0] = c; } S[id][soft] ??= blur(S[id][0], soft); g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(S[id][soft], x, y, w, h); g.restore();
 }
 // Герои одного плана: tint = [верх, низ] умножается только на фигуру, rim — светящийся край
 export function toon(g, fn, { tint = ['#fff3e0', '#a99ab8'], rim = '#ffd9a0', dx = -6, dy = -5, a = .75, soft = .35, y0 = 300, y1 = 1500 } = {}) {

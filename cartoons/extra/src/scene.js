@@ -5,9 +5,9 @@ import { CLOTH } from './body.js';
 import { CAST } from './cast.js';
 import { arm, hand } from './hand.js';
 import { toon } from './stage.js';
-export const TINT = { day: ['#f4f6ff', '#9a9cb8'], dusk: ['#ffe9d2', '#a48a9c'], night: ['#cfdcff', '#6a74a8'], warm: ['#ffe2bc', '#7f6a88'] };
+export const TINT = { day: ['#e2ebf7', '#8494b4'], dusk: ['#ecdfdc', '#7d86a8'], night: ['#c3d3f2', '#5f6c9c'], warm: ['#f4dcc6', '#7f8aa8'] };
 export const view = (g, C, roll = 0) => cam(g, C[0], C[1], C[2], roll, C[3] ?? 800);
-export const actors = (g, C, tint, fn, o = {}) => toon(g, fn, { tint: TINT[tint] ?? tint, rim: '#ffd9a0', dx: 0, dy: -5, a: .6, soft: C[2] > 1.6 ? .35 : 0, y0: (300 - C[1]) * C[2] + 800, y1: (1500 - C[1]) * C[2] + 800, ...o });
+export const actors = (g, C, tint, fn, o = {}) => toon(g, fn, { tint: TINT[tint] ?? tint, rim: '#a9d4f5', dx: C[2] > 1.6 ? 6 : 4, dy: -4, a: .75, soft: C[2] > 1.6 ? .35 : 0, y0: (300 - C[1]) * C[2] + 800, y1: (1500 - C[1]) * C[2] + 800, ...o });
 export const place = (g, x, y, s, fn, r = 0) => at(g, x, y, fn, r, s);
 export function reach(g, id, a, b, { pose = 'flat', s = 1, rot = 0, bend = .2, side = 1, w = 76, item } = {}) { arm(g, a, b, CLOTH[id], { w: w * s, w1: w * .72 * s, bend, pat: id, cuff: id === 'sergey' ? 'rib' : 'plain' }); at(g, b[0], b[1], () => { item?.(g); hand(g, CAST[id].skin, pose, { side, s: s * 1.18 }); }, rot); }
 export function shadow(g, fn, a = .7, col = '#120a1c', k = 7) { // мягкая тень по силуэту: рисуем мелко, красим, растягиваем

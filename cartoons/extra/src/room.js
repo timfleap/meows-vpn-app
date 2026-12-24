@@ -11,9 +11,10 @@ function paint(g) {
   window_(g, WIN); curtain(g, -230, 240, 1240, 1, ['#8f6f5c', '#6a4c40', '#3a2826']); curtain(g, 232, 240, 1240, -1, ['#8f6f5c', '#6a4c40', '#3a2826']); line(g, [[-280, 230], [280, 230]], '#3a2418', 12);
   rug(g, 330, 420, 560, 560); box(g, 290, 960, 700, 330, lg(g, 0, 960, 0, 1290, '#7f8a5c', '#5a6440', '#333a26'), 40); for (let i = 1; i < 3; i++) line(g, [[290 + i * 233, 980], [290 + i * 233, 1270]], '#2a301f', 5); box(g, 262, 1210, 756, 170, lg(g, 0, 1210, 0, 1380, '#8f9a68', '#5f6a44', '#333a26'), 34); box(g, 240, 1080, 90, 340, lg(g, 240, 0, 330, 0, '#7f8a5c', '#4a5434'), 30); box(g, 950, 1080, 90, 340, lg(g, 950, 0, 1040, 0, '#7f8a5c', '#4a5434'), 30); for (const x of [270, 980]) box(g, x, 1410, 30, 150, '#3a2418'); at(g, 390, 1190, () => { path(g, 'M-80 60 L-60 -70 Q0 -90 74 -60 L90 60 Q0 84 -80 60 Z', '#c9a56a', '#8a6a3a', 4); }, -.1);
 }
+paint.warm = g => { g.save(); g.globalAlpha = .55; rug(g, 330, 420, 560, 560); g.restore(); };
 export function back(g, t, soft = 0) { decor(g, 'room', BOX, paint, soft); snow(g, t, WIN, 30); }
 export const TREE = [1040, 1660];
 export const fir = (g, t, on = 1, s = 1.02) => at(g, ...TREE, () => tree(g, t, on), 0, s);
 export const wallclock = (g, h, m, sec) => at(g, 620, 270, () => clock(g, h, m, sec), 0, .86);
-export const dusk = g => light(g, '#746c82', [{ x: 0, y: 560, r: 700, c: '#5f7098' }, { x: 1040, y: 1200, r: 900, c: '#c07a40' }, { x: 560, y: 1500, r: 640, c: '#5a4038' }]);
+export const dusk = g => light(g, '#4c566c', [{ x: 120, y: 640, r: 820, c: '#7f93b0' }, { x: 1040, y: 1160, r: 820, c: '#b8743f' }, { x: 560, y: 1400, r: 560, c: '#4a4450' }]);
 export const night = (g, t) => light(g, '#1f2b46', [{ x: 0, y: 560, r: 680, c: '#3a5684' }, { x: 1040, y: 1160, r: 720, c: `rgba(150,96,54,${.75 + .25 * Math.sin(t * 1.6)})`.replace(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/, (_, a, b, c, k) => '#' + [a, b, c].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('')) }]);

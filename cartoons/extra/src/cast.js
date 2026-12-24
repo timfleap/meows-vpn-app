@@ -1,11 +1,13 @@
-// Паспорт героев: размеры головы, цвета, особые приметы. Одинаков во всех шести сериях.
-const man = { tw: 100, ty: -52, top: -172, cw: 101, cy: 28, jw: 80, jy: 98, chw: 36, chy: 152, eu: .45, ew: 31, eh: 16, ir: 15, by: 35, bt: 11, lash: 5, ny: 46, nw: 23, nd: 1.02, mw: 35, my: 92, mh: 40, lu: 5, ll: 10 };
-const woman = { ...man, tw: 95, cw: 95, jw: 70, jy: 90, chw: 27, chy: 141, ew: 33, eh: 20, ir: 16.5, by: 39, bt: 6.5, lash: 8, ny: 42, nw: 18, nd: .98, mw: 31, my: 84, mh: 38, lu: 8, ll: 13 };
-const kid = { ...man, tw: 104, ty: -46, top: -168, cw: 105, cy: 36, jw: 82, jy: 84, chw: 34, chy: 126, eu: .46, ew: 32, eh: 24, ir: 19, by: 43, bt: 7, lash: 5.5, ny: 34, nw: 14, nd: .9, mw: 25, my: 72, mh: 34, lu: 5, ll: 9 };
+// Паспорт героев: размеры головы, цвета, приметы. Рисовка — как в «Последнем звонке» (06-last-call/src/people.js).
+// w — ширина у висков, cw/cy — щёки, jw/chin — подбородок, ny — нос, my — рот, eh — глаз спокойный..испуганный
+const man = { w: 106, top: -142, cw: 98, cy: 102, jw: 60, chin: 152, chy: 173, ex: 47, ew: 29, eh: [13, 22], ir: 15, ny: 66, my: 110, mw: 34, mh: 34, lash: 5, brow: 9 };
+const woman = { ...man, cw: 88, jw: 46, eh: [14.5, 22], lash: 7, brow: 4 };
+const kid = { ...man, w: 104, top: -140, cw: 101, cy: 76, jw: 54, chin: 118, chy: 138, ex: 47, ew: 32, eh: [20, 27], ir: 18.5, ny: 50, my: 86, mw: 25, mh: 30, lash: 5, brow: 4 };
+const KID = ['#f0cdb6', '#cf9f88', '#8c6056', '#463240'];
 export const CAST = {
-  sergey: { id: 'sergey', f: man, skin: ['#efc9aa', '#d3a284', '#9a6d5d', '#5c3d40'], dark: '#2a1a30', blush: '#b8604f', blushA: .22, tired: .34, stubble: 1, lip: ['#b87a6c', '#96584f'], lash: '#231820', brow: '#3a2b26', eye: ['#a9bfc4', '#6d8a94', '#2b3a44'], hair: ['#2c211f', '#4a3830', '#6d5444'], shoulders: 232 },
-  lena: { id: 'lena', f: woman, skin: ['#f8d6bd', '#e0ae93', '#a87563', '#66424a'], dark: '#2f1a30', blush: '#d4685c', blushA: .38, tired: .2, lip: ['#c9696a', '#a54c52'], lash: '#22141a', lashes: 1, brow: '#5a3426', eye: ['#a8713f', '#6b4023', '#2b1710'], hair: ['#3e1f17', '#6b3825', '#9a5c3b'], shoulders: 178 },
-  anya: { id: 'anya', f: { ...kid, chy: 128, cw: 101, jw: 76, ew: 31, eh: 22 }, skin: ['#fde0ca', '#e9bba2', '#b2806f', '#70494e'], dark: '#33203a', blush: '#e07a6c', blushA: .42, lip: ['#d9807c', '#b35f60'], lash: '#4a3228', brow: '#a97f4e', eye: ['#9ec07e', '#5f8a52', '#26402c'], hair: ['#a87a3f', '#d3a95e', '#f0d28c'], shoulders: 132 },
-  kostya: { id: 'kostya', f: { ...kid, cw: 107, jw: 87, nw: 16, mw: 28 }, skin: ['#fbd9bf', '#e5b194', '#ac7762', '#6b4347'], dark: '#33203a', blush: '#e07058', blushA: .36, freckles: 1, gap: 1, lip: ['#d17a70', '#a95a56'], lash: '#3a2620', brow: '#8a6038', eye: ['#7fb0d8', '#3f77a8', '#1c3854'], hair: ['#6e4c2c', '#94693f', '#bd915c'], shoulders: 128 },
-  misha: { id: 'misha', f: { ...kid, eh: 26, ir: 20.5, ew: 33, chy: 121, jw: 79, top: -166 }, skin: ['#fde6d8', '#ecc6b4', '#b58d84', '#735560'], dark: '#2f2440', blush: '#df8a80', blushA: .3, lip: ['#d48c88', '#ad6a6a'], lash: '#5a463c', brow: '#cdb184', eye: ['#c3cdd4', '#8595a3', '#333d4a'], hair: ['#c9ab74', '#ecd9a6', '#fff4d0'], shoulders: 116 },
+  sergey: { id: 'sergey', f: man, skin: ['#efcdb0', '#cc9d86', '#8a6158', '#42303c'], stubble: 1, lip: '#9b6460', eye: ['#9fb9c4', '#4a6876', '#131c26'], hair: ['#2c211f', '#4a382f'], shoulders: 216, hs: 1 },
+  lena: { id: 'lena', f: woman, skin: ['#f3d3bd', '#d3a189', '#8f6257', '#4a3440'], lip: '#b0575c', eye: ['#b0824a', '#6b4526', '#1d120c'], hair: ['#4a271c', '#8a5640'], shoulders: 190, hs: .97 },
+  anya: { id: 'anya', f: { ...kid, cw: 96, jw: 49, chin: 124, chy: 144, my: 89, ny: 53, eh: [18.5, 25] }, skin: KID, lip: '#b9696a', eye: ['#8fae86', '#4a6b48', '#16241a'], hair: ['#8a6a3c', '#c9a462'], shoulders: 138, hs: .92 },
+  kostya: { id: 'kostya', f: { ...kid, mw: 28 }, skin: KID, freckles: 1, gap: 1, lip: '#a9625c', eye: ['#7fa8cc', '#3a6488', '#131f2e'], hair: ['#4f3826', '#7d5c3c'], shoulders: 132, hs: .92 },
+  misha: { id: 'misha', f: { ...kid, eh: [22.5, 28], ir: 20, chin: 112, chy: 132, my: 82, ny: 47, mw: 23 }, skin: ['#f3d8c8', '#d3aa98', '#8f6a64', '#473848'], lip: '#b0706e', eye: ['#b9c6d0', '#667684', '#1a222c'], hair: ['#b39f6e', '#e6d8a8'], shoulders: 122, hs: .92 },
 };
