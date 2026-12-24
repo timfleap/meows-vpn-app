@@ -1,0 +1,19 @@
+// Сцена: декорации рисуются один раз в большой холст (резкий и размытый), герои освещаются отдельно.
+import { W, H, at, el, lg, rg } from '../../04-zero-gravity/src/kit.js';
+import { layer } from '../../06-last-call/src/atmo.js';
+const cv = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, w | 0), height: Math.max(1, h | 0) }), S = {};
+export function blur(src, n) { let c = src; const steps = [[src.width, src.height]]; for (let i = 0; i < n; i++) { const d = cv(c.width / 2, c.height / 2), x = d.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, d.width, d.height); c = d; steps.push([d.width, d.height]); } for (let i = n - 1; i >= Math.min(1, n - 1); i--) { const d = cv(...steps[i]), x = d.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, d.width, d.height); c = d; } return c; }
+export function decor(g, id, box, paint, soft = 0) { // box = [x, y, w, h] в координатах мира
+  const [x, y, w, h] = box; S[id] ??= {}; if (!S[id][0]) { const c = cv(w, h), q = c.getContext('2d'); q.translate(-x, -y); paint(q); S[id][0] = c; } S[id][soft] ??= blur(S[id][0], soft); g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(S[id][soft], x, y, w, h); g.restore();
+}
+// Герои одного плана: tint = [верх, низ] умножается только на фигуру, rim — светящийся край
+export function toon(g, fn, { tint = ['#fff3e0', '#a99ab8'], rim = '#ffd9a0', dx = -6, dy = -5, a = .75, soft = .35, y0 = 300, y1 = 1500 } = {}) {
+  const A = layer('tA'), B = layer('tB'), p = A.getContext('2d'), b = B.getContext('2d'), T = g.getTransform(); p.setTransform(1, 0, 0, 1, 0, 0); p.globalAlpha = 1; p.globalCompositeOperation = 'source-over'; p.clearRect(0, 0, W, H); p.setTransform(T); p.save(); fn(p); p.restore(); p.setTransform(1, 0, 0, 1, 0, 0);
+  if (tint) { b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'copy'; b.globalAlpha = 1; b.drawImage(A, 0, 0); p.globalAlpha = 1; p.globalCompositeOperation = 'multiply'; p.fillStyle = lg(p, 0, y0, 0, y1, ...tint); p.fillRect(0, 0, W, H); p.globalCompositeOperation = 'destination-in'; p.drawImage(B, 0, 0); p.globalCompositeOperation = 'source-over'; }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(A, 0, 0); if (a > 0) for (const [k, q] of soft ? [[1, a], [3.2, a * soft]] : [[1, a]]) { b.globalAlpha = 1; b.globalCompositeOperation = 'copy'; b.drawImage(A, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = rim; b.fillRect(0, 0, W, H); b.globalCompositeOperation = 'destination-out'; b.drawImage(A, -dx * k, -dy * k); g.globalAlpha = q; g.globalCompositeOperation = 'screen'; g.drawImage(B, 0, 0); } g.restore();
+}
+export function near(g, k, fn, a = 1) { // размытый передний план: рисуем мелко, растягиваем
+  const s = 1 / k, L = layer('nr' + k, Math.ceil(W * s), Math.ceil(H * s)), q = L.getContext('2d'), T = g.getTransform(); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, L.width, L.height); q.setTransform(T.a * s, T.b * s, T.c * s, T.d * s, T.e * s, T.f * s); q.save(); fn(q); q.restore(); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.imageSmoothingQuality = 'high'; g.drawImage(L, 0, 0, W, H); g.restore();
+}
+export const drop = (g, x, y, rx, ry, a = .5) => at(g, x, y, () => { g.scale(1, ry / rx); g.fillStyle = rg(g, 0, 0, rx, `rgba(8,5,16,${a})`, `rgba(8,5,16,${a * .55})`, 'rgba(8,5,16,0)'); g.fillRect(-rx, -rx, rx * 2, rx * 2); });
+export function snow(g, t, [x, y, w, h], n = 40, a = .8) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#e8f1ff'; for (let i = 0; i < n; i++) { const q = i * 97.13 % 1, z = .5 + (i * 0.618 % 1), X = x + ((i * 137.5 + Math.sin(t * .8 + i) * 16 + t * 9 * z) % w + w) % w, Y = y + ((i * 211.7 + t * 58 * z) % h + h) % h; g.globalAlpha = a * (.35 + z * .4); el(g, X, Y, 1.4 * z + .8, 1.6 * z + .8, '#e8f1ff'); } g.restore(); }
