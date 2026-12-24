@@ -68,7 +68,8 @@ class Show:
         w.root.location = (60.43, lerp(1.12, .86, go) + .06 * sc, .02); w.root.rotation_euler = (0, 0, -.4 + .2 * wet); w.trunk.location = (0, 0, .012 * math.sin(t * 3)); w.trunk.rotation_euler = (.03 - .14 * sc, .05 * math.sin(t * 3.4) * (1 - sc), 0); w.head.rotation_euler = (-.02 - .1 * sc + .06 * mc, .13 * math.sin(t * 3.1) * (1 - sc), .1 * math.sin(t * 2.2) * (1 - sc)); w.face.pose(look=(-.25 * (1 - wet), .12), blink=max(blink(t, (17.0, 18.1, 19.9, 21.4)), wet * (1 - ease(t, 25.3, 25.4)), blink(t, (26.0,))), brow=.5 + .7 * sc, sad=.1 + .6 * sc, smile=lerp(.9, -.4, sc), open=max(mc, .55 * sc * (1 - wet), .12 * (1 - sc)), wide=.3 + .7 * sc)
         wave = ease(t, 16.7, 17.0) * (1 - ease(t, 19.4, 19.9)); w.reach(1, Vector((.24, -.14, .62)).lerp(Vector((.27, -.26, 1.0 + .03 * math.sin(t * 9))), wave).lerp(Vector((.16, -.3, 1.02)), sc), Vector((-.8, -.5, -.2)).lerp(Vector((.35, -.35, 1)), max(wave, sc)), (0, -1, .2), False); w.reach(0, Vector((-.2, -.2, .64)).lerp(Vector((-.17, -.3, 1.0)), sc), Vector((.9, -.4, .1)).lerp(Vector((-.3, -.35, 1)), sc), (0, -1, .2), False)
         for i, (o, X, Z) in enumerate(w.wet): f = (max(0, t - POP - .2) * .35 + i * .3) % 1; zz = Z - .05 * f * f; q2 = w.face.S(X, zz); o.hide_render = not q2 or wet < .5; o.location = (X, (q2.y if q2 else 0) - .004, zz)
-        if t < OPEN: show(w.root, False)
+        if t < OPEN + .16: show(w.root, False)
+        n = ease(t, OPEN + .1, OPEN + .36); n += .1 * math.sin(PI * clamp((t - OPEN - .3) / .2)); w.root.scale = (2 - n if n > .5 else 1.5, 1, n + .001)   # выпрыгивает в проём
         if pop:   # крышка улетела, фонтан
             u = t - POP; top = s.ten.location + Vector((0, 0, .28)); s.cap.location = (.3 * u, 0, 4.2 * u - 1.5 * u * u) if u < 1 else (0, 0, 9)
             for i, o in enumerate(s.foam):
