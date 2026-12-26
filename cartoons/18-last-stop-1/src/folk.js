@@ -2,7 +2,10 @@
 import { at, el, lerp, lg, line, path, rg, rng } from '../../04-zero-gravity/src/kit.js';
 import { human } from '../../06-last-call/src/people.js';
 const BODY = 'M-270 430 C-250 262 -140 222 -58 196 L58 196 C140 222 250 262 270 430 L300 900 L-300 900 Z';
-const solo = (g, o) => { g.save(); human(g, o); g.restore(); };
+const solo = (g, o, shaved) => { // shaved — без щетины: human() ставит её точками 2.4 x 4, пропускаем их
+  g.save(); if (shaved) { const f = g.fillRect; g.fillRect = (x, y, w, h) => w === 2.4 || f.call(g, x, y, w, h); } human(g, o); delete g.fillRect; g.restore();
+};
+const inside = (g, d, fn) => { g.save(); g.clip(new Path2D(d)); fn(); g.restore(); };
 const INK = '#141022';
 function hairs(g, n, seed, box, cols, len, w = 2.4) { // пучки волос: короткие штрихи внутри области box
   const r = rng(seed); g.save(); g.lineCap = 'round';
@@ -11,8 +14,8 @@ function hairs(g, n, seed, box, cols, len, w = 2.4) { // пучки волос: 
 }
 function beanie(g) { // горчичная шапка Виктора: по ней его узнаём и со спины
   const c = lg(g, -120, -240, 120, -90, '#f2b544', '#d58a26', '#8a4d1e');
-  path(g, 'M-124 -96 C-140 -230 -70 -268 2 -270 C76 -268 142 -230 124 -96 Z', c, INK, 5);
-  g.save(); g.globalAlpha *= .4; for (let i = -4; i <= 4; i++) path(g, `M${i * 24} -262 C${i * 30} -220 ${i * 31} -170 ${i * 30} -122`, null, '#7a3f18', 5); g.restore();
+  const D = 'M-124 -96 C-140 -230 -70 -268 2 -270 C76 -268 142 -230 124 -96 Z'; path(g, D, c);
+  inside(g, D, () => { g.globalAlpha *= .4; for (let i = -4; i <= 4; i++) path(g, `M${i * 12} -272 C${i * 27} -230 ${i * 31} -170 ${i * 30} -122`, null, '#7a3f18', 5); }); path(g, D, null, INK, 5);
   path(g, 'M-130 -92 C-132 -134 -126 -146 -112 -150 C-40 -170 40 -170 112 -150 C126 -146 132 -134 130 -92 C60 -116 -60 -116 -130 -92 Z', lg(g, -130, 0, 130, 0, '#ffc85c', '#e09a30', '#96551f'), INK, 5);
   g.save(); g.globalAlpha *= .5; for (let i = -6; i <= 6; i++) line(g, [[i * 19, -158 + Math.abs(i) * 1.6], [i * 19.6, -114 + Math.abs(i) * 2.6]], '#8a4d1e', 4); g.restore();
 }
@@ -36,9 +39,9 @@ export function guest(g, t, { ear = 0, mouth = 0, fear = 0, grief = 0, ...o } = 
   path(g, 'M-86 176 C-60 230 60 230 86 176 L104 250 C60 312 -60 312 -104 250 Z', lg(g, -100, 0, 100, 0, '#a8364a', '#7a2238', '#481426'), INK, 5); path(g, 'M-20 270 L46 262 L78 560 L4 580 Z', lg(g, 0, 260, 0, 580, '#96304a', '#561a30'), INK, 5);
   for (let i = 0; i < 4; i++) line(g, [[-84 + i * 8, 200 + i * 16], [84 - i * 8, 204 + i * 16]], '#d8607033', 4);
   for (const s of [-1, 1]) path(g, `M${s * 92} 200 L${s * 176} 250 L${s * 132} 372 L${s * 164} 398 L${s * 66} 640 C${s * 96} 460 ${s * 104} 320 ${s * 92} 200 Z`, lg(g, 0, 200, 0, 600, '#4b5074', '#262a45'), INK, 5);
-  solo(g, { t, mouth, fear, tone: '#aeb4c2', fringe: false, ...o });
-  path(g, 'M-116 -22 C-136 -150 -96 -216 0 -220 C100 -218 138 -150 116 -22 C112 -72 108 -104 88 -132 C40 -152 -30 -152 -84 -126 C-106 -100 -112 -70 -116 -22 Z', lg(g, -120, -200, 120, -40, '#eef1f6', '#b9c0ce', '#747b90'), INK, 4);
-  g.save(); g.globalAlpha *= .55; for (let i = 0; i < 9; i++) path(g, `M${-84 + i * 20} -130 C${-74 + i * 18} -180 ${-34 + i * 13} -206 ${10 + i * 9} -210`, null, i % 2 ? '#8b93a6' : '#ffffff', 3); g.restore();
+  solo(g, { t, mouth, fear, tone: '#aeb4c2', fringe: false, ...o }, true);
+  const HR = 'M-116 -22 C-136 -150 -96 -216 0 -220 C100 -218 138 -150 116 -22 C112 -72 108 -104 88 -132 C40 -152 -30 -152 -84 -126 C-106 -100 -112 -70 -116 -22 Z'; path(g, HR, lg(g, -120, -200, 120, -40, '#f6f8fc', '#cdd3df', '#868da2'));
+  inside(g, HR, () => { g.globalAlpha *= .55; for (let i = 0; i < 9; i++) path(g, `M${-84 + i * 20} -130 C${-74 + i * 18} -180 ${-34 + i * 13} -206 ${10 + i * 9} -210`, null, i % 2 ? '#8b93a6' : '#ffffff', 3); }); path(g, HR, null, INK, 4);
   for (const y of [-104, -86]) path(g, `M-46 ${y + 4} Q0 ${y - 5} 46 ${y + 4}`, null, '#8a655a66', 3.4); path(g, 'M-9 -62 L-5 -42 M9 -62 L6 -42', null, '#8a655a88', 3.4);
   for (const s of [-1, 1]) { for (let i = -1; i < 2; i++) line(g, [[s * 84, -26 + i * 9], [s * 98, -30 + i * 15]], '#8a655a88', 3); path(g, `M${s * 24} 34 C${s * 50} 48 ${s * 62} 70 ${s * 60} 104`, null, '#8a655a88', 4.5); path(g, `M${s * 30} -2 Q${s * 50} ${10 + grief * 3} ${s * 72} -4`, null, '#8a655a77', 3.4); }
   path(g, 'M0 46 C-20 40 -48 50 -62 84 C-44 86 -22 82 0 70 C22 82 44 86 62 84 C48 50 20 40 0 46 Z', lg(g, 0, 40, 0, 90, '#e8ecf3', '#a3aabb'), '#59607488', 3); hairs(g, 34, 3, [-46, 52, 46, 64], ['#ffffff', '#7f879b'], [0, 14], 2);
