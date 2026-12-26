@@ -27,14 +27,14 @@ load@19:0-.2 rise@19:5-.1 stare@19:9-.05
 hold@20:0-.4 brake@20:1-.05 last@20:3-.1
 stop@20:3+1.15 title@20:3+3.6
 """
-MARK = {"r": "убийство? Нужно сегодня. некоторые. Два года Лёд. выпрыгнешь. Уже. притормозите. зеркало.", "y": "таксист, Лосев. Лосев… чужому Константин, Константин. десять панель. «Папа Витя». Моё Дети пассажир выручить:"}
+MARK = {"r": "убийство? Нужно сегодня. некоторые. Два года Лёд. выпрыгнешь. Уже. притормозите. зеркало. Лёд,", "y": "таксист, Лосев Лосев… чужому Константин, Константин. десять панель. «Папа Витя». Моё Дети пассажир выручить:"}
 COL = {w: k for k, s in MARK.items() for w in s.split()}
 FILE = {"n": "narrator", "p": "passenger", "v": "viktor"}
 rows = [r.split(" ", 1) for r in open("voice/words.txt").read().splitlines() if r and r[0] != "#"]
 t, lines = 0., []
 for (who, s), gap in zip(rows, GAP, strict=True):
     ws = [(w, float(a), float(b)) for w, a, b in (q.rsplit(" ", 2) for q in s.split(";"))]
-    t += gap; a, b = ws[0][1] - .05, ws[-1][2] + .12; a = max(0, a)
+    t += gap; a, b = ws[0][1] - .14, ws[-1][2] + .12; a = max(0, a)
     lines.append({"who": who, "src": [FILE[who], round(a, 3), round(b, 3)], "start": round(t, 3), "end": round(t + b - a, 3),
                   "words": [{"w": w, "t": round(t + p - a, 3), "e": round(t + q - a, 3), "c": COL.get(w, "")} for w, p, q in ws]})
     t += b - a
