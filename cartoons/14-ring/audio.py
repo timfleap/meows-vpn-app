@@ -2,13 +2,13 @@
 import sys, json, os, wave; sys.path.insert(0, "../06-last-call")
 from synth import *
 END = 15.; N = int(END * SR); CUT = [0, 3, 5, 6.5, 8, 11, 13.5, 14.8]; FLASH = 11.95
-W = json.load(open("voice/words.json"))   # слова в исходных записях: файл -> [[слово, начало, конец], …]
+W = json.load(open("voice/words.json"))   # слова в записях (после client-tempo): файл -> [[слово, начало, конец], …]
 LINES = [("owner", 0., 2.62, .28), ("owner", 2.86, 4.85, 3.02), ("owner", 5.26, 6.62, 6.6)] + [tuple(x) for x in W.get("client-lines", [])]   # кто, отрезок записи, время в ролике
 vo, fx = np.zeros(N), np.zeros(N); words = {"owner": [], "client": []}
 def put(b, x, at, g=1.): i = int(at * SR); x = x[:max(0, N - i)]; b[i:i + len(x)] += x * g
 f = {"owner": "voice/owner.mp3", "client": W.get("client-file", "")}
 for who, a, b, at in LINES:
-    x = load(f[who])[int(a * SR):int(b * SR)]; x = band(x, 70, 12000); x = fade(x / (np.sqrt((x ** 2)[np.abs(x) > .02].mean()) + 1e-6) * .16, .01, .05); room = .05 if at < 5 else .12
+    x = load(f[who], f"atempo={W.get(who + '-tempo', 1)}")[int(a * SR):int(b * SR)]; x = band(x, 70, 12000); x = fade(x / (np.sqrt((x ** 2)[np.abs(x) > .02].mean()) + 1e-6) * .16, .01, .05); room = .05 if at < 5 else .12
     put(vo, x + room * norm(verb(x, .45, 4500)[:len(x)]) * np.abs(x).max(), at)
     if at > 5: words[who] += [[w, round(s - a + at, 3), round(min(e, b) - a + at, 3)] for w, s, e in W[who] if a - .05 <= s < b]
 json.dump(words, open("out/words.json", "w"), ensure_ascii=False)

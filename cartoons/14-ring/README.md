@@ -13,6 +13,6 @@
 | `voice/words.json` | время слов в записях и расстановка реплик клиента (`client-file`, `client-lines`) |
 | `audio.py` | голоса и шумы синтезом, без музыки → `out/mix.wav`, `out/words.json` |
 
-Голос хозяина: ElevenLabs v4, Nester Surovy (`pM78bgjPVk0JXtaEnFoj`).
+Голос хозяина: ElevenLabs v4, Nester Surovy (`pM78bgjPVk0JXtaEnFoj`). Голос клиента: ElevenLabs Flash v2.5, Artyom (`1N8eLao9qEQnSQk4V28c`), замедлен до 0,88 и разрезан по репликам.
 
 Сборка: `python3 audio.py`, потом `NODE_PATH=$(npm root -g) node render.cjs`, `./encode.sh` → `out/ring.mp4`. Готовые кадры рендер пропускает: после правок удали `out/frames`. Шрифт вывески берётся из `../04-zero-gravity/node_modules`.
