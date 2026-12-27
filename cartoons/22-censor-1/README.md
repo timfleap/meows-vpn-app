@@ -14,6 +14,6 @@
 | `src/set.js`, `src/home.js` | кабинет, коридор, двор колонии; кухня, улица, дома |
 | `src/shots1.js` … `shots4.js` | 47 планов по порядку: завязка, адрес и подделка, дом напротив и ошибка, финал |
 | `src/cover.js` | обложка (`node render.cjs cover`) |
-| `audio.py` | сведение голосов, музыка и шумы синтезом, чужих сэмплов нет |
+| `audio.py` | сведение голосов и шумы синтезом, чужих сэмплов нет; фоновая музыка выключена (`MUSIC = False`) |
 
 **Сборка:** `npm ci` в `../04-zero-gravity` (шрифты), потом `python3 story.py && python3 audio.py && NODE_PATH=$(npm root -g) node render.cjs && ./encode.sh` → `out/censor-1.mp4`. Рендер ≈3 минуты.

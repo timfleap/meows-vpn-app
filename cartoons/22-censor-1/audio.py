@@ -3,7 +3,8 @@ import json, sys, wave
 sys.path.insert(0, "../06-last-call")
 from synth import *
 D = json.load(open("out/timing.json")); TOT = D["total"]; N = int(TOT * SR); tt = np.arange(N) / SR; L = D["lines"]; S = {s["id"]: s["start"] for s in D["shots"]}; O = [s["id"] for s in D["shots"]]; E = lambda k: S[O[O.index(k) + 1]]; END = S["title"]
-vox, bg, hits = (np.zeros((2, N)) for _ in range(3))
+MUSIC = False  # владелец: без фоновой музыки, голоса и шумы не менять
+vox, bg, hits, mus = (np.zeros((2, N)) for _ in range(4))
 def add(bus, at, x, v=1., pan=0.):
     i = int(max(0, at) * SR); x = x[:max(0, N - i)]; bus[0, i:i + len(x)] += x * v * min(1, 1 - pan); bus[1, i:i + len(x)] += x * v * min(1, 1 + pan)
 def wide(bus, at, x, v, d=1.2, br=5000): add(bus, at, verb(x, d, br, 1), v, -1); add(bus, at, verb(x, d, br, 2), v, 1)
@@ -23,10 +24,10 @@ for i in range(int(TOT / BAR)):
     c = CH[i % 4]
     for j, k in enumerate((c[1], c[2], c[3], c[2], c[1] + 12, c[2])):
         q = i * BAR + j * .4
-        if not any(a <= q < b for a, b in quiet): add(bg, q, note(nt(k)), .1 if j else .14, (-.3, .3)[j % 2])
+        if not any(a <= q < b for a, b in quiet): add(mus, q, note(nt(k)), .1 if j else .14, (-.3, .3)[j % 2])
     q = i * BAR
-    if not any(a <= q < b for a, b in quiet): add(bg, q, fade(glide(np.full(int(2.3 * SR), nt(c[0]) / 2.)) * np.exp(-tl(2.3) * .9), .03, .4), .16)
-pad = fade(cluster(TOT, 55, 6), .5, .5) * env((0, .5), (S["yard"], .2), (S["mask"], .3), (S["chill"], 1), (S["sack"], .5), (S["forge"], .3), (S["lights"], .5), (S["peek"], 1.2), (S["morn"], .3), (S["typo"], .8), (S["door"], 1.1), (S["slide"], .8), (S["name"], 1.4), (S["ring"], .7), (S["horror"], 1.5), (END, 1.6), (END + .1, .5), (TOT, 0)); add(bg, 0, pad, .17)
+    if not any(a <= q < b for a, b in quiet): add(mus, q, fade(glide(np.full(int(2.3 * SR), nt(c[0]) / 2.)) * np.exp(-tl(2.3) * .9), .03, .4), .16)
+pad = fade(cluster(TOT, 55, 6), .5, .5) * env((0, .5), (S["yard"], .2), (S["mask"], .3), (S["chill"], 1), (S["sack"], .5), (S["forge"], .3), (S["lights"], .5), (S["peek"], 1.2), (S["morn"], .3), (S["typo"], .8), (S["door"], 1.1), (S["slide"], .8), (S["name"], 1.4), (S["ring"], .7), (S["horror"], 1.5), (END, 1.6), (END + .1, .5), (TOT, 0)); add(mus, 0, pad, .17)
 wind = noise(TOT, 180, 900)[:N] * (.7 + .3 * np.sin(tt * 1.7)); W = np.zeros(N)
 for k in ("yard", "three", "dark", "lights", "stand", "out"): W += np.interp(tt, [S[k] - .05, S[k] + .1, E(k) - .1, E(k) + .05], [0, 1, 1, 0])
 add(bg, 0, wind * W, .16)
@@ -72,10 +73,11 @@ add(hits, L[57]["end"], boom(2.), .9); add(hits, S["turn"] + .5, riser(.75), .3)
 c = S["out"] + .62; clack(c, 1.3); add(hits, c + .02, boom(1.6), .8); add(hits, END, boom(2.4), .7); ding(END + .6, 392, .2, 4); ding(END + 1., 370, .18, 3)
 for i in range(3): add(hits, S["out"] + .12 + i * .3 if i < 2 else c + .2, beep(425, .16), .05)
 # --- сведение: под словами фон тише голоса минимум на 9 дБ
-fon = bg + hits
+fon, duck = bg + hits + mus, np.ones(N)  # приглушение считаем с музыкой, чтобы шумы остались на прежней громкости
 for l in L:
     i, j = int(l["start"] * SR), int(l["end"] * SR); p = lambda x: np.sqrt((x[:, i:j] ** 2).mean()) + 1e-9; r = p(vox) / p(fon)
-    fon *= 1 - (1 - np.clip(r / 3.2, .1, 1)) * np.clip((tt - l["start"] + .16) / .12, 0, 1) * np.clip((l["end"] + .04 - tt) / .06, 0, 1)
+    k = 1 - (1 - np.clip(r / 3.2, .1, 1)) * np.clip((tt - l["start"] + .16) / .12, 0, 1) * np.clip((l["end"] + .04 - tt) / .06, 0, 1); fon *= k; duck *= k
+if not MUSIC: fon = (bg + hits) * duck
 mix = np.tanh((vox * 1.2 + fon * 1.2) * 1.1) * .95 * np.clip((TOT - tt) / .3, 0, 1)
 with wave.open("out/mix.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix.T * 32000).astype("<i2").tobytes())
 db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); q = [db(vox[:, int(l["start"] * SR):int(l["end"] * SR)]) - db(fon[:, int(l["start"] * SR):int(l["end"] * SR)]) for l in L]
