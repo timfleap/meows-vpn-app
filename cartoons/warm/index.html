@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><canvas id="c" width="1920" height="1200"></canvas>
+<script type="module">
+import { at } from '../04-zero-gravity/src/kit.js';
+import { SKIN, TONE, head } from './src/head.js';
+import { arm, fist, grip, palm, suit, tank, tube } from './src/body.js';
+const g = document.getElementById('c').getContext('2d'), S = [SKIN.warm.hi, SKIN.warm.base, SKIN.warm.mid, SKIN.warm.dark]; g.fillStyle = '#8a5a4a'; g.fillRect(0, 0, 1920, 1200);
+const M = { stubble: 1, tired: 1 }, D = { L: SKIN.grey, kind: 'slick', tone: TONE.slate, age: 1, iris: ['#c8d0d0', '#7a868a', '#2a3036'] };
+at(g, 280, 340, () => { tank(g); head(g, { ...M }); }, 0, .85); at(g, 800, 340, () => { tank(g); head(g, { ...M, dir: 1, fear: 1, mouth: .7, sweat: 1, look: [.6, 0] }); }, 0, .85); at(g, 1300, 340, () => { suit(g); head(g, { ...D, rage: 1, teeth: 1, bruise: 1 }); }, 0, .85); at(g, 1720, 340, () => { suit(g); head(g, { ...D, dir: 1, smile: 1, bruise: 1 }); }, 0, .85);
+at(g, 140, 1000, () => fist(g, SKIN.warm)); at(g, 420, 1020, () => palm(g, SKIN.grey)); at(g, 700, 1000, () => grip(g, SKIN.warm)); arm(g, [900, 900], [1050, 1120], [1240, 980], 100, S); tube(g, 'M1350 1100 C1500 900 1600 1200 1860 960', 110, ['#9aa2ac', '#5a626c', '#3a4049', '#23272e'], { folds: 40 });
+window.ready = true;
+</script>
