@@ -14,6 +14,7 @@
 | `src/set.js`, `src/home.js` | кабинет, коридор, двор колонии; кухня, улица, дома |
 | `src/shots1.js` … `shots4.js` | 47 планов по порядку: завязка, адрес и подделка, дом напротив и ошибка, финал |
 | `src/cover.js` | обложка (`node render.cjs cover`) |
-| `audio.py` | сведение голосов и шумы синтезом, чужих сэмплов нет; фоновая музыка выключена (`MUSIC = False`) |
+| `audio.py` | сведение голосов и шумы синтезом, чужих сэмплов нет |
+| `score.py` | музыка и «вау»-эффекты ElevenLabs из `sound/` (842 кредита): моменты, громкость `VOL`, тишина на «ПРИВЕТ КОЛЯ». Тему `sound/theme.mp3` берём и в серии 2–4 |
 
 **Сборка:** `npm ci` в `../04-zero-gravity` (шрифты), потом `python3 story.py && python3 audio.py && NODE_PATH=$(npm root -g) node render.cjs && ./encode.sh` → `out/censor-1.mp4`. Рендер ≈3 минуты.

@@ -2,8 +2,9 @@
 import json, sys, wave
 sys.path.insert(0, "../06-last-call")
 from synth import *
+from score import build
 D = json.load(open("out/timing.json")); TOT = D["total"]; N = int(TOT * SR); tt = np.arange(N) / SR; L = D["lines"]; S = {s["id"]: s["start"] for s in D["shots"]}; O = [s["id"] for s in D["shots"]]; E = lambda k: S[O[O.index(k) + 1]]; END = S["title"]
-MUSIC = False  # владелец: без фоновой музыки, голоса и шумы не менять
+# mus — старая музыка синтезом: в звук не идёт, нужна только для расчёта приглушения шумов
 vox, bg, hits, mus = (np.zeros((2, N)) for _ in range(4))
 def add(bus, at, x, v=1., pan=0.):
     i = int(max(0, at) * SR); x = x[:max(0, N - i)]; bus[0, i:i + len(x)] += x * v * min(1, 1 - pan); bus[1, i:i + len(x)] += x * v * min(1, 1 + pan)
@@ -77,8 +78,10 @@ fon, duck = bg + hits + mus, np.ones(N)  # приглушение считаем
 for l in L:
     i, j = int(l["start"] * SR), int(l["end"] * SR); p = lambda x: np.sqrt((x[:, i:j] ** 2).mean()) + 1e-9; r = p(vox) / p(fon)
     k = 1 - (1 - np.clip(r / 3.2, .1, 1)) * np.clip((tt - l["start"] + .16) / .12, 0, 1) * np.clip((l["end"] + .04 - tt) / .06, 0, 1); fon *= k; duck *= k
-if not MUSIC: fon = (bg + hits) * duck
-mix = np.tanh((vox * 1.2 + fon * 1.2) * 1.1) * .95 * np.clip((TOT - tt) / .3, 0, 1)
+fon = (bg + hits) * duck; theme, fx, PLAN = build(D, S, L, N)
+mix = np.tanh((vox * 1.2 + fon * 1.2 + theme + fx) * 1.1) * .95 * np.clip((TOT - tt) / .3, 0, 1)
 with wave.open("out/mix.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix.T * 32000).astype("<i2").tobytes())
 db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); q = [db(vox[:, int(l["start"] * SR):int(l["end"] * SR)]) - db(fon[:, int(l["start"] * SR):int(l["end"] * SR)]) for l in L]
 print("голос минус фон, дБ: мин %.1f, реплика %d; среднее %.1f" % (min(q), int(np.argmin(q)), np.mean(q)))
+q = [db(vox[0, int(l["start"] * SR):int(l["end"] * SR)]) - db((theme + fx)[int(l["start"] * SR):int(l["end"] * SR)] / 1.2) for l in L]; print("голос минус музыка с эффектами: мин %.1f, реплика %d; среднее %.1f" % (min(q), int(np.argmin(q)), np.mean(q)))
+print("эффекты:", *(f"{n} {a:.1f}" for n, a, *_ in PLAN))
