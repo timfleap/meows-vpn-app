@@ -1,13 +1,13 @@
 // Герои «Конечной». Лицо рисует human() из «Последнего звонка», здесь — приметы: шапка, седина, усы, морщины, одежда.
 import { at, el, lerp, lg, line, path, rg, rng } from '../../04-zero-gravity/src/kit.js';
 import { human } from '../../06-last-call/src/people.js';
-const BODY = 'M-270 430 C-250 262 -140 222 -58 196 L58 196 C140 222 250 262 270 430 L300 900 L-300 900 Z';
-const solo = (g, o, shaved) => { // shaved — без щетины: human() ставит её точками 2.4 x 4, пропускаем их
+export const BODY = 'M-270 430 C-250 262 -140 222 -58 196 L58 196 C140 222 250 262 270 430 L300 900 L-300 900 Z';
+export const solo = (g, o, shaved) => { // shaved — без щетины: human() ставит её точками 2.4 x 4, пропускаем их
   g.save(); if (shaved) { const f = g.fillRect; g.fillRect = (x, y, w, h) => w === 2.4 || f.call(g, x, y, w, h); } human(g, o); delete g.fillRect; g.restore();
 };
-const inside = (g, d, fn) => { g.save(); g.clip(new Path2D(d)); fn(); g.restore(); };
+export const inside = (g, d, fn) => { g.save(); g.clip(new Path2D(d)); fn(); g.restore(); };
 const INK = '#141022';
-function hairs(g, n, seed, box, cols, len, w = 2.4) { // пучки волос: короткие штрихи внутри области box
+export function hairs(g, n, seed, box, cols, len, w = 2.4) { // пучки волос: короткие штрихи внутри области box
   const r = rng(seed); g.save(); g.lineCap = 'round';
   for (let i = 0; i < n; i++) { const x = lerp(box[0], box[2], r()), y = lerp(box[1], box[3], r()); g.globalAlpha = .25 + r() * .5; g.strokeStyle = cols[i % cols.length]; g.lineWidth = w * (.6 + r()); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + len[0] * .5 + (r() - .5) * 8, y + len[1] * .4, x + len[0], y + len[1]); g.stroke(); }
   g.restore();
