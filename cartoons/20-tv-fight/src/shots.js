@@ -8,7 +8,7 @@ import { dial, plug, pliers, slipper } from './props.js';
 import { doorway, room, sideboard, socket, studio, tv } from './set.js';
 import { burst, scan, slices, snowy, sparks } from './fx.js';
 import second from './shots2.js';
-const jolt = (g, t, a, d) => { const [x, y] = shake(t, d, a); g.translate(W / 2 + x, 900 + y); g.scale(1.05, 1.05); g.translate(-W / 2, -900); };
+export const jolt = (g, t, a, d) => { const [x, y] = shake(t, d, a); g.translate(W / 2 + x, 900 + y); g.scale(1.05, 1.05); g.translate(-W / 2, -900); };
 const snap = t => t <= 0 ? 0 : 1 - Math.exp(-t * 13) * Math.cos(t * 17); // резкий рывок с маленьким отскоком
 const greyFist = (g, x, y, r, s) => at(g, x, y, () => { cap(g, [0, 150], [0, 96], 128, CUFF, { cap: 'butt' }); fist(g, SKIN.grey, { bruise: 1 }); }, r, s);
 export default { ...second,
@@ -22,8 +22,8 @@ export default { ...second,
     at(g, 670, 850, () => tv(g, a => { studio(a); at(a, 10, 30, () => anchor(a, { rage: 1, teeth: 1, bruise: 1, dir: 1, look: [.2, .1] }), Math.sin(t * 60) * .012, lerp(.84, 1.08, s)); if (t > .34) greyFist(a, 86, lerp(330, 96, f), 0, lerp(.8, 1.6, f)); snowy(a, -420, -320, 620, 620, u > 0 ? .45 * Math.exp(-u * 6) : .06); }, { bulge: b * 1.5 }), u > 0 ? .04 * Math.exp(-u * 6) * Math.sin(u * 44) : 0, 1.36);
     g.restore(); warm(g, T); burst(g, 640, 960, 170, u / .1, '#e8fff4', '#5affc0'); sparks(g, 640, 960, u / .5, { r: 640, c: ['#d8ffe8', '#5affc0', '#fff'] }); const q = out(t, .5, .75); rim(g, a => at(a, lerp(330, 180, q), lerp(1600, 1730, q), () => manBack(a), lerp(.02, -.24, q), 1.02));
   },
-  pliers(g, { t, T }) { // клещи крутят ручку, из решётки лезет рука
-    const a = Math.sin(t * 16) * .35, k = out(t, .4, .6), p = q => [465 + Math.cos(-.72 + a) * q, 705 + Math.sin(-.72 + a) * q], h = p(560); g.save(); jolt(g, t - .42, 40, .3); room(g, {}); at(g, -340, 1180, () => tv(g, b => { studio(b); snowy(b, -420, -320, 620, 620, .75); }, { knobless: true }), 0, 2.5); g.restore(); warm(g, T); g.save(); jolt(g, t - .42, 40, .3); dial(g, 465, 705, a, 2.4);
+  pliers(g, { t, T, bt = .4 }) { // клещи крутят ручку, из решётки лезет рука
+    const a = Math.sin(t * 16) * .35, k = out(t, bt, bt + .2), p = q => [465 + Math.cos(-.72 + a) * q, 705 + Math.sin(-.72 + a) * q], h = p(560); g.save(); jolt(g, t - bt - .02, 40, .3); room(g, {}); at(g, -340, 1180, () => tv(g, b => { studio(b); snowy(b, -420, -320, 620, 620, .75); }, { knobless: true }), 0, 2.5); g.restore(); warm(g, T); g.save(); jolt(g, t - bt - .02, 40, .3); dial(g, 465, 705, a, 2.4);
     rim(g, q => { at(q, ...p(215), () => pliers(q, .3), -.72 + a - Math.PI / 2, 1.8); arm(q, [1330, 900], [1190, 470], [h[0] + 90, h[1] + 30], 170, S); at(q, h[0], h[1], () => grip(q, SKIN.warm), -.4 + a, 1.35); });
     if (k > 0) { const x = lerp(465, 600, k), y = lerp(1560, 1130, k); for (let i = 0; i < 9; i++) line(g, [[465, 1560], [465 + Math.cos(i * .7) * 400 * k, 1560 + Math.sin(i * .7) * 300 * k]], i % 2 ? '#d8a060' : INK, 20); rim(g, q => { tube(q, `M450 1700 Q470 1480 ${x} ${y + 180}`, 190, SLEEVE, { cap: 'butt' }); greyFist(q, x, y, .12, 1.5); }, { rim: '#c8ffe8' }); } g.restore();
   },
