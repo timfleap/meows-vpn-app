@@ -6,9 +6,11 @@
 
 | Файл | Что в нём |
 |---|---|
-| `src/head.js` | `head(g, {…})`: лицо, причёски `messy` и `slick`, палитры кожи `SKIN`, волос `TONE`, эмоции `fear rage smile sad mouth teeth bruise` |
+| `src/head.js` | `head(g, {…})`: лицо, причёски `messy slick crop short bob`, женское лицо `fem`, слои `under mid over`, палитры кожи `SKIN`, волос `TONE`, эмоции `fear rage smile sad mouth teeth bruise` |
 | `src/body.js` | `arm`, `cap`, `tube`, кисти `fist`, `palm`, `grip`, торсы `tank`, `suit` |
+| `src/extras.js` | `glasses`, `stache`, `beard`, `back` (волосы сзади), `peaked` (фуражка) |
+| `src/wear.js` | `uniform`, `robe`, `sweater`, палитры ткани `CLOTH` |
 | `src/light.js` | `back` — размытый задник с кэшем, `rim` — кант, `warm` и `cold` — свет дня и ночи, `air` — пыль и виньетка, `subs` — субтитры |
 | `sheet.cjs` | лист стиля: `NODE_PATH=$(npm root -g) node sheet.cjs` → `out/sheet.jpg` |
 
-Новая причёска или одежда добавляется сюда, а место действия и предметы — в папку ролика. Образец ролика — `../20-tv-fight/`.
+Новая причёска или одежда добавляется сюда, а место действия и предметы — в папку ролика. Образцы: `../20-tv-fight/` (короткий), `../22-censor-1/` (сериал, много героев и мест).
