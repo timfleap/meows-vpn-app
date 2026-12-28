@@ -3,13 +3,12 @@ import { g, C, txt, cl, pop, at } from './lib.js';
 const S = 74, MAX = 940, pages = []; let ready = false;
 function build() {
   g.font = `900 ${S}px M`; const wd = s => g.measureText(s).width, cut = T.shots.map(s => s.start); let p = null;
-  const show = w => w.w.toUpperCase().replace(/,$/, '');
-  T.words.forEach((w, i) => {
-    const s = show(w), prev = T.words[i - 1], brk = !p || /[.]$/.test(prev.w) || w.w === 'и' || cut.some(c => c > prev.a && c <= w.a + .12), add = l => l.reduce((a, q) => a + wd(q.s + ' '), 0) + wd(s);
-    if (brk) pages.push(p = { a: w.a, lines: [[]] }); let l = p.lines.at(-1);
-    if (l.length && add(l) > MAX) { if (p.lines.length === 2) { pages.push(p = { a: w.a, lines: [[]] }); } else p.lines.push([]); l = p.lines.at(-1); }
-    l.push({ s, ...w }); p.b = w.b;
+  const add = l => l.reduce((a, q) => a + wd(q.s + ' ') + 6, 0); let S0 = null; const sent = [];
+  T.words.forEach((w, i) => {   // фразы → строки
+    const prev = T.words[i - 1], brk = !S0 || /[.!?:]»?$/.test(prev.w) || w.w === 'и' || cut.some(c => c > prev.a && c <= w.a + .12); if (brk) sent.push(S0 = [[]]);
+    let l = S0.at(-1); const q = { s: w.w.toUpperCase(), ...w }; if (l.length && add(l) + wd(q.s) > MAX) S0.push(l = []); l.push(q);
   });
+  for (const L of sent) for (let i = 0, n; i < L.length; i += n) { n = i === 0 && L.length % 2 && L.length > 1 ? 1 : Math.min(2, L.length - i); const lines = L.slice(i, i + n); pages.push(p = { a: lines[0][0].a, b: lines.at(-1).at(-1).b, lines }); }   // нечётная строка идёт первой, чтобы слово не оставалось одно
   ready = true;
 }
 export function captions(t) {

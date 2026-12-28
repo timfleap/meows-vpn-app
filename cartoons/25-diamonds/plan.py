@@ -12,7 +12,7 @@ def main():
     while i < len(W):   # кусок от тишины до тишины
         if W[i][0][0] == "-": i += 1; continue
         j = i
-        while j + 1 < len(W) and W[j + 1][0][0] != "-" and not re.search(r"[.]$", W[j][0]) and W[j][0] not in LONG: j += 1
+        while j + 1 < len(W) and W[j + 1][0][0] != "-" and not re.search(r"[.!?]$", W[j][0]) and W[j][0] not in LONG: j += 1
         a, b = W[i][1], W[j][2]; s = pause(quiet, hop, W[i - 1], W[i])[1] - .05 if i else 0; f = pause(quiet, hop, W[j], W[j + 1])[0] + .06 if j + 1 < len(W) else len(x) / SR; s = max(0, s)
         if j + 1 == len(W): k = len(quiet) - 1; k -= int(np.argmin(quiet[::-1])); f = min(f, k * hop + .06)
         seg = x[int(s * SR):int(f * SR)].copy(); n = int(.012 * SR); seg[:n] *= np.linspace(0, 1, n); seg[-n * 2:] *= np.linspace(1, 0, n * 2)
