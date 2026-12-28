@@ -11,7 +11,7 @@ const mid = id => { const i = T.shots.findIndex(s => s.id === id), a = T.shots[i
   const server = http.createServer((q, r) => { const f = path.join(web, path.normalize(decodeURIComponent(q.url))); if (!f.startsWith(web) || !fs.existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }).end(fs.readFileSync(f)); }).listen(0, '127.0.0.1');
   await new Promise(ok => server.once('listening', ok));
   const jobs = args.length ? args.map((a, i) => [isNaN(a) ? mid(a) : +a, i]) : Array.from({ length: Math.round(T.total * FPS) }, (_, i) => [i / FPS, i]);
-  const name = i => path.join(dir, String(i).padStart(4, '0') + '.jpg'), todo = jobs.filter(j => args.length || !fs.existsSync(name(j[1])));
+  const name = i => path.join(dir, String(i).padStart(4, '0') + '.jpg'), todo = jobs.filter(j => args.length || !fs.existsSync(name(j[1])) && fs.existsSync(path.join(root, 'out/bg', path.basename(name(j[1]))))); // без фона кадр ждёт
   const browser = await chromium.launch();
   await Promise.all(Array.from({ length: Math.min(WORKERS, todo.length) }, async () => {
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });

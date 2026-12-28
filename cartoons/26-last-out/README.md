@@ -23,4 +23,4 @@
 Движок (титры, детали, нарезка голоса, фоны) — в `../25-diamonds/`. Здесь своё: `voice/text.txt` (текст), `align.py` и `snap.py` (время слов), `plan.py` (планы), `src/shots.js` и `src/map.js` (инфографика, схема фойе), `bg.py`, `audio.py`, `pictures.py` и `motion.txt` (запросы нейросетям).
 
 ## Собрать
-`python align.py` (нужен Whisper) → `python3 snap.py && python3 plan.py && python3 audio.py` → `PAINT=<папка нейросетей> python bg.py` → `NODE_PATH=$(npm root -g) node render.cjs` → `./encode.sh`.
+Дверь и медаль правят `door.py` и `medal.py` (после картинок). `python align.py` (нужен Whisper) → `python3 snap.py && python3 plan.py && python3 audio.py` → `PAINT=<папка нейросетей> python bg.py` → `NODE_PATH=$(npm root -g) node render.cjs` → `./encode.sh`.

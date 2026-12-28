@@ -3,7 +3,7 @@ import { g, W, H, C, cl, out, pop, at, txt, ring, tag, dim } from '../../25-diam
 import { map, card, chevrons } from './map.js';
 const word = (w, n = 0) => T.words.filter(q => q.w === w)[n].a, X = 540, red = a => { const v = g.createRadialGradient(X, 960, 500, X, 960, 1200); v.addColorStop(0, 'rgba(255,20,30,0)'); v.addColorStop(1, `rgba(255,20,30,${a})`); g.fillStyle = v; g.fillRect(0, 0, W, H); };
 const num = (s, sub, col, k, y = 560, r = 250) => at(X, y, pop(k / .3), () => { ring(0, 0, r, cl(k / .7), col, 30); txt(s, 0, sub ? -34 : 6, s.length > 3 ? 150 : 220, col, { glow: col }); if (sub) txt(sub, 0, 118, sub.length > 5 ? 56 : 70); });
-const step = (n, s, q, col = C.y) => { at(X, 400, pop(q / .3), () => { g.save(); g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 30; g.fillStyle = col; g.beginPath(); g.roundRect(-440, -80, 880, 160, 80); g.fill(); g.fillStyle = C.dark; g.beginPath(); g.arc(-360, 0, 64, 0, 7); g.fill(); g.restore(); g.shadowBlur = 0; txt(n, -360, 5, 92, col); g.font = '900 60px M'; g.fillStyle = C.dark; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 50, 5); }); };
+const step = (n, s, q, col = C.y, y = 400) => { at(X, y, pop(q / .3), () => { g.save(); g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 30; g.fillStyle = col; g.beginPath(); g.roundRect(-440, -80, 880, 160, 80); g.fill(); g.fillStyle = C.dark; g.beginPath(); g.arc(-360, 0, 64, 0, 7); g.fill(); g.restore(); g.shadowBlur = 0; txt(n, -360, 5, 92, col); g.font = '900 60px M'; g.fillStyle = C.dark; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 50, 5); }); };
 export const over = {
   crowd(q, d, t) { red(.35 + .25 * Math.sin(t * 8)); at(X, 420, pop((t + .3) / .35) * (1 + .03 * Math.sin(t * 9)), () => { txt('ТУПИК', 0, 0, 210, C.r, { glow: '#ff2020' }); }, 1, -.04); },
   boy(q, d, t) { const a = word('пятнадцать.') - .1; if (t < a) at(X, 420, 1 + .06 * Math.sin(q * 6), () => txt('?', 0, 0, 260, C.y, { glow: '#ff9d00' }), cl(q / .2)); else num('15', 'ЛЕТ', C.y, t - a, 420, 230); },
@@ -20,7 +20,7 @@ export const over = {
   three(q, d, t) {   // три поступка: третий красный
     dim(.55); const hot = (t - word('третья') + .1) / .3; [1, 2, 3].forEach(i => at(X + (i - 2) * 320, 620, pop((q - .1 - i * .22) / .3) * (i === 3 ? 1 + .14 * pop(hot) : 1 - .1 * cl(hot)), () => { const c = i === 3 && hot > 0 ? C.r : C.y; g.save(); g.shadowColor = c; g.shadowBlur = 50; g.fillStyle = 'rgba(9,14,32,.96)'; g.beginPath(); g.roundRect(-135, -190, 270, 380, 36); g.fill(); g.strokeStyle = c; g.lineWidth = 11; g.stroke(); g.restore(); txt(String(i), 0, i === 3 && hot > 0 ? -30 : 6, 220, c, { glow: c }); if (i === 3 && hot > 0) txt('ЖИЗНЬ', 0, 130, 54, '#fff'); }));
   },
-  shout(q, d, t) { step('1', 'КРИКНУЛ, КУДА', q); const k = t - word('бегите') + .1; if (k > 0) { chevrons(X - 60, 620, t, C.g); at(X, 780, pop(k / .3), () => txt('В ЭКСПО!', 0, 0, 150, C.g, { glow: '#1ea653' })); } },
+  shout(q, d, t) { step('1', 'КРИКНУЛ, КУДА', q, C.y, 250); const k = t - word('бегите') + .1; if (k > 0) { chevrons(X - 60, 800, t, C.g); at(X, 950, pop(k / .3), () => txt('В ЭКСПО!', 0, 0, 150, C.g, { glow: '#1ea653' })); } },
   second(q, d, t) { step('2', 'ОТКРЫЛ ДВЕРЬ', q); card(X, 740 - 900 * (1 - out((t - word('Та') + .1) / .3)), 1.15, C.y, t); },
   open(q, d, t) { at(X, 480, pop(q / .22), () => txt('ОТКРЫТО', 0, 0, 180, C.g, { glow: '#1ea653' })); },
   could(q, d, t) { step('3', 'НЕ УБЕЖАЛ', q, C.r); },
