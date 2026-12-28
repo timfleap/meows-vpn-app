@@ -17,11 +17,11 @@ P={
 'last':'one single small human silhouette far away in the middle of huge empty dark hall, long shadow, bright doorway behind, dropped coats on floor, wide shot',
 'smoke':'empty dark corridor filled with grey smoke, faint orange glow far away, abandoned coats on floor',
 'street':'crowd of people outside at night hugging each other in relief, blue emergency lights in fog, silhouettes, wet street',
-'home':'mother hugging teenage son in small kitchen at night, seen from behind, silhouettes, warm lamp light, window',
+'home':'mother and father sitting at kitchen table at night waiting, heads bowed in hands, phone on table, seen from behind, dark silhouettes, one warm lamp',
 'candles':'sea of burning candles and red carnation flowers on ground at night, memorial, soft bokeh, people standing silhouettes',
 'medal':'plain silver round medal with ribbon in open red velvet box on dark table, one spotlight, macro',
 'flats':'tall apartment block at night, almost all windows dark, single warm lit window, light snow',
-'club':'teenage boy sitting at desk in dark computer club, rows of glowing blue monitors, seen from behind',
+'club':'back view of one single person sitting on gaming chair facing away, one glowing blue monitor, dark empty computer club at night, silhouette',
 'choice':'teenage boy silhouette standing in bright doorway between dark corridor and golden light, seen from behind, centered',
 }
 jobs=[a.split(":") for a in sys.argv[2:]]; W,H=map(int,sys.argv[1].split("x"))

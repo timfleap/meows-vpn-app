@@ -3,7 +3,7 @@ import sys; sys.path.insert(0, "../25-diamonds")
 import bg as b
 from bg import *
 S = b.S
-SEED = {"cloak": 2, "lock": 2, "last": 2}   # какой дубль картинки берём
+SEED = {"cloak": 2, "lock": 2, "last": 2, "medal": 2, "home": 2, "club": 2}   # какой дубль картинки берём
 def flat(n, z0, z1, dx=1, fx=(), par=22, **k): return shot(n, SEED.get(n, 1), cut=2, cam=(dx, 0, z0, z1), par=par, fx=list(fx), **k)
 haze = lambda a=.3: fog(a, 80, .5, cold)
 CLIP = {"crowd": "crowd", "eve": "crowd", "shout": "shout", "open": "open", "pass": "open", "last": "last", "candles": "candles", "stage": "stage"}
