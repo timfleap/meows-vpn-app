@@ -1,0 +1,24 @@
+// Начальник колонии: кабинет, газета с тайником, замок, дверь, указатель.
+import { H, W, at, box, el, glow, lg, line, path, rng, text } from '../../04-zero-gravity/src/kit.js';
+import { INK, TONE } from '../../warm/src/head.js';
+import { glasses, stache } from '../../warm/src/extras.js';
+import { back } from '../../warm/src/light.js';
+import { kolya } from '../../22-censor-1/src/people.js';
+export { boss } from '../../22-censor-1/src/people.js';
+const FULL = [-200, -200, W + 400, H + 400];
+export const NEWS = ['Берегите хлеб', 'Едут гости', 'Гололёд', 'Идёт весна']; // первые буквы — подсказка зрителю: БЕГИ
+if (NEWS.map(s => s[0]).join('') !== 'БЕГИ') throw new Error('газета');
+export const young = (g, o = {}) => kolya(g, { tone: TONE.brown, brow: '#3a2824', tired: 0, over: q => { stache(TONE.brown)(q); glasses()(q); }, ...o }); // Коля в 1989-м
+export function room(g, blur = 8, day = 1) { // дубовые панели, сейф, карта, красная штора
+  back(g, 'chief' + blur + day, blur, x => { box(x, ...FULL, lg(x, 0, -200, 0, 1500, '#a8623c', '#7a4430', '#472628')); for (let i = -2; i < 8; i++) { box(x, i * 190, -200, 176, 860, '#ffffff0a', 6, '#3a1c1c88', 6); box(x, i * 190, 690, 176, 560, '#00000014', 6, '#3a1c1c88', 6); } at(x, 270, 330, () => { box(x, -210, -190, 420, 380, '#f0e0b8', 6, INK, 8); path(x, 'M-160 40 C-120 -130 -20 -60 40 -130 C120 -150 180 -40 150 60 C80 150 -60 90 -160 40 Z', '#a8c088', INK, 5); path(x, 'M-120 60 C-40 20 40 80 140 -40', null, '#4a80b0', 8); el(x, 20, -20, 15, 15, '#d8283a', 0, INK, 4); });
+    box(x, 700, 120, 330, 560, day ? lg(x, 0, 120, 0, 680, '#cfe0f0', '#f8e8d0') : lg(x, 0, 120, 0, 680, '#141c44', '#3a4684'), 0, INK, 8); for (let i = 1; i < 4; i++) line(x, [[700 + i * 82, 120], [700 + i * 82, 680]], '#3a2a2c', 11); for (const [X, w] of [[640, 130], [960, 140]]) { box(x, X, 60, w, 760, lg(x, X, 0, X + w, 0, '#b8303a', '#6a1826', '#a82834'), 0, INK, 7); } box(x, 60, 760, 330, 420, lg(x, 60, 0, 390, 0, '#6a7484', '#3a4250'), 10, INK, 9); el(x, 225, 960, 52, 52, '#a8b0c0', 0, INK, 7); for (let i = 0; i < 3; i++) line(x, [[225, 960], [225 + Math.cos(i * 2.1) * 80, 960 + Math.sin(i * 2.1) * 80]], '#c8d0dc', 12); });
+}
+export function news(g, big = 1) { // «Заря»: четыре заметки, заглавные буквы крупнее
+  box(g, -386, -526, 800, 1080, '#00000055', 4); box(g, -400, -540, 800, 1080, lg(g, -400, -540, 400, 540, '#f4eeda', '#e4dabe', '#c4b492'), 2, INK, 7); text(g, 'ЗАРЯ', 0, -446, 150, '#a8202c'); line(g, [[-360, -360], [360, -360]], INK, 7); const r = rng(6); NEWS.forEach((s, i) => { const y = -290 + i * 212; g.font = '900 92px MB'; text(g, s[0], -360, y, 100, '#1d1420', 'left'); const w = g.measureText(s[0]).width; text(g, s.slice(1), -354 + w, y + 10, 62, '#2a2028', 'left'); for (let j = 0; j < 3; j++) box(g, -360, y + 62 + j * 32, 620 + r() * 100, 11, '#8a807088', 4); }); line(g, [[-396, 8], [396, 2]], '#8a7a6066', 6);
+}
+export function keyhole(g, k) { // замок крупно, ключ поворачивается
+  box(g, ...FULL, lg(g, 0, 0, W, 0, '#8a4e34', '#5c3028', '#3a1e20')); for (let i = -1; i < 6; i++) line(g, [[i * 230, -200], [i * 230, 2200]], '#2a121688', 9); at(g, 540, 820, () => { box(g, -210, -380, 420, 820, lg(g, -210, 0, 210, 0, '#f0cc78', '#b88a3c', '#6a4a24'), 40, INK, 10); for (const y of [-320, 380]) el(g, 0, y, 26, 26, '#8a6428', 0, INK, 6); el(g, 0, -140, 96, 96, '#d8b058', 0, INK, 8); path(g, 'M-24 190 A44 44 0 1 1 24 190 L44 300 H-44 Z', '#120a10', INK, 7); at(g, 0, 158, () => { line(g, [[0, 0], [0, 10]], INK, 60); el(g, 0, 0, 34, 34, '#c8d0dc', 0, INK, 7); box(g, -22, 0, 44, 210, lg(g, -22, 0, 22, 0, '#f0f4fc', '#8a94a8'), 8, INK, 7); el(g, 0, 270, 92, 82, null, 0, INK, 48); el(g, 0, 270, 92, 82, null, 0, '#b8c2d4', 30); }, -k * 1.5); });
+}
+export function door(g) { at(g, 540, 860, () => { box(g, -330, -560, 660, 1240, '#3a2224', 0, INK, 10); box(g, -290, -520, 580, 1200, lg(g, -290, 0, 290, 0, '#a8623c', '#7a4430', '#4a2828'), 6, INK, 8); for (const [y, h] of [[-250, 380], [190, 420]]) for (const x of [-250, 20]) box(g, x, y, 230, h, '#00000018', 8, '#3a1c1c', 7); box(g, -250, -460, 500, 160, '#1d3a5c', 10, '#e8c870', 9); text(g, 'НАЧАЛЬНИК', 0, -404, 68, '#ffe8a8'); text(g, 'КОЛОНИИ', 0, -340, 50, '#ffe8a8'); el(g, 236, 150, 26, 26, '#e8c060', 0, INK, 6); }); }
+export function sign(g, k) { // куда надо и куда он пошёл
+  box(g, 512, 250, 56, 1500, lg(g, 512, 0, 568, 0, '#a87850', '#5c3a30'), 6, INK, 8); const arrow = (y, d, s, c, on) => at(g, 540, y, () => { path(g, d > 0 ? 'M-440 -92 H350 L470 0 L350 92 H-440 Z' : 'M440 -92 H-350 L-470 0 L-350 92 H440 Z', c, INK, 10); text(g, s, d * -20, 6, 92, on ? '#fff' : '#ffffffaa'); }, d * -.03); arrow(420, 1, 'ПРОКУРАТУРА', '#2a6a48', k < .5); arrow(650, -1, 'КОЛОНИЯ', '#a82834', k >= .5); path(g, 'M480 250 Q540 214 600 250 V266 H480 Z', '#fff', INK, 5); if (k > 0) glow(g, 540, 650, 620, '#ff4a4a', .35 * k); }
