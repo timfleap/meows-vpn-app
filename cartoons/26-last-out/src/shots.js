@@ -16,7 +16,7 @@ export const over = {
   ears(q, d, t) { const k = (t - word('Он', 0) + .05) / .25; at(X, 420, 1, () => txt('МИМО УШЕЙ', 0, 0, 120, '#aab2c2'), k > 0 ? 0 : cl(q / .2)); if (k > 0) at(X, 420, pop(k), () => txt('ЗАПОМНИЛ', 0, 0, 142, C.g, { glow: '#1ea653' })); },
   eve(q, d, t) { red(.35 + .25 * Math.sin(t * 8)); },
   wrong(q, d, t) { const a = word('Впереди') - .1; map(q, t, { wrong: cl(q / 2), dead: cl((t - a) / .3) }); },
-  dead(q, d, t) { red(.4); at(X, 520, 1.7 - .7 * out((t - word('ловушка.') + .15) / .18), () => { txt('ЛОВУШКА', 0, 0, 168, C.r, { glow: '#ff2020' }); g.strokeStyle = C.r; g.lineWidth = 14; g.beginPath(); g.roundRect(-480, -135, 960, 270, 20); g.stroke(); }, cl((t - word('ловушка.') + .15) / .1), -.06); },
+  dead(q, d, t) { red(.4); at(X, 520, 1.7 - .7 * out((t - word('ловушка.') + .15) / .18), () => { txt('ЛОВУШКА', 0, 0, 160, '#fff', { glow: '#ff2020' }); g.strokeStyle = C.r; g.lineWidth = 14; g.beginPath(); g.roundRect(-480, -135, 960, 270, 20); g.stroke(); }, cl((t - word('ловушка.') + .15) / .1), -.06); },
   three(q, d, t) {   // три поступка: третий красный
     dim(.55); const hot = (t - word('третья') + .1) / .3; [1, 2, 3].forEach(i => at(X + (i - 2) * 320, 620, pop((q - .1 - i * .22) / .3) * (i === 3 ? 1 + .14 * pop(hot) : 1 - .1 * cl(hot)), () => { const c = i === 3 && hot > 0 ? C.r : C.y; g.save(); g.shadowColor = c; g.shadowBlur = 50; g.fillStyle = 'rgba(9,14,32,.96)'; g.beginPath(); g.roundRect(-135, -190, 270, 380, 36); g.fill(); g.strokeStyle = c; g.lineWidth = 11; g.stroke(); g.restore(); txt(String(i), 0, i === 3 && hot > 0 ? -30 : 6, 220, c, { glow: c }); if (i === 3 && hot > 0) txt('ЖИЗНЬ', 0, 130, 54, '#fff'); }));
   },
@@ -27,7 +27,7 @@ export const over = {
   pass(q, d, t) { const b = word('Смотрит,') - .1; if (t < b) tag('СНАЧАЛА ЛЮДИ', X, 400, 66, (q - .1) / .25, C.y); else tag('СЗАДИ НИКОГО?', X, 400, 66, (t - b) / .25); },
   last(q, d, t) { const k = (t - word('последним.') + .1) / .3; at(X, 440, pop(k), () => txt('ПОСЛЕДНИМ', 0, 0, 130, C.y, { glow: '#ff9d00' })); },
   smoke(q, d, t) { red(.3 + .2 * Math.sin(t * 7)); },
-  street(q, d, t) { const b = word('Около') - .1, e = word('Все', 1) - .1; if (t < b) num('15', 'МИНУТ', C.y, q); else if (t < e) num('~' + Math.round(100 * out((t - b) / .8)), 'ЧЕЛОВЕК', C.g, t - b); else at(X, 520, pop((t - e) / .3), () => txt('ВСЕ ЖИВЫ', 0, 0, 165, C.g, { glow: '#1ea653' })); },
+  street(q, d, t) { const b = word('Около') - .1, e = word('Все', 1) - .1; if (t < b) num('15', 'МИНУТ', C.y, q); else if (t < e) num('~' + Math.round(100 * out((t - b) / .8)), 'ЧЕЛОВЕК', C.g, t - b); else at(X, 520, pop((t - e) / .3), () => txt('ВСЕ ЖИВЫ', 0, 0, 148, C.g, { glow: '#1ea653' })); },
   home() {}, candles(q, d, t) { at(X, 430, 1, () => { txt('ПОЧТИ 150', 0, 0, 130, '#fff', { glow: '#ffb347' }); txt('НЕ ВЕРНУЛИСЬ ДОМОЙ', 0, 110, 58, '#ffe2b8'); }, cl((t - word('почти') + .1) / .6)); },
   medal(q) { tag('ЗА СПАСЕНИЕ ПОГИБАВШИХ', X, 380, 46, (q - .1) / .25, C.y); },
   flats(q, d, t) { const a = word('А', 1) - .1; tag('ПОМОЩЬ С ЖИЛЬЁМ', X, 370, 56, (q - .2) / .25, C.y); if (t > a) { tag('ДАННЫЕ RT, ИЮЛЬ 2025', X, 240, 40, (t - a) / .25, C.b); const k = out((t - word('не', 3) + .1) / .3); if (k > 0) { g.save(); g.strokeStyle = C.r; g.lineWidth = 24; g.lineCap = 'round'; g.shadowColor = C.r; g.shadowBlur = 30; g.beginPath(); g.moveTo(160, 395); g.lineTo(160 + 760 * k, 395 - 50 * k); g.stroke(); g.restore(); } } },
