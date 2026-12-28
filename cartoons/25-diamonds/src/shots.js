@@ -4,12 +4,12 @@ import { dna, panel, drop, scan } from './extra.js';
 const word = (w, n = 0) => T.words.filter(q => q.w === w)[n].a, X = 540;
 export const over = {
   vault(q, d, t) {   // сумма набегает вместе с голосом
-    const k = out((t - .45) / 2), v = Math.round(100e6 * k / 1e5) * 1e5, hot = cl((t - word('долларов.')) / .2);
-    dim(.16); drop(t, 34); at(X, 470, pop((t - .1) / .35) * (1 + .07 * Math.sin(Math.PI * hot)), () => { txt('$' + v.toLocaleString('ru-RU').replace(/\s/g, ' '), 0, 0, 128, C.y, { glow: '#ff9d00' }); });
+    const k = out((t + .1) / 2.4), v = Math.round(100e6 * k / 1e5) * 1e5, hot = cl((t - word('долларов.')) / .2);
+    dim(.16); drop(t, 34); at(X, 470, pop((t + .3) / .35) * (1 + .07 * Math.sin(Math.PI * hot)), () => { txt('$' + v.toLocaleString('ru-RU').replace(/\s/g, ' '), 0, 0, 128, C.y, { glow: '#ff9d00' }); });
   },
   bread(q, d, t) {   // улика обведена красным
-    const s = t - word('бутерброда.'); dim(.12); if (s > -.15) { const k = out((s + .15) / .45); g.save(); g.strokeStyle = C.r; g.lineWidth = 17; g.lineCap = 'round'; g.shadowColor = C.r; g.shadowBlur = 40; g.beginPath(); g.ellipse(X, 850, 440, 400, -.08, -1.9, -1.9 + 6.7 * k); g.stroke(); g.restore(); }
-    tag('УЛИКА №1', X, 370, 62, (s - .2) / .25);
+    const s = t - word('бутерброда.'); dim(.12); if (s > -.15) { const k = out((s + .15) / .45); g.save(); g.strokeStyle = C.r; g.lineWidth = 17; g.lineCap = 'round'; g.shadowColor = C.r; g.shadowBlur = 40; g.beginPath(); g.ellipse(X, 800, 440, 370, -.08, -1.9, -1.9 + 6.7 * k); g.stroke(); g.restore(); }
+    tag("УЛИКА №1", X, 340, 62, (s - .2) / .25);
   },
   city(q) { tag('ФЕВРАЛЬ 2003', X, 560, 70, (q - .05) / .22, C.y); },
   door(q, d, t) {   // защита загорается по пунктам
@@ -30,15 +30,15 @@ export const over = {
     const s = t - word('мусор'), k = out(s / .3); dim(.2); at(X, 470, pop((q - .1) / .3), () => { txt('ИДЕАЛЬНО', 0, 0, 142, s > 0 ? '#aab2c2' : C.g, s > 0 ? {} : { glow: '#1ea653' }); if (k > 0) { g.save(); g.strokeStyle = C.r; g.lineWidth = 26; g.lineCap = 'round'; g.shadowColor = C.r; g.shadowBlur = 40; g.beginPath(); g.moveTo(-460, 34); g.lineTo(-460 + 920 * k, 34 - 68 * k); g.stroke(); g.restore(); } }, 1, -.05);
   },
   bag(q, d, t) {   // что нашли в мешке
-    const a = word('Конверты') - .05, b = word('надкусанный') - .15; dim(.45); link([[X, 400], [X, 620], [280, 620], [280, 700]], (t - a) / .35, C.y); link([[X, 400], [X, 620], [800, 620], [800, 700]], (t - b) / .3, C.r);
-    node('bag', X, 360, 170, '#dfe6f5', pop((q + .1) / .25), { z: .7, y: .6 }); node('gems', 280, 850, 165, C.y, pop((t - a - .22) / .3), { z: .75 }); node('bread', 800, 850, 165, C.r, pop((t - b - .2) / .3), { z: .75, y: .55 });
+    const a = word('Конверты') - .05, b = word('надкусанный') - .15; dim(.3); link([[X, 400], [X, 620], [280, 620], [280, 700]], (t - a) / .35, C.y); link([[X, 400], [X, 620], [800, 620], [800, 700]], (t - b) / .3, C.r);
+    node("bag", X, 360, 170, "#dfe6f5", pop((q + .1) / .25), { z: .6, x: .78, y: .76 }); node("bag", 280, 850, 165, C.y, pop((t - a - .22) / .3), { z: .55, x: .3, y: .87 }); node('bread', 800, 850, 165, C.r, pop((t - b - .2) / .3), { z: .75, y: .55 });
     tag('КОНВЕРТЫ', 280, 1052, 42, (t - a - .35) / .25, C.y); tag('БУТЕРБРОД', 800, 1052, 42, (t - b - .35) / .25);
   },
   dna(q, d, t) {   // спираль, потом совпадение
-    const a = word('ДНК') - .1, b = word('торговца.') - .25, m = out((t - b) / .4); dim(.5); dna(t, out((t - a) / .6), 1 - .75 * m);
+    const a = word('ДНК') - .1, b = word('торговца.') - .25, m = out((t - b) / .4); dim(.35); dna(t, out((t - a) / .6), 1 - .75 * m);
     if (m > 0) { link([[250, 600], [830, 600]], (t - b) / .3, C.r); node('bread', 250, 600, 180, C.r, pop((t - b) / .25), { z: .75, y: .55 }); node('trader', 830, 600, 180, C.r, pop((t - b - .15) / .25), { z: .5, y: .13 }); tag('СОВПАДЕНИЕ', X, 900, 70, (t - b - .4) / .25); }
   },
-  cell(q, d, t) { const a = word('десять') - .15; dim(.2); at(X, 560, pop((t - a) / .28), () => { ring(0, 0, 250, cl((t - a) / .7), C.y, 30); txt('10', 0, -34, 230, C.y, { glow: '#ff9d00' }); txt('ЛЕТ', 0, 118, 76); }); },
+  cell(q, d, t) { const a = word('десять') - .15; dim(.05); at(X, 350, .84 * pop((t - a) / .28), () => { ring(0, 0, 250, cl((t - a) / .7), C.y, 30); txt('10', 0, -34, 230, C.y, { glow: '#ff9d00' }); txt('ЛЕТ', 0, 118, 76); }); },
   gems(q, d, t) {   // камни гаснут, остаётся вопрос
     const k = cl((t - word('нашли')) / .9); dim(.12 + .5 * k); drop(t, 22, 1 - k); const s = (t - word('сих')) / .3; at(X, 600, pop(s) * (1 + .03 * Math.sin(t * 5)), () => txt('ГДЕ ОНИ?', 0, 0, 158, C.r, { glow: '#ff2020' }));
   },

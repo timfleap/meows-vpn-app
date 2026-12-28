@@ -15,7 +15,7 @@ P={
 "bag":"torn black garbage bag spilling papers and small envelopes on forest ground among trees, early morning mist, sun rays",
 "lab":"gloved hand holding tweezers over evidence bag on police laboratory table, microscope, cold blue light, dark room",
 "cell":"back view of silhouette of man sitting on bench in dark prison cell, bars, single beam of light from small window",
-"gems":"handful of large sparkling cut diamonds on black velvet, one bright golden light, dark background, macro",
+"gems":"many large sparkling cut diamonds scattered on black velvet cloth, one bright golden light, dark background, macro still life",
 }
 jobs=[a.split(":") for a in sys.argv[2:]]; W,H=map(int,sys.argv[1].split("x"))
 vae=AutoencoderKL.from_pretrained("vae",torch_dtype=torch.bfloat16)
