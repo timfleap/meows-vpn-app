@@ -18,7 +18,7 @@ export const over = {
   },
   trader(q, d, t) {   // кольцо «2 года», потом бирка на герое
     const a = word('два') - .25, b = word('тихий') - .1, up = out((t - b + .3) / .4); dim(.28 * (1 - up));
-    at(X, 600 - 330 * up, pop((t - a) / .3) * (1 - .52 * up), () => { ring(0, 0, 250, cl((t - a) / .9), C.y, 30); txt('2', 0, -36, 270, C.y, { glow: '#ff9d00' }); txt('ГОДА', 0, 122, 74); });
+    at(X + 330 * up, 600 - 330 * up, pop((t - a) / .3) * (1 - .5 * up), () => { ring(0, 0, 250, cl((t - a) / .9), C.y, 30); txt('2', 0, -36, 270, C.y, { glow: '#ff9d00' }); txt('ГОДА', 0, 122, 74); });
     tag('ТОРГОВЕЦ', X, 545, 58, (t - word('торговец')) / .25, C.y);
   },
   gang(q, d, t) { tag('15–16 ФЕВРАЛЯ', X, 420, 62, (q - .1) / .25); for (let i = 0; i < 3; i++) { const k = ((t * 1.3 + i / 3) % 1); g.save(); g.globalAlpha = Math.sin(Math.PI * k) * .9; g.strokeStyle = C.r; g.lineWidth = 16; g.lineCap = g.lineJoin = 'round'; g.shadowColor = C.r; g.shadowBlur = 25; const y = 540 + 130 * k; g.beginPath(); g.moveTo(X - 60, y); g.lineTo(X, y + 44); g.lineTo(X + 60, y); g.stroke(); g.restore(); } },
