@@ -11,7 +11,7 @@ const wave = (g, x, y, h, w, a, ph, n = 2.1) => { // локон: лента, с�
 export const backHair = g => { const D = 'M-96 -200 C-190 -60 -176 120 -214 220 C-250 330 -190 420 -206 520 C-120 560 120 560 214 520 C196 420 256 330 220 220 C196 120 206 -60 110 -200 Z'; path(g, D, lg(g, -200, -60, 220, 480, HR[1], HR[2], HR[3]), INK, 7); clipTo(g, D, () => { for (let i = -6; i < 7; i++) path(g, `M${i * 26} -140 C${i * 36 - 22} 60 ${i * 34 + 30} 200 ${i * 38 - 12} 340 S${i * 36 + 20} 480 ${i * 36} 560`, null, i % 2 ? HR[4] + '66' : HR[3], 6); }); };
 export const curls = g => { wave(g, -150, 120, 420, 25, 26, .4); wave(g, -126, 60, 300, 19, 22, 2.6); wave(g, 176, 130, 430, 27, 28, 3.4); wave(g, 150, 70, 310, 20, 22, .2); };
 export const lashes = g => { for (const [x, w] of [[-70, 29], [28, 36]]) for (let i = 0; i < 2; i++) line(g, [[x + w + 3 - i * 10, -32 - i * 7], [x + w + 13 - i * 9, -41 - i * 8]], INK, 3.5); };
-const T0 = 'M-62 206 C-120 246 -212 262 -246 346 C-276 450 -262 640 -300 1000 L300 1000 C262 640 276 450 246 346 C212 262 120 246 70 206 Z';
+export const T0 = 'M-62 206 C-120 246 -212 262 -246 346 C-276 450 -262 640 -300 1000 L300 1000 C262 640 276 450 246 346 C212 262 120 246 70 206 Z';
 export function gown(g) { // высокий кружевной ворот, кружево по коже, атласный лиф, жемчужные пуговицы
   path(g, T0, lg(g, -240, 220, 240, 640, FA.hi, FA.base, FA.mid)); laced(g, T0, 'rgba(255,250,244,.16)', .95, .72);
   const L = 'M-206 470 C-150 392 -60 396 0 470 C60 396 150 392 210 470 C226 640 250 760 290 1000 L-290 1000 C-250 760 -226 640 -206 470 Z'; path(g, L, lg(g, -220, 400, 240, 900, ...IV), '#a08890', 4); laced(g, L, '#ffffff10', .75, .6); clipTo(g, L, () => { for (const x of [-140, -70, 74, 144]) path(g, `M${x} 420 C${x * .8} 600 ${x * .9} 800 ${x * 1.3} 1000`, null, IV[3] + '55', 7); });
@@ -19,13 +19,13 @@ export function gown(g) { // высокий кружевной ворот, кр�
   for (const s of [-1, 1]) path(g, `M${s * 190} 400 C${s * 176} 560 ${s * 190} 760 ${s * 204} 1000`, null, '#7a5a6a66', 7);
   path(g, T0, null, INK, 7);
 }
-const collar = g => {
+export const collar = g => {
   const C = 'M-66 168 L-74 244 C-30 280 40 280 82 244 L78 168 C40 196 -30 196 -66 168 Z'; laced(g, C, 'rgba(255,248,240,.62)', 1, .5); path(g, C, null, '#a08890', 4); for (let i = 0; i < 9; i++) el(g, -64 + i * 17.6, 172 + Math.sin(i / 8 * Math.PI) * 19, 9, 9, '#fffaf0', 0, '#a08890', 2.4);
 };
-export function leyla(g, { T = 0, veilK = 0, body = true, back = true, ...o } = {}) {
+export function leyla(g, { T = 0, veilK = 0, body = true, back = true, gemOn = 1, ...o } = {}) {
   if (back) veilBack(g); if (body) { backHair(g); gown(g); }
   at(g, 0, 0, () => {
-    head(g, { L: FA, kind: 'part', tone: HR, brow: '#2c1a18', fem: 1, dir: 1, iris: ['#b8f0a0', '#3f9a5a', '#123a24'], under: body ? undefined : backHair, over: q => { lashes(q); curls(q); }, ...o }); at(g, 0, 0, () => tiara(g, T), 0, o.dir === -1 ? 1 : -1, 1); }, 0, .93, 1); if (body) { collar(g); pendant(g); } if (veilK > .01) veil(g, veilK, T);
+    head(g, { L: FA, kind: 'part', tone: HR, brow: '#2c1a18', fem: 1, dir: 1, iris: ['#b8f0a0', '#3f9a5a', '#123a24'], under: body ? undefined : backHair, over: q => { lashes(q); curls(q); }, ...o }); at(g, 0, 0, () => tiara(g, T), 0, o.dir === -1 ? 1 : -1, 1); }, 0, .93, 1); if (body) { collar(g); if (gemOn) pendant(g); } if (veilK > .01) veil(g, veilK, T);
 }
 export function tux(g) { // смокинг: атласные лацканы, рубашка с планкой, бабочка, платок
   const B = 'M-66 214 C-150 246 -258 262 -300 350 C-326 450 -322 700 -326 1000 L326 1000 C322 700 326 450 300 350 C258 262 150 246 74 214 Z'; path(g, B, lg(g, -300, 220, 300, 760, '#3c4250', '#242834', '#161922', '#0e1017'), INK, 7); clipTo(g, B, () => { const r = rng(4); for (let i = 0; i < 260; i++) { const x = r() * 660 - 330, y = 230 + r() * 760; line(g, [[x, y], [x + 7, y + 7]], '#ffffff0c', 2); } });

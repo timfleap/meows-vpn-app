@@ -1,0 +1,39 @@
+// Серия 3, первая половина: сундук, чердак, похороны живой, кулон на чужой шее, детское платье.
+import { palm, tube } from '../../warm/src/body.js';
+import { grip } from '../../warm/src/body.js';
+import { zoomAll } from '../../29-veil/src/props.js';
+import { gem } from '../../29-veil/src/fabric.js';
+import { sleeve } from '../../29-veil/src/people.js';
+import { bigGem, point } from '../../30-veil-1/src/props.js';
+import { dining } from '../../30-veil-1/src/rooms.js';
+import { FA, OLD, aunt, ayshe, leyla, uncle, widow } from './folk.js';
+import { attic, lattice, lidUp, tower } from './places.js';
+import { chest, dress, stitched } from './things.js';
+import { funeral } from './hallset.js';
+import { slip } from './ep2b.js';
+import { FA as F2 } from './folk.js';
+import { MOON, H, INK, W, at, box, clamp, dark, ease, el, flash, glow, jolt, lerp, lg, line, path, push, rim, rng, say, shot, warm } from './base.js';
+export const LAMP = { rim: '#ffb060', dx: -9 }, lampLight = (g, T, x = 160, y = 1200, a = .6) => warm(g, T, { x, y, amb: '#746a9c', c: '#ffb860', a });
+const lantern = (g, x, y, s, T) => at(g, x, y, () => { path(g, 'M-60 -190 Q0 -270 60 -190', null, INK, 18); path(g, 'M-60 -190 Q0 -270 60 -190', null, '#c8885a', 9); path(g, 'M-70 -170 H70 L50 -200 H-50 Z', '#a8682a', INK, 6); box(g, -62, -170, 124, 170, '#ffdf9a88', 10, INK, 7); path(g, `M0 -30 C-34 -50 -24 -100 ${Math.sin(T * 9) * 5} -140 C26 -100 34 -50 0 -30 Z`, '#ffd25a', '#ff8a2a', 6); box(g, -76, -4, 152, 34, '#a8682a', 6, INK, 6); glow(g, 0, -80, 500, '#ffb050', .7); }, 0, s);
+export const grid = (g, T) => { lattice(g); const r = rng(4); void r; warm(g, T, { x: 540, y: 1000, amb: '#8a7aa0', c: '#ffc070', a: .3 }); };
+export default {
+  dark(g, c) { slip(g, c, { gem: 0, l: .05, d: .62, y: 820, s: 1.95 - c.t * .03, f: { fear: 1, sad: .9, blink: c.t < .25 } }); dark(g, .5 * (1 - ease(c.t, 0, .6)), '#05050f'); },
+  lidpov(g, { t, T }) { g.save(); push(g, 1.02 + t * .05, 540, 900); lidUp(g); dark(g, .45, '#0c0c30'); rim(g, q => { for (const s of [-1, 1]) { tube(q, `M${540 + s * 300} 2100 C${540 + s * 380} 1800 ${540 + s * 340} 1600 ${540 + s * 230} ${1370}`, 180, sleeve.lace); at(q, 540 + s * 220, 1190, () => palm(q, FA, -s), s * .1, 2); } }, MOON); g.restore(); warm(g, T, { x: 540, y: 200, amb: '#7a76b4', c: '#8aa0ff', a: .15 }); },
+  knock(g, { t, T }) { const q = t % .5, b = jolt(q, 22, .2), k = q < .12 ? 1 : 0; g.save(); push(g, 1.05, 540, 900); g.translate(b, b * .6); lidUp(g); dark(g, .4, '#0c0c30'); rim(g, x => { tube(x, 'M760 2100 C800 1800 740 1500 620 1180', 200, sleeve.lace); at(x, 600, 1000 + (1 - k) * 90, () => grip(x, FA), -.2, 2.6 - (1 - k) * .3); }, MOON); g.restore(); warm(g, T, { x: 540, y: 200, amb: '#7a76b4', c: '#8aa0ff', a: .15 }); if (k) el(g, 600, 960, 230 + q * 900, 230 + q * 900, null, 0, 'rgba(200,215,255,.4)', 9); },
+  noone(g, c) { slip(g, c, { gem: 0, l: .05, d: .62, y: 800, s: 1.7, f: { sad: 1.3, fear: .6, look: [0, -.5] } }); },
+  slit(g, { t, T }) { const k = ease(t, .55, 1.5); g.save(); push(g, 1.02 + t * .04, 540, 940); lidUp(g, 6 + 50 * k); dark(g, .5 - .2 * k, '#0c0c30'); glow(g, 540, 940, 500 + 700 * k, '#ffc060', .25 + .5 * k); g.restore(); warm(g, T, { x: 540, y: 940, amb: '#8a80b0', c: '#ffc060', a: .4 * k }); },
+  ayshe(g, c) { const { t, T, m } = c; shot(g, c, 'attic', q => ayshe(q, { look: [0, .4], fear: .5, sad: .6, smile: .1, mouth: m('a') }), { x: 600, y: 760, s: 1.75, z: .06, rm: LAMP }); lantern(g, 180, 1500, 1.5, T); rim(g, q => at(q, 170, 1240, () => grip(q, OLD), 0, 1.5), LAMP); },
+  chest(g, { t, T }) { attic(g); g.save(); push(g, 1.02 + t * .06, 540, 1300); rim(g, q => at(q, 540, 1610, () => chest(q, lerp(.25, 1, ease(t, .1, .7))), 0, 1.02), LAMP); g.save(); g.beginPath(); g.rect(0, 0, W, 1400); g.clip(); rim(g, q => at(q, 540, 1010, () => leyla(q, { T, gemOn: 0, look: [.2, .1], fear: .8, sad: .4 }), 0, .92), LAMP); g.restore(); g.save(); g.beginPath(); g.rect(0, 1225, W, 700); g.clip(); rim(g, q => at(q, 540, 1610, () => chest(q, 0.02), 0, 1.02), LAMP); g.restore(); lantern(g, 960, 1700, 1.2, T); g.restore(); lampLight(g, T, 940, 1500); },
+  dowry(g, { t, T }) { attic(g, 14); dark(g, .4, '#141038'); g.save(); push(g, 1.02 + t * .05, 540, 1100); rim(g, q => at(q, 540, 1560, () => chest(q, 1, .5), 0, 1.16), LAMP); for (const [x, c, r] of [[260, '#f4ecd8', -.1], [540, '#c8344a', .05], [800, '#e8dcc0', .12]]) at(g, x, 1130, () => { path(g, 'M-130 0 C-120 -60 -40 -80 0 -70 C60 -84 120 -50 130 0 Z', c, INK, 6); path(g, 'M-110 -14 C-40 -36 40 -36 110 -14', null, '#8a5a3a66', 7); }, r); g.restore(); lampLight(g, T, 900, 700); },
+  below(g, { t, T }) { g.save(); push(g, 1.03 + t * .03, 540, 800); funeral(g, T, { z: .96 }); g.restore(); lampLight(g, T, 540, 800, .3); const z = 1.05 + 3.6 * ease(t, .5, 2.5) ** 2; g.save(); g.translate(540, 760); g.scale(z, z); g.translate(-675, -690); lattice(g); g.restore(); warm(g, T, { x: 540, y: 900, amb: '#a89cc0', c: '#ffc070', a: .2 }); },
+  nermin: say('hall', 'w', c => ({ look: [.1, .1], sad: 1.3, blink: c.t > .7 && c.t < .95 }), { y: 760, s: 1.6, z: .05 }),
+  guests(g, { t, T }) { g.save(); push(g, 1.02 + t * .04, 540, 860); dining(g, T, 12, { off: 1, amb: '#8a7a98' }); rim(g, q => at(q, 270, 760, () => uncle(q, { look: [.3, .2], sad: 1.1, blink: t > .5 && t < .7 }), -.04, 1.3)); rim(g, q => at(q, 790, 820, () => aunt(q, { look: [-.3, .2], sad: 1.2, fear: .5 }), .05, 1.3)); rim(g, q => { path(q, 'M700 1160 C780 1100 900 1120 940 1210 C920 1300 800 1330 720 1280 Z', '#ffffff', INK, 7); at(q, 830, 1290, () => grip(q, OLD), 0, 1.2); }); g.restore(); lampLight(g, T, 540, 300, .4); },
+  dry(g, c) { shot(g, c, 'hall', q => widow(q, { look: [.35, .1], rage: .5, smile: .3 }), { y: 1000, s: 3, z: .06 }); },
+  gem(g, c) { const { t, T } = c, k = ease(t, 0, 1.1); shot(g, c, 'hall', q => widow(q, { look: [.1, 0], smile: .35 }), { x: 540, y: lerp(760, 300, k), s: lerp(1.6, 2.5, k), z: 0 }); glow(g, 545, lerp(1410, 1320, k), 300, '#2affa0', .4 + .3 * Math.sin(T * 5)); },
+  hers(g, c) { const { t, T, m } = c; shot(g, c, 'attic', q => leyla(q, { T, gemOn: 0, look: [.1, .3], fear: 1, sad: .7, mouth: m('l') }), { s: 1.95, z: .07, rm: LAMP }); g.save(); g.globalAlpha = .55; for (const X of [-1, 1]) { g.fillStyle = lg(g, 540 + X * 540, 0, 540 + X * 240, 0, '#07050c', '#07050c00'); g.fillRect(X < 0 ? 0 : 780, 0, 300, H); } g.restore(); },
+  mom: say('attic', 'a', { look: [.2, 0], sad: .8, rage: .3 }, { x: 560, y: 790, s: 1.85, z: .08, rm: LAMP }),
+  dress(g, { t, T }) { attic(g, 13); dark(g, .4, '#141038'); const k = ease(t, .1, .9); g.save(); push(g, 1.02 + t * .04, 540, 900); rim(g, q => at(q, 540, 1900, () => chest(q, 1, .4), 0, 1.2), LAMP); rim(g, q => { at(q, 540, lerp(1330, 560, k), () => dress(q, 0), Math.sin(T * 2) * .02, 1.15); for (const s of [-1, 1]) { tube(q, `M${540 + s * 700} 2000 C${540 + s * 640} 1500 ${540 + s * 520} 1100 ${540 + s * 330} ${lerp(1470, 700, k)}`, 140, sleeve.lace); at(q, 540 + s * 290, lerp(1430, 660, k), () => grip(q, FA), s * .5, s * 1.3, 1.3); } }, LAMP); g.restore(); lampLight(g, T, 900, 500); },
+  name(g, { t, T }) { g.fillStyle = lg(g, 0, 0, W, H, '#fffaf0', '#f0e2ca', '#c8ac90'); g.fillRect(0, 0, W, H); for (let i = 0; i < 40; i++) { line(g, [[i * 28, 0], [i * 28 + 30, H]], '#b8987a1c', 5); line(g, [[0, i * 50], [W, i * 50 + 10]], '#b8987a22', 5); } g.save(); push(g, 1.02 + t * .06, 540, 820); path(g, 'M0 1240 Q540 1330 1080 1240', null, '#d8344a', 60); stitched(g, 540, 820, 330, 'Лейла', clamp(t / .75)); const x = lerp(140, 940, clamp(t / .75)); rim(g, q => at(q, x + 60, 960 + Math.sin(T * 16) * 26, () => { point(q, FA, sleeve.lace); }, .1, 1.25), LAMP); g.restore(); lampLight(g, T, 900, 400, .45); },
+  me: say('attic', 'l', { look: [0, 0], fear: 1.2, sad: .8 }, c => ({ s: 2.1, z: .12, dx: jolt(c.t - .8, 14, .3), rm: LAMP })),
+};
+export { F2, bigGem, box, el, flash, gem, lantern, tower };
