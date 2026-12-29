@@ -6,7 +6,7 @@
 
 | Файл | Что в нём |
 |---|---|
-| `src/head.js` | `head(g, {…})`: лицо, причёски `messy slick crop short bob`, женское лицо `fem`, слои `under mid over`, палитры кожи `SKIN`, волос `TONE`, эмоции `fear rage smile sad mouth teeth bruise` |
+| `src/head.js` | `head(g, {…})`: лицо, причёски `messy slick crop short bob part` (пробор), женское лицо `fem`, слои `under mid over`, палитры кожи `SKIN`, волос `TONE`, эмоции `fear rage smile sad mouth teeth bruise` |
 | `src/body.js` | `arm`, `cap`, `tube`, кисти `fist`, `palm`, `grip`, торсы `tank`, `suit` |
 | `src/extras.js` | `glasses`, `stache`, `beard`, `back` (волосы сзади), `peaked` (фуражка) |
 | `src/wear.js` | `uniform`, `robe`, `sweater`, палитры ткани `CLOTH` |

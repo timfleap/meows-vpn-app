@@ -2,6 +2,7 @@
 @font-face{font-family:MS;src:url(../04-zero-gravity/node_modules/@fontsource/marck-script/files/marck-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:MB;font-weight:900;src:url(../04-zero-gravity/node_modules/@fontsource/montserrat/files/montserrat-cyrillic-900-normal.woff2);unicode-range:U+0400-04FF,U+2116}
 @font-face{font-family:MB;font-weight:900;src:url(../04-zero-gravity/node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:MB;font-weight:900;src:url(../04-zero-gravity/node_modules/@fontsource/montserrat/files/montserrat-latin-ext-900-normal.woff2);unicode-range:U+0100-02AF}
 @font-face{font-family:MB;font-weight:800;src:url(../04-zero-gravity/node_modules/@fontsource/montserrat/files/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0400-04FF,U+2116}
 @font-face{font-family:MB;font-weight:800;src:url(../04-zero-gravity/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:PM;src:url(../04-zero-gravity/node_modules/@fontsource/pt-mono/files/pt-mono-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF,U+2116}
