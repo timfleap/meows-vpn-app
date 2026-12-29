@@ -1,6 +1,7 @@
 """Музыка и напряжение: тема «Фаты» по сценам и удары из списков серии (ep/epN.py). Без слов и барабанов."""
 from fx import *
 DIR = "../22-censor-1/sound/"
+OWN = False   # свои удары и скрипки: владелец попросил убрать, турецкие ставит сам; списки HITS и SHIVER остались как метки мест
 def build(K, C):
     N, TOT = K.N, K.TOT; tt = np.arange(N) / SR; mus, fx = np.zeros(N), np.zeros(N)
     def put(bus, at, x, v): i = int(max(0, at) * SR); x = x[max(0, int(-at * SR)):][:max(0, N - i)]; bus[i:i + len(x)] += x * v
@@ -10,6 +11,7 @@ def build(K, C):
         if n not in KIND: r = {"plain": 1, "slow": .89, "dark": .84, "high": 1.06}[n]; x = loop if r == 1 else np.interp(np.arange(0, len(loop) - 1, r), np.arange(len(loop)), loop); KIND[n] = band(x, 40, 2400) if n == "dark" else x
         return KIND[n]
     for a, b, n, off, v in C.SCENES: a, b = K.at(a), K.at(b); x = np.tile(kind(n), 2)[int(off * SR):]; put(mus, a - .3, fade(x[:int((b - a + .7) * SR)], .6, .5), v)
+    if not OWN: return mus, fx
     sm = {n: load(f"{DIR}{n}.mp3") for n in ("riser", "braam", "tremolo", "sting", "drop")}; sm = {n: y / np.sqrt(np.convolve(y ** 2, np.ones(4800) / 4800, "same").max()) for n, y in sm.items()}; sm["riser"] = fade(sm["riser"][:int(1.86 * SR)], .05, .03); T0 = sm["tremolo"][int(.4 * SR):int(6.4 * SR)]; dips = []
     for row in C.HITS:   # («удар», время, громкость[, темп]); у riser время — конец
         n, q, v = row[0], K.at(row[1]), row[2]; r = row[3] if len(row) > 3 else 1.; y = sm[n]; y = np.interp(np.arange(0, len(y), r), np.arange(len(y)), y); put(fx, q - (len(y) / SR if n == "riser" else 0), fade(y, .003, .02), v); dips += [q] * (n == "braam" and q < K.at("title") - 1)
