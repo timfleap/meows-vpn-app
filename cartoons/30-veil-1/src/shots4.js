@@ -1,0 +1,40 @@
+// Разговор за дверью, побег, запертая дверь, свечи гаснут, «Подними фату», титр.
+import { box, lg, line, out, path, text } from '../../04-zero-gravity/src/kit.js';
+import { INK } from '../../warm/src/head.js';
+import { arm, grip } from '../../warm/src/body.js';
+import { FY, hallDoor, rug, stick } from '../../29-veil/src/hall.js';
+import { floor, flip, fx, layer, stamp } from '../../29-veil/src/gl.js';
+import { HX, HY, portrait } from '../../29-veil/src/portrait.js';
+import { sleeve } from '../../29-veil/src/people.js';
+import { lace, veil } from '../../29-veil/src/fabric.js';
+import { bolt, zoomAll } from '../../29-veil/src/props.js';
+import { candleLight, umbrellaBride } from '../../29-veil/src/shots2.js';
+import { FA, nermin } from './cast.js';
+import { frontDoor, study } from './rooms.js';
+import { shadeSide } from './props.js';
+import { H, MOON, W, at, bride, clamp, dark, ease, el, emir, glow, jolt, leyla, lerp, push, rim, shot, warm } from './base.js';
+const STICKS = [[70, 1500, 1.15, 0], [1010, 1500, 1.15, 3], [250, 1200, .56, 6], [830, 1200, .56, 9]], door = q => frontDoor(q);
+export default {
+  slit(g, { t, T, m }) { // щель света: они у камина, она снаружи
+    study(g, T, 6); rim(g, q => { at(q, 455, 850, () => nermin(q, { dir: 1, look: [.6, 0], rage: .4, mouth: m('n') }), 0, .78); at(q, 720, 800, () => emir(q, { dir: -1, look: [-.6, .2], sad: .6 }), 0, .78); }, { rim: '#ffa04a' }); warm(g, T, { x: 540, y: 1300, amb: '#8a6070', c: '#ff9a40', a: .5 });
+    path(g, 'M-20 -20 H320 V1940 H-20 Z', lg(g, 0, 0, 320, 0, '#0c0818', '#1c1020', '#3a1c20')); path(g, 'M860 -20 H1100 V1940 H860 Z', lg(g, 860, 0, 1100, 0, '#6a3424', '#2a141c', '#0c0818')); for (const [a, b] of [[300, 330], [850, 876]]) box(g, a, -20, b - a, 1960, lg(g, a, 0, b, 0, '#ffb86a', '#8a4a2c'), 0, INK, 5); el(g, 905, 1050, 26, 26, '#e8b04a', 0, INK, 6); glow(g, 330, 900, 420, '#ff9a40', .35);
+    g.save(); push(g, 1 + t * .03, 200, 1200); rim(g, q => at(q, 150, 1230, () => bride(q, { T, dir: 1, veilK: 1, look: [.9, -.1], fear: .9, sad: .8 }), .04, 1.3), { rim: '#ffb060', dx: 9 }); g.restore(); zoomAll(g, 1.02 + t * .03, 560, 860); },
+  cold(g, c) { const { T, m } = c; shot(g, c, 'fire', q => nermin(q, { look: [-.15, 0], rage: .55, mouth: m('n') }), { y: 830, s: 1.95, z: .07, rm: { rim: '#ff9a40', dx: 9 } }); },
+  eye(g, { t, T }) { // глаз невесты за кружевом в щели двери
+    g.fillStyle = '#120a18'; g.fillRect(0, 0, W, H); g.save(); push(g, 1 + t * .05, 540, 860); at(g, 540, 900, () => { g.translate(-28, 26); leyla(g, { T, dir: -1, look: [-.1, .05], fear: 1.3 * ease(t, .3, .6), sad: 1 }); }, 0, 5.4); g.save(); g.globalAlpha = .34; g.fillStyle = lace(g); g.scale(1.5, 1.5); g.fillRect(0, 0, 800, 1400); g.restore(); g.fillStyle = '#ffffff14'; g.fillRect(0, 0, W, H); g.restore(); warm(g, T, { x: 700, y: 900, amb: '#7a5a70', c: '#ff9a40', a: .35 }); shadeSide(g, 170, 1); shadeSide(g, 910, -1); },
+  promise(g, c) { const { t, m } = c; shot(g, c, 'fire', q => emir(q, { dir: -1, look: [t < 1.45 ? .45 : -.5, t < 1.45 ? .2 : 0], sad: t < 1.45 ? .9 : .2, fear: t < 1.45 ? 0 : .7, mouth: m('e') }), { y: 800, s: 1.9, z: .06, rm: { rim: '#ff9a40', dx: 9 } }); },
+  run(g, { t, T }) { // бежит на нас, зал уходит за спину
+    const b = Math.sin(t * 17), z = 1 + t * .16; hallDoor(g, door, 10); dark(g, .5, '#0e1036'); zoomAll(g, 1.25 - t * .12, 540, 860); const f = bolt(t, .35); if (f) glow(g, 540, 300, 1400, '#a8c0ff', f * .6); rim(g, q => at(q, 540 + b * 24, 830 + Math.abs(b) * 34, () => bride(q, { T: T * 3, veilK: .96, look: [b * .3, 0], fear: 1.2, sad: .9, mouth: .4 }), b * .035, 1.5 * z), MOON); g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < 14; i++) { const a = i * .449 + T, r = 700 + (T * 1700 + i * 170) % 700; line(g, [[540 + Math.cos(a) * r, 860 + Math.sin(a) * r], [540 + Math.cos(a) * (r + 260), 860 + Math.sin(a) * (r + 260)]], '#cfdcff22', 9); } g.restore(); warm(g, T, { x: 900, y: 1500, amb: '#7a7ab4', c: '#ffb050', a: .4 }); },
+  locked(g, { t, T }) { // цепь и замок
+    const s = t > .35 && t < 1.5 ? Math.sin(t * 46) * 9 : 0; g.fillStyle = lg(g, 0, 0, 0, H, '#1a0f24', '#3a1a24'); g.fillRect(0, 0, W, H); g.save(); push(g, 1.03 + t * .05, 540, 900); g.translate(s, 0); at(g, 540, 1880, () => frontDoor(g), 0, 1.55); g.restore(); rim(g, q => { for (const p of [-1, 1]) { arm(q, [540 + p * 700, 2150], [540 + p * 420, 1640], [540 + p * 255 + s, 1090], 160, sleeve.lace); at(q, 540 + p * 240 + s, 1035, () => grip(q, { ...FA }), p * -.2, p * 1.3, 1.3); } }, MOON); warm(g, T, { x: 160, y: 300, amb: '#7a78b0', c: '#cfdcff', a: .4 }); },
+  dying(g, { t, T }) { // свечи гаснут одна за другой — от двери к ней
+    const n = Math.floor(clamp(t / .33, 0, 4)), order = [3, 2, 1, 0], on = i => order.indexOf(i) >= n; hallDoor(g, door); floor(g, FY - 2, r => { flip(r, 540, FY, q => hallDoor(q, door)); STICKS.forEach((p, i) => flip(r, p[0], p[1], q => stick(q, ...p.slice(0, 3), T, p[3], on(i)))); }, { T, kind: 2, rain: 0, lum: 1.05 }); rug(g); dark(g, .3 + n * .13, '#0c0e34'); STICKS.forEach((p, i) => { rim(g, q => stick(q, ...p.slice(0, 3), T, p[3], on(i)), { rim: '#c8c0ff', a: .5 }); if (!on(i)) for (let k = 0; k < 3; k++) path(g, `M${p[0] + (k - 1) * 110 * p[2]} ${p[1] - 590 * p[2]} q${20 * Math.sin(T * 3 + k)} -50 0 -100 t0 -90`, null, '#c8c8e84a', 8 * p[2]); }); rim(g, q => at(q, 540, 1960, () => umbrellaBride(q, T), 0, .86), MOON); zoomAll(g, 1.03 + t * .05, 540, 900); },
+  breath(g, { t, T, m }) { // он в темноте у неё за плечом
+    const k = ease(t, 0, 1.2); hallDoor(g, door, 16); dark(g, .82, '#080a2a'); g.save(); push(g, 1.02 + t * .05, 560, 820); const em = layer('em2', x => { rim(x, q => at(q, 800, 720, () => emir(q, { dir: -1, look: [-.55, .2], rage: .35, mouth: m('e') }), .02, 1.5), MOON); x.globalCompositeOperation = 'source-atop'; x.fillStyle = `rgba(8,10,42,${lerp(.75, .3, k)})`; x.fillRect(0, 0, W, H); }); g.drawImage(em, 0, 0); rim(g, q => at(q, 350, 980, () => bride(q, { T, dir: -1, veilK: 1, look: [.7, 0], fear: 1.2, sad: 1 }), -.03, 1.6), MOON); g.restore(); warm(g, T, { x: 130, y: 260, amb: '#8a8ac4', c: '#cfdcff', a: .4 }); },
+  ask(g, c) { shot(g, c, 'night', q => bride(q, { T: c.T, veilK: 1, look: [.3, -.2], fear: 1.1, sad: .6, mouth: c.m('l') * 1.2 }), { s: 2, z: .1, rm: MOON }); },
+  veilup(g, c) { const { t, T, m } = c, f = bolt(t, 1.72); shot(g, c, 'night', q => emir(q, { dir: -1, look: [-.02, 0], rage: .3, sad: .5, mouth: m('e') }), { y: 860, s: 2.3, z: .09, rm: MOON }); if (f) glow(g, 860, 200, 1600, '#dfe8ff', f); },
+  title(g, { t, T }) {
+    const a = layer('tb', x => { x.save(); x.translate(540, 760); x.scale(1.9, 1.9); leyla(x, { T, look: [0, 0], fear: .7, sad: .9 }); veil(x, lerp(1, .62, ease(t, 0, 4.5)), T); x.restore(); dark(x, .5, '#1a1440'); }); stamp(g, fx('GLASS', a, { T: T + 4, p: [1, 2.4, 1.5, 0] })); g.fillStyle = lg(g, 0, 0, 0, H, '#0a081a55', '#0a081a11', '#0a081acc', '#0a081a'); g.fillRect(0, 0, W, H);
+    const k = out(t, .02, .3), s = lerp(1.35, 1, k); g.save(); g.globalAlpha = k; at(g, 540, 1160, () => { logo(g); }, 0, s); g.restore(); const n = i => out(t, .7 + i * .45, .95 + i * .45); g.save(); g.globalAlpha = clamp(n(0)); g.lineJoin = 'round'; g.font = '900 66px MB'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeStyle = '#120a18'; g.lineWidth = 16; g.strokeText('ТЫ БЫ ЕМУ ПОВЕРИЛА?', 540, 1370); text(g, 'ТЫ БЫ ЕМУ ПОВЕРИЛА?', 540, 1370, 66, '#ffd23e'); g.restore(); at(g, 540, 1510, () => { box(g, -390, -62, 780, 124, '#c8202e', 62); text(g, 'ПРОДОЛЖЕНИЕ СЛЕДУЕТ', 0, 4, 52, '#fff'); }, 0, n(1)); },
+};
+export function logo(g, z = 1) { at(g, 0, 0, () => { g.font = '900 280px MB'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.save(); g.shadowColor = '#000c'; g.shadowBlur = 50; g.strokeStyle = '#120a18'; g.lineWidth = 34; g.strokeText('ФАТА', 0, 0); g.restore(); g.fillStyle = lg(g, 0, -140, 0, 150, '#ffffff', '#f4e4e0', '#c8a8b0'); g.fillText('ФАТА', 0, 0); g.save(); g.globalAlpha *= .3; g.fillStyle = lace(g); g.fillText('ФАТА', 0, 0); g.restore(); }, 0, z); }
