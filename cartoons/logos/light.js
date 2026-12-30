@@ -36,5 +36,5 @@ export const logos = {
 };
 Object.assign(logos, people(g, rays, finish), items(g, rays, finish));
 window.names = Object.keys(logos); window.draw = n => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S, S); logos[n](); };
-window.sheet = () => { const im = names.map(n => { draw(n); const c = document.createElement('canvas'); c.width = c.height = S; c.getContext('2d').drawImage(g.canvas, 0, 0); return c; }); g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); im.forEach((c, i) => { const x = 40 + i % 3 * 350, Y = i / 3 | 0; for (const [r, y] of [[210, 10 + Y * 356], [90, 228 + Y * 356], [32, 324 + Y * 356]]) { g.save(); g.beginPath(); g.arc(x + 160, y + r / 2, r / 2, 0, 7); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(c, x + 160 - r / 2, y, r, r); g.restore(); } }); };
-await document.fonts.ready; window.ready = true;
+window.sheet = () => { const im = names.filter(n => n !== 'banner').map(n => { draw(n); const c = document.createElement('canvas'); c.width = c.height = S; c.getContext('2d').drawImage(g.canvas, 0, 0); return c; }); g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); im.forEach((c, i) => { const x = 40 + i % 3 * 350, Y = i / 3 | 0; for (const [r, y] of [[210, 10 + Y * 356], [90, 228 + Y * 356], [32, 324 + Y * 356]]) { g.save(); g.beginPath(); g.arc(x + 160, y + r / 2, r / 2, 0, 7); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(c, x + 160 - r / 2, y, r, r); g.restore(); } }); };
+await document.fonts.load('900 40px MB', 'aimultme'); window.ready = true;

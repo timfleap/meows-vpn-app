@@ -1,5 +1,5 @@
 // Аватарки-предметы: ретро-телевизор с кнопкой, ведро попкорна, книга, из которой вырастает история.
-import { at, box, el, glow, lg, line, path, rng } from '../04-zero-gravity/src/kit.js';
+import { at, box, el, glow, lg, line, path, rng, text } from '../04-zero-gravity/src/kit.js';
 import { INK } from '../warm/src/head.js';
 import { clipTo } from '../warm/src/body.js';
 const tri = (g, x, y, r, c = '#fff', w = 12) => { g.lineJoin = 'round'; path(g, `M${x - r * .5} ${y - r * .82} L${x + r * .92} ${y} L${x - r * .5} ${y + r * .82} Z`, c, INK, w); };
@@ -21,4 +21,8 @@ export default (g, rays, finish) => ({
     H(330, 410, 130, 190, ['#ffe8c4', '#f0b98a'], 130); H(462, 330, 100, 270, ['#fff0d8', '#f4c89a'], 150); for (const [x, y] of [[362, 450], [408, 450], [495, 380], [495, 460]]) box(g, x, y, 30, 42, '#ffd23c', 6, INK, 6); path(g, 'M372 600 V552 C372 522 420 522 420 552 V600 Z', '#8a4a2c', INK, 7); path(g, 'M700 610 V520', null, INK, 24); path(g, 'M700 610 V520', null, '#8a5a34', 10); path(g, 'M640 520 C610 470 650 420 690 430 C720 390 780 430 764 474 C790 520 740 548 700 534 C676 548 650 540 640 520 Z', lg(g, 630, 420, 770, 540, '#a8f0a0', '#2f9a5e'), INK, 9);
     path(g, 'M598 392 C560 350 510 0 510 0', null, '#0000'); const P = s => `M540 720 C${540 + s * 110} 640 ${540 + s * 280} 620 ${540 + s * 400} 660 L${540 + s * 400} 860 C${540 + s * 280} 824 ${540 + s * 110} 840 540 910 Z`; for (const s of [-1, 1]) { path(g, P(s), lg(g, 540, 0, 540 + s * 400, 0, '#e8d4bc', '#fffaf0', '#fff3e0'), INK, 11); for (let i = 0; i < 4; i++) path(g, `M${540 + s * 56} ${744 + i * 38} C${540 + s * 150} ${690 + i * 38} ${540 + s * 270} ${674 + i * 38} ${540 + s * (i === 3 ? 280 : 350)} ${688 + i * 38}`, null, '#c49a7a', 8); }
     star(g, 300, 230, 40); star(g, 196, 420, 26, '#7ad8ff'); star(g, 880, 430, 34, '#ffd23c'); star(g, 470, 140, 24, '#fff'); finish(); },
+  banner() { // фон профиля ТикТока: видна средняя полоса 1080x404 (y 338–742), кнопки по краям, снизу уходит в белый; название — в свободном месте
+    rays('#e6fbff', '#5fd0f5', '#ffffff44'); const r = rng(12), mini = [(x, y, a) => corn(g, x, y, .5, a), (x, y) => star(g, x, y, 24), (x, y, a) => at(g, x, y, () => { el(g, 0, 0, 32, 32, '#ff5f9e', 0, INK, 7); tri(g, -2, 0, 15, '#fff', 5); }, a * .1), (x, y) => star(g, x, y, 19, '#ff7fb0')]; let n = 0;
+    for (const y of [70, 180, 290, 372, 742, 850, 960, 1050]) for (let i = 0; i < 6; i++) mini[n++ % 4](70 + i * 190 + (y / 10 % 2) * 60 + (r() - .5) * 40, y + (r() - .5) * 24, r() * 6);
+    const P = [['ai', '#ff5f9e'], ['mult', '#ffffff'], ['me', '#ffd23c']], Z = 104; g.font = `900 ${Z}px MB`; const w = P.map(q => g.measureText(q[0]).width), W = w.reduce((a, b) => a + b); for (const pass of [0, 1, 2]) { let x = 432 - W / 2; P.forEach(([s, c], i) => { g.font = `900 ${Z}px MB`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; if (pass < 2) { g.strokeStyle = g.fillStyle = pass ? INK : '#1d142055'; g.lineWidth = 30; g.strokeText(s, x, pass ? 552 : 562); } else text(g, s, x, 552, Z, c, 'left'); x += w[i]; }); } finish(); },
 });
