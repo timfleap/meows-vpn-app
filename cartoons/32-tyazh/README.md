@@ -17,7 +17,7 @@
 Движок берётся из `../11-grandma/src` и `../13-courier/src`: правка там меняет и этот ролик. Blender как модуль Python 3.11 ставится по `../11-grandma/README.md`.
 
     ./try.sh 0.8 4.4 13             # пробные кадры → out/try.jpg
-    SCALE=80 PART=0/2 bl/bin/python render.py & SCALE=80 PART=1/2 bl/bin/python render.py   # все кадры
+    SCALE=75 bl/bin/python render.py                                                     # все кадры
     python3 audio.py && NODE_PATH=$(npm root -g) node text.cjs && python3 encode.py          # → out/tyazh.mp4
 
 Меняешь тайминг в `story.py` — поправь его в `audio.py` и `captions.json`.
