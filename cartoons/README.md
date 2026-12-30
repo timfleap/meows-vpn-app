@@ -18,7 +18,7 @@
 | `director.md` | Как делаем ролик: порядок, монтаж, рисунок, звук, проверка |
 | `series-rules.md` | Правила сериалов: длина, интрига, что общее, а что у каждого своё |
 | `covers/` | Обложки серий 1080x1920: `node covers/render.cjs` → `covers/out/cover-N.png` |
-| `logos/` | Аватарки канала под четыре названия: `node logos/render.cjs` → `logos/out/logo-*.png` и примерка `preview.png` |
+| `logos/` | Аватарки канала под четыре названия: `node logos/render.cjs` → `logos/out/logo-*.png` и примерка `preview.png`. Светлые 3D-аватарки с мохнатым Бабайкой: `logos/babayka.py` (Blender), проба — `logos/try.sh` → `out/light-*.png` |
 | `guide/` | Набор для ребят: `guide.html` — инструкция, `prompt.md` — промпты, `kit/` — правила для Claude и установка. `./pack.sh` → `out/cartoon-kit.zip` и `out/guide.pdf` |
 | `extra/` | Сериал «Лишний», хоррор на 6 серий: библия, сценарии, подсказки и общий движок (герои, комнаты, звук) |
 | `10-extra-1/` | «Лишний», серия 1 «Трое», 1:59 |
