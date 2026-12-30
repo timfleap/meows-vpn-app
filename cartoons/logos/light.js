@@ -3,6 +3,7 @@ import { at, box, el, glow, lerp, lg, line, path, rg, rng } from '../04-zero-gra
 import { INK, SKIN, TONE, head } from '../warm/src/head.js';
 import { cap, clipTo } from '../warm/src/body.js';
 import { CLOTH, sweater } from '../warm/src/wear.js';
+import items from './items.js';
 import people from './people.js';
 const S = 1080, FUR = ['#c9a4ff', '#8d5be0', '#5b32a8', '#3a1c78'], g = document.getElementById('c').getContext('2d');
 const KID = { ...SKIN.warm, hi: '#ffe8d4', base: '#f6cba8', mid: '#dba488' };
@@ -33,7 +34,7 @@ export const logos = {
   half() { // лицо пополам: человек и Бабайка
     rays('#fff0f6', '#ff9fc4', '#ffffff48'); const cut = 'M560 -10 L528 150 L566 300 L520 460 L560 620 L522 790 L560 940 L530 1100'; g.save(); g.clip(new Path2D(cut + ' L-20 1100 L-20 -10 Z')); at(g, 590, 575, () => { sweater(g, CLOTH.mustard); boy({ dir: -1, look: [0, 0], smile: .9 }); }, 0, 1.75); g.restore(); g.save(); g.clip(new Path2D(cut + ' L1100 1100 L1100 -10 Z')); g.fillStyle = '#8fe0c8'; g.fillRect(0, 0, S, S); at(g, 540, 560, () => { for (let i = 0; i < 18; i++) { const q = i * Math.PI / 9; path(g, `M0 0 L${Math.cos(q - .085) * 900} ${Math.sin(q - .085) * 900} L${Math.cos(q + .085) * 900} ${Math.sin(q + .085) * 900} Z`, '#ffffff48'); } }); at(g, 520, 900, () => path(g, tufts(0, 60, 420, 260, 34, .08, 4), lg(g, 0, -200, 300, 260, FUR[1], FUR[2]), INK, 9)); at(g, 520, 540, () => babay({ look: [0, .05] }), 0, 1.36); g.restore(); path(g, cut, null, INK, 26); path(g, cut, null, '#fff', 12); finish(); },
 };
-Object.assign(logos, people(g, rays, finish));
+Object.assign(logos, people(g, rays, finish), items(g, rays, finish));
 window.names = Object.keys(logos); window.draw = n => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S, S); logos[n](); };
-window.sheet = () => { const im = names.map(n => { draw(n); const c = document.createElement('canvas'); c.width = c.height = S; c.getContext('2d').drawImage(g.canvas, 0, 0); return c; }); g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); im.forEach((c, i) => { const x = 40 + i % 3 * 350, Y = i / 3 | 0; for (const [r, y] of [[300, 20 + Y * 540], [130, 340 + Y * 540], [56, 484 + Y * 540]]) { g.save(); g.beginPath(); g.arc(x + 160, y + r / 2, r / 2, 0, 7); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(c, x + 160 - r / 2, y, r, r); g.restore(); } }); };
+window.sheet = () => { const im = names.map(n => { draw(n); const c = document.createElement('canvas'); c.width = c.height = S; c.getContext('2d').drawImage(g.canvas, 0, 0); return c; }); g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); im.forEach((c, i) => { const x = 40 + i % 3 * 350, Y = i / 3 | 0; for (const [r, y] of [[210, 10 + Y * 356], [90, 228 + Y * 356], [32, 324 + Y * 356]]) { g.save(); g.beginPath(); g.arc(x + 160, y + r / 2, r / 2, 0, 7); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(c, x + 160 - r / 2, y, r, r); g.restore(); } }); };
 await document.fonts.ready; window.ready = true;
