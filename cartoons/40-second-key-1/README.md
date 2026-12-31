@@ -29,4 +29,6 @@
 
 **Сборка:** `npm ci` в `../04-zero-gravity` (шрифты), потом `python3 story.py && python3 audio.py && NODE_PATH=$(npm root -g) node render.cjs && ./encode.sh` → `out/second-key-1.mp4`.
 
+Без музыки, под свою подложку: `python3 audio.py clean` → `out/mix-clean.wav`. Скрипов и скрежета в серии нет (решение владельца, `../series-rules.md`).
+
 На слух и в живом движении ролик не проверен: смотрели кадры, громкость и распознавание речи.
