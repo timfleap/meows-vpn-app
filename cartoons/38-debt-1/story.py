@@ -26,7 +26,10 @@ def seg(k):   # слова сценария ↔ слова распознава�
         while a < b and q[a]: a += 1
         while a > 0 and not (q[a - 1] and q[max(0, a - 4)]): a -= 1
         while b < len(q) - 1 and not q[b:b + 8].all(): b += 1
-        a = max(0, a - 3); b = min(len(q), b + 6); P[i] = (a * h / SR, b * h / SR, t); X[i] = x[a * h:b * h].copy()
+        a = max(0, a - 3); b = min(len(q), b + 6); P[i] = (a * h / SR, b * h / SR, t); X[i] = x[a * h:b * h].copy(); j0 = next(j for j in range(len(S)) if S[j][0] == i)
+        if j0:   # хвост предыдущей фразы в начале куска глушим по самому тихому месту между словами
+            lo, hi = f(T[j0 - 1][1]) - 24, f(t[0][0]) + 12; lo = max(lo, a) if hi > a else a; sm = np.convolve(e, np.ones(9) / 9, "same"); c = lo + int(np.argmin(sm[lo:hi])) if hi > lo + 2 else a
+            if c > a: k0 = (c - a) * h; X[i][:k0] = 0; X[i][k0:k0 + 480] *= np.linspace(0, 1, 480); (c - a) * h / SR > .15 and print("срезан хвост", round((c - a) * h / SR, 2), L[i][2][:30])
 for k in {l[1] for l in L if l[1]}: seg(k)
 R = lambda v: v / (np.sqrt((v[np.abs(v) > .02] ** 2).mean()) + 1e-9) * .16
 t = 0; shots, lines, buf = [], [], []
