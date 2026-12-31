@@ -1,0 +1,14 @@
+// Объёмный ключ с латунной биркой: draw(g, {yaw, roll}). Длина ≈560, головка сверху, как у плоского ключа.
+import { world } from './human.js';
+import { LINE, THREE, ball, part, tube, warp } from './parts.js';
+let K; const ST = 'return mix(c1,vec3(.93,.92,1.),smoothstep(.3,.8,w)*.3);', V = (...a) => new THREE.Vector3(...a);
+function build() {
+  const { scene } = world(), g = new THREE.Group(), body = new THREE.Group(), add = (geo, x, y, z = 0, c = '#b9b4cc') => { const m = part(geo, ST, { u: { c1: c }, ns: .01 }); m.position.set(x, y, z); body.add(m); return m; };
+  add(new THREE.CylinderGeometry(24, 24, 440, 28), 0, -110); add(new THREE.TorusGeometry(92, 25, 24, 64), 0, 200); add(new THREE.CylinderGeometry(38, 38, 22, 28), 0, 92); add(new THREE.CylinderGeometry(33, 33, 18, 28), 0, 58); add(ball(24), 0, -330).scale.set(24, 18, 24); const bx = (w, h, x, y) => add(new THREE.BoxGeometry(w, h, 26), x, y); bx(100, 40, 66, -212); bx(68, 26, 50, -245); bx(100, 40, 66, -286);
+  const tag = new THREE.Group(), t = part(warp(new THREE.CylinderGeometry(1, 1, 1, 64), (x, y, z) => [x * 92, -z * 130, y * 16]), 'float r=length(p.xy/vec2(92.,130.)); vec3 c=mix(vec3(.95,.72,.28),vec3(1.,.86,.5),smoothstep(60.,130.,p.y-p.x)); return mix(c,vec3(.62,.38,.16),smoothstep(.03,.015,abs(r-.84)));', { ns: .01 }); const cv = Object.assign(document.createElement('canvas'), { width: 256, height: 256 }), x = cv.getContext('2d'); x.fillStyle = '#5a2f1c'; x.textAlign = 'center'; x.font = '900 50px MB'; x.fillText('CROWS', 128, 112); x.font = '900 62px MB'; x.fillText('NEST', 128, 182); x.beginPath(); x.arc(128, 24, 15, 0, 7); x.fill();
+  const tx = new THREE.CanvasTexture(cv), pl = z => { const q = new THREE.Mesh(new THREE.PlaneGeometry(178, 178), new THREE.MeshBasicMaterial({ map: tx, transparent: true })); q.position.set(0, 12, z * 9); if (z < 0) q.rotation.y = Math.PI; return q; }; tag.add(t, pl(1), pl(-1)); const cord = tube('#a8542e', {}); g.add(body, tag, cord); scene.add(g); return { g, body, tag, cord };
+}
+export function key3(g, { yaw = 0, roll = 0, t = 0, line = 6 } = {}) {
+  K ??= build(); const { R, cam, scene } = world(), m = g.getTransform(), k = Math.hypot(m.a, m.b); K.g.position.set(m.e, -m.f, 0); K.g.scale.setScalar(k); K.g.rotation.set(0, 0, -Math.atan2(m.b, m.a) - roll); LINE.value = line * Math.min(1.4, Math.max(.4, k ** .6)); K.body.rotation.y = yaw; const a = Math.sin(t * 2.1 - .8) * .16, tx = -176 * Math.cos(yaw * .5), tz = 40 + Math.sin(yaw) * 60; K.tag.position.set(tx, -80, tz); K.tag.rotation.set(0, yaw * .6 + Math.sin(t * 1.7) * .35, -.12 + a);
+  K.cord.set(V(-10, 178, 20), V(tx - 20, 150, tz + 10), V(tx, 26, tz + 14), 6, 6); K.g.visible = true; R.render(scene, cam); K.g.visible = false; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(R.domElement, 0, 0); g.restore();
+}
