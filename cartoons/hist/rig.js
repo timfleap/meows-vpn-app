@@ -1,0 +1,27 @@
+// «Исторический» стиль: фигура в полный рост (≈6,5 голов), конечности из двух звеньев, кисти с пальцами. Начало — земля между ступнями, рост 1000, смотрит вправо.
+import { at, el, lg, line, path } from '../04-zero-gravity/src/kit.js';
+export const INK = '#17121c';
+const hull = (a, b, r, q) => { const t = Math.atan2(b[1] - a[1], b[0] - a[0]), p = new Path2D(); p.arc(a[0], a[1], r, t + Math.PI / 2, t - Math.PI / 2); p.arc(b[0], b[1], q, t - Math.PI / 2, t + Math.PI / 2); p.closePath(); return p; };
+const across = (g, a, b, w, c) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / d * w, y = (b[0] - a[0]) / d * w, s = x > 0 || (x === 0 && y > 0) ? 1 : -1; return lg(g, a[0] - x * s, a[1] - y * s, a[0] + x * s, a[1] + y * s, [0, c[1]], [.28, c[0]], [.6, c[1]], [1, c[2]]); };
+export function limb(g, P, R, c, { ink = 5, folds = 1 } = {}) { // P — точки сустава, R — радиусы, c — [свет, цвет, тень]
+  g.save(); g.strokeStyle = INK; g.lineWidth = ink * 2; g.lineJoin = 'round'; const H = P.slice(1).map((b, i) => hull(P[i], b, R[i], R[i + 1])); H.forEach(p => g.stroke(p)); H.forEach((p, i) => { g.fillStyle = across(g, P[i], P[i + 1], Math.max(R[i], R[i + 1]), c); g.fill(p); });
+  if (folds && P.length > 2) { const [a, e, h] = P, s = Math.sign((e[0] - a[0]) * (h[1] - e[1]) - (e[1] - a[1]) * (h[0] - e[0])) || 1; at(g, e[0], e[1], () => { for (const [q, l] of [[-.35, .9], [0, 1.1], [.35, .8]]) path(g, `M0 ${-s * R[1] * .1} Q${-R[1] * l * .7} ${s * R[1] * .1} ${-R[1] * l} ${s * R[1] * .5}`, null, c[2], 3.5), g.rotate(q); }, Math.atan2(h[1] - a[1], h[0] - a[0])); } g.restore();
+}
+const F = (g, p, w, s) => { g.lineCap = g.lineJoin = 'round'; for (const [c, k] of [[INK, w + 7], [s[1], w]]) line(g, p, c, k); g.save(); g.translate(-1.5, -2); line(g, p, s[0], w * .35); g.restore(); };
+export function hand(g, x, y, r, kind, s, flip = 1) { // r — угол предплечья; ладонь ≈ 44x40
+  at(g, x, y, () => { if (kind === 'fist' || kind === 'hold') { path(g, 'M-10 -20 C10 -30 46 -28 52 -10 C56 10 46 28 20 28 C0 28 -14 18 -10 -20 Z', lg(g, 0, -28, 0, 28, s[0], s[1], s[2]), INK, 4.5); for (let i = 0; i < 4; i++) { path(g, `M${14 + i * 10} -24 q8 4 7 16`, null, INK, 3); } F(g, [[4, 14], [26, 6], [38, 8]], 12, s); }
+    else if (kind === 'point') { F(g, [[34, 10], [40, 20], [22, 22]], 12, s); F(g, [[36, 0], [46, 12], [28, 14]], 12, s); F(g, [[34, -12], [64, -14], [92, -12]], 11.5, s); path(g, 'M-10 -18 C8 -24 34 -26 42 -14 C46 6 36 24 16 24 C0 24 -14 14 -10 -18 Z', lg(g, 0, -24, 0, 24, s[0], s[1], s[2]), INK, 4.5); F(g, [[8, -16], [28, -28], [42, -26]], 12, s); }
+    else { for (const [a, b, d] of [[14, 74, 24], [6, 84, 10], [-4, 84, -4], [-14, 74, -18]]) F(g, [[30, a], [(30 + b) / 2, (a + d) / 2 - 1], [b, d]], 11, s); path(g, 'M-10 -18 C8 -24 34 -26 42 -18 C48 0 44 18 34 24 C14 28 -14 18 -10 -18 Z', lg(g, 0, -24, 0, 26, s[0], s[1], s[2]), INK, 4.5); path(g, 'M30 -16 L42 -17 L44 20 L30 22 Z', s[1]); F(g, [[6, -14], [24, -32], [42, -38]], 12, s); path(g, 'M4 6 q14 -8 30 -4', null, s[2], 3); }
+  }, r, 1, flip);
+}
+export const SK = { fair: ['#ffdcba', '#eab38c', '#b87a62', '#8a4f48'], tan: ['#f0c096', '#cf9468', '#95603f', '#6a3c34'], pale: ['#f4e0d2', '#dcb8a4', '#a47e78', '#74504e'] };
+export const CL = { navy: ['#4a5c94', '#28345f', '#141a38'], pea: ['#4c5468', '#2b3142', '#151824'], grey: ['#8c8a92', '#5c5a64', '#33323c'], brown: ['#a87c54', '#74502f', '#432c20'], black: ['#4a4652', '#26232c', '#121016'], wine: ['#a04a52', '#6c2834', '#3c141e'], green: ['#6c8464', '#445a42', '#263426'], white: ['#ffffff', '#e6e2e6', '#a8a2b4'] };
+const boot = (g, x, y, r = 0, c = ['#4a4048', '#241e26', '#100c12']) => at(g, x, y, () => { path(g, 'M-30 -60 H26 L30 -26 C60 -22 88 -16 92 2 C92 10 88 12 80 12 H-32 C-38 -10 -36 -40 -30 -60 Z', lg(g, 0, -60, 0, 12, c[0], c[1], c[2]), INK, 5); path(g, 'M-34 6 H90', null, '#0a080c', 9); path(g, 'M34 -18 q24 2 40 14', null, '#ffffff44', 4); }, r);
+// pose: {R:[локоть,кисть,вид,угол], L:[...], legs:[[колено,стопа],[...]], lean}. L — дальняя (правая на экране) рука, рисуется под телом при back = 1
+export function figure(g, { skin = 'fair', top = 'navy', leg = 'black', coat = 0, torso, R = [[-128, -640], [-120, -480]], L = [[128, -640], [130, -480]], hR = 'open', hL = 'open', aR, aL, fR = 1, fL = 1, legs, walk = null, headFn, hold, holdL, lean = 0, bob = 0, half = 0, cuff } = {}) {
+  const s = SK[skin], c = CL[top], k = CL[leg]; let G = legs ?? [[[-58, -250], [-70, -8]], [[62, -250], [66, -8]]], up = 0; if (walk !== null) { const f = p => { const q = Math.sin(p), l = Math.max(0, Math.cos(p)); return [[q * 90, -262 - l * 14], [q * 150 - l * 50, -8 - l * 62]]; }; G = [f(walk), f(walk + Math.PI)]; up = -Math.abs(Math.sin(walk)) * 14 + 6; }
+  const ang = (e, h, a) => a ?? Math.atan2(h[1] - e[1], h[0] - e[0]);
+  at(g, 0, up + bob, () => { if (!half) for (const i of [1, 0]) { const [n, f] = G[i], x = i ? 34 : -34; boot(g, f[0], f[1], walk === null ? 0 : -Math.max(0, Math.cos(walk + i * Math.PI)) * .5); limb(g, [[x, -480], n, [f[0], f[1] - 50]], [58, 44, 36], i ? [k[1], k[1], k[2]] : k); }
+    at(g, 0, -470, () => { g.translate(0, 470); limb(g, [[104, -778], ...L], [44, 37, 29], [c[1], c[1], c[2]]); const l1 = L[1]; if (cuff) cuff(g, L[0], l1); holdL?.(g, l1); hand(g, l1[0], l1[1], ang(L[0], l1, aL), hL, s, fL); headFn?.(g); torso(g, c, coat); limb(g, [[-104, -778], ...R], [47, 39, 30], c); const r1 = R[1]; if (cuff) cuff(g, R[0], r1); hold?.(g, r1); hand(g, r1[0], r1[1], ang(R[0], r1, aR), hR, s, fR); }, lean);
+  });
+}
