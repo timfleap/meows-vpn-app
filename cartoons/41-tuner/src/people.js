@@ -1,0 +1,33 @@
+// Герои: Аркадий (настройщик), хозяин, Лиза, прежний хозяин, жена. Головы — ../../warm/src/head.js, начало координат — переносица.
+import { at, box, el, lg, line, path, rng } from './kit.js';
+import { INK, SKIN, TONE, head } from '../../warm/src/head.js';
+import { beard, glasses, stache } from '../../warm/src/extras.js';
+import { clipTo } from '../../warm/src/body.js';
+import { CLOTH, sweater } from '../../warm/src/wear.js';
+export { INK, SKIN, TONE };
+const all = (...f) => g => f.forEach(q => q?.(g)), B = 'M-66 214 C-150 246 -258 262 -300 350 C-326 450 -322 700 -326 1000 L326 1000 C322 700 326 450 300 350 C258 262 150 246 74 214 Z';
+export const FAIR = { ...SKIN.warm, hi: '#ffe4c6', base: '#f8cba4', mid: '#e2a684' }, COLD = { ...SKIN.warm, hi: '#ffe2cc', base: '#ecc3a4', mid: '#c89880', dark: '#7a5058' };
+export const CORD = ['#c08a54', '#94603a', '#643c2a', '#3e2420'], WINE = ['#d2485a', '#a42a40', '#6e1a30', '#42101f'], BLUE = ['#7aa8e0', '#4a74b8', '#2e4a84', '#1c2e58'], SKY = ['#dff4ff', '#7cb8dc', '#2c5070'];
+export function fork(g, k = 0) { // камертон на шнурке, k — дрожит
+  path(g, 'M-8 0 L-8 60 M8 0 L8 60', null, INK, 0); for (const s of [-1, 1]) line(g, [[s * 17 + Math.sin(k * 60) * 3 * (k > 0), -110], [s * 17, -10]], INK, 21); path(g, 'M-17 -14 Q-17 14 0 14 Q17 14 17 -14', null, INK, 21); line(g, [[0, 14], [0, 74]], INK, 21); for (const s of [-1, 1]) line(g, [[s * 17 + Math.sin(k * 60) * 3 * (k > 0), -110], [s * 17, -10]], '#dfe8f2', 10); path(g, 'M-17 -14 Q-17 14 0 14 Q17 14 17 -14', null, '#b4c0ce', 10); line(g, [[0, 14], [0, 74]], '#b4c0ce', 10); el(g, 0, 78, 11, 11, '#dfe8f2', 0, INK, 5);
+}
+export function jacket(g, c = CORD) { // вельветовый пиджак, водолазка, камертон
+  path(g, B, lg(g, -300, 220, 300, 760, ...c), INK, 7); clipTo(g, B, () => { for (let i = -13; i < 14; i++) line(g, [[i * 25, 220], [i * 27, 1000]], c[3] + '66', 6); }); path(g, 'M-84 200 C-40 236 50 236 94 200 L126 262 L6 660 L-116 262 Z', lg(g, -80, 200, 90, 560, '#6a8a7a', '#3e5e58', '#24403e'), INK, 6); path(g, 'M-82 206 C-40 240 50 240 92 206 L96 262 C50 298 -44 298 -88 262 Z', lg(g, -80, 200, 90, 290, '#86a694', '#4c6e64'), INK, 6);
+  for (const s of [-1, 1]) path(g, `M${s * 104} 226 L${s * 190} 268 L${s * 218} 392 L${s * 162} 406 L${s * 182} 448 L${s * 8} 680 C${s * 64} 510 ${s * 94} 350 ${s * 104} 226 Z`, lg(g, -200, 220, 200, 640, c[0], c[1], c[2]), INK, 6.5); path(g, 'M-70 276 L4 470 L78 276', null, '#e8c070', 5); at(g, 4, 580, () => fork(g), 0, .95);
+}
+export const arkady = (g, { body = 1, young = 0, ...o } = {}) => { const t = young ? TONE.brown : TONE.grey; if (body) jacket(g, young ? ['#8ab0a0', '#5a8478', '#365650', '#203836'] : CORD); head(g, { kind: 'messy', tone: t, brow: young ? undefined : '#6a6462', tired: young ? 0 : .5, age: young ? 0 : 1, iris: ['#cfe0a8', '#7a8a4a', '#343c1e'], over: all(young ? null : stache(TONE.grey), glasses(young ? '#2a2a34' : '#6a3a24')), ...o }); };
+export function cosy(g) { // уютный новогодний свитер: снежинки и ёлки
+  sweater(g, WINE); clipTo(g, B, () => { box(g, -340, 470, 680, 150, '#f4e8dc'); for (let i = -5; i < 6; i++) { const x = i * 66; if (i % 2) for (let a = 0; a < 3; a++) line(g, [[x - Math.cos(a * 1.047) * 26, 545 - Math.sin(a * 1.047) * 26], [x + Math.cos(a * 1.047) * 26, 545 + Math.sin(a * 1.047) * 26]], '#a42a40', 8); else path(g, `M${x} 500 L${x + 26} 588 H${x - 26} Z`, '#2f6a56'); } for (const y of [470, 620]) for (let i = -9; i < 10; i++) path(g, `M${i * 38 - 19} ${y} l19 -20 l19 20 Z`, '#f4e8dc'); }); path(g, B, null, INK, 7);
+}
+export const host = (g, { body = 1, ...o } = {}) => { if (body) cosy(g); head(g, { L: COLD, kind: 'slick', tone: TONE.black, smile: .9, iris: ['#eef6fa', '#9ab4c4', '#33464f'], ...o }); };
+const freck = g => { for (const [x, y] of [[-96, 26], [-80, 38], [-64, 24], [16, 30], [34, 42], [52, 28], [68, 40]]) el(g, x, y, 5, 4, '#c8744e99'); };
+export const bow = (g, x = 40, y = -276, s = 1) => at(g, x, y, () => { for (const k of [-1, 1]) path(g, `M0 0 C${k * 30} -60 ${k * 110} -70 ${k * 120} -20 C${k * 124} 30 ${k * 60} 50 0 0 Z`, lg(g, 0, -60, 0, 40, '#f47a6a', '#c03a48'), INK, 6); el(g, 0, -2, 22, 24, '#d84c54', 0, INK, 6); }, -.06, s);
+export function dress(g, c = BLUE) { // узкие детские плечи, белый воротник
+  at(g, 4, 60, () => { path(g, B, lg(g, -300, 220, 300, 760, ...c), INK, 10); clipTo(g, B, () => { for (let i = -6; i < 7; i++) line(g, [[i * 40, 420], [i * 60, 1000]], c[3] + '55', 8); for (const y of [560]) line(g, [[-330, y], [330, y]], '#f4e8dc', 26); }); for (const s of [-1, 1]) path(g, `M0 262 C${s * 40} 330 ${s * 150} 350 ${s * 180} 286 C${s * 150} 230 ${s * 90} 210 ${s * 60} 206 Z`, '#fff6ea', INK, 9); el(g, 0, 372, 14, 14, '#ffd870', 0, INK, 6); }, 0, .66, .72);
+}
+export const liza = (g, { body = 1, ...o } = {}) => { if (body) dress(g); at(g, 0, 0, () => head(g, { L: FAIR, kind: 'bob', tone: TONE.red, brow: '#7c3e28', fem: 1, iris: SKY, fear: .22, mid: freck, over: g => bow(g), ...o }), 0, 1.02, .93); };
+export function lizaBack(g, T) { // со спины: каре, бант, платье
+  at(g, 0, 60, () => { path(g, B, lg(g, -300, 220, 300, 760, ...BLUE), INK, 10); path(g, 'M-190 280 C-90 330 90 330 190 280 L150 226 C60 256 -60 256 -150 226 Z', '#fff6ea', INK, 9); line(g, [[0, 330], [0, 900]], BLUE[3], 7); }, 0, .7, .74); const D = 'M-176 60 C-206 -120 -160 -290 0 -292 C160 -290 206 -120 176 60 C170 130 150 176 120 196 C60 214 -60 214 -120 196 C-150 176 -170 130 -176 60 Z', c = TONE.red; path(g, D, lg(g, -170, -280, 170, 190, c[0], c[1], c[2])); clipTo(g, D, () => { for (let i = -10; i < 11; i++) path(g, `M0 -290 C${i * 16} -220 ${i * 20} -60 ${i * 15} 200`, null, i % 3 ? c[3] : c[4], i % 3 ? 5 : 4); }); path(g, D, null, INK, 7); bow(g, 0, -250, 1.25 + .02 * Math.sin(T * 3));
+}
+export const elder = (g, o = {}) => { path(g, B, lg(g, -300, 220, 300, 760, '#fbf4e6', '#e0d2c0', '#b0a09a', '#7a6c70'), INK, 7); path(g, 'M-60 214 L4 300 L70 214 Z', '#f0c8a0', INK, 5); for (const s of [-1, 1]) { path(g, `M${s * 170} 270 C${s * 160} 480 ${s * 150} 700 ${s * 150} 1000`, null, INK, 38); path(g, `M${s * 170} 270 C${s * 160} 480 ${s * 150} 700 ${s * 150} 1000`, null, '#8a3a34', 25); path(g, `M${s * 72} 204 L${s * 4} 292 L${s * 74} 346 L${s * 112} 232 Z`, '#fffaf0', INK, 5.5); } head(g, { L: FAIR, kind: 'crop', tone: TONE.white, brow: '#c8c4c0', age: 1, smile: .9, iris: SKY, mid: beard(TONE.white), ...o }); };
+export const wife = (g, o = {}) => { sweater(g, CLOTH.coat); path(g, 'M-120 190 C-60 250 80 250 130 190 L150 270 C60 330 -60 330 -140 270 Z', lg(g, 0, 190, 0, 320, '#f6c65a', '#c07a2c'), INK, 6.5); head(g, { L: FAIR, kind: 'bob', tone: ['#fff0b8', '#ecc468', '#b88438', '#8a5a28', '#fffbe0'], brow: '#a87838', fem: 1, iris: SKY, rage: .4, sad: .4, ...o }); };
