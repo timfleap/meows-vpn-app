@@ -16,7 +16,7 @@ for k, ws in A.items():
         out.append([a, b])
     for q in out:
         for a, b in G[k]:
-            if a - .05 <= q[0] < b: q[0] = b
+            if a - .18 <= q[0] < b: q[0] = b
             if a < q[1] <= b + .05 or a - .3 < q[1] <= a: q[1] = a
     W[k] = iter(out)
 F = {"n": "tihon", "t": "tihon", "l": "lev", "g": "german"}
