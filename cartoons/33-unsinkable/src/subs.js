@@ -1,0 +1,6 @@
+// Субтитры: до трёх слов в строке, звучащее слово жёлтое.
+import { W, clamp } from '../../04-zero-gravity/src/kit.js';
+export default function subs(g, lines) {
+  const SZ = 80; g.font = `900 ${SZ}px MB`; const G = lines.flatMap(l => { const o = [[]]; for (const w of l.words) { const s = w.w.toUpperCase(), p = g.measureText(s).width, c = o.at(-1); if (c.length && (c.length > 2 || c.reduce((a, q) => a + q.p + 28, p) > 880 || /[.?!,:…]$/.test(c.at(-1).s))) o.push([]); o.at(-1).push({ ...w, s, p }); } return o.map((c, i) => ({ c, start: c[0].t - .04, end: o[i + 1] ? o[i + 1][0].t - .04 : l.end + .1 })); });
+  return (T, Y) => { const h = G.findLast(q => T >= q.start && T < q.end); if (!h) return; g.save(); g.font = `900 ${SZ}px MB`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; let x = W / 2 - h.c.reduce((a, w) => a + w.p + 28, -28) / 2; h.c.forEach((w, i) => { const on = T >= w.t - .04 && T < (h.c[i + 1]?.t ?? 1e9) - .04, k = on ? 1 + Math.min(.1, 26 / w.p) * (1 - clamp((T - w.t + .04) / .12)) : 1; g.save(); g.translate(x + w.p / 2, Y); g.scale(k, k); g.strokeStyle = '#120a14'; g.lineWidth = 21; g.shadowColor = '#000a'; g.shadowBlur = 14; g.shadowOffsetY = 6; g.strokeText(w.s, 0, 0); g.shadowColor = 'transparent'; g.fillStyle = on ? '#ffd23e' : '#fff'; g.fillText(w.s, 0, 0); g.restore(); x += w.p + 28; }); g.restore(); };
+}
