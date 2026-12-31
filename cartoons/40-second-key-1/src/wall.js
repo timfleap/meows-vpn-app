@@ -1,0 +1,18 @@
+// Тайная стенка: четыре тысячи ключей на гвоздях, за сдвижной панелью. Рядом с ключом Нины пустой гвоздь.
+import { FULL, H, W, at, back, box, clamp, el, fore, glow, lerp, lg, line, path, rng, text } from './kit.js';
+import { INK } from './people.js';
+import { BRASS, NINA, STEEL, key } from './keys.js';
+import { hang } from './booth.js';
+export const EMPTY = [6, 6]; // ряд и место пустого гвоздя
+export function field(g, { blur = 0, s = 1, off = 0, name = 'w', gap } = {}) { // сетка ключей с картонными бирками
+  back(g, `${name}${blur}${s}${gap}`, blur, x => { box(x, ...FULL, lg(x, 0, -200, 0, H + 200, '#4a3226', '#352218', '#22150f')); for (let i = 0; i < 20; i++) line(x, [[-200, -200 + i * 128], [W + 200, -200 + i * 128]], '#120a0888', 6); const r = rng(5), dx = 92 * s, dy = 178 * s; let n = 0; for (let y = -190; y < H + 200; y += dy) for (let X = -190; X < W + 200; X += dx) { n++; const i = Math.round((X + 190) / dx), j = Math.round((y + 190) / dy); if (gap && j === gap[0] && i === gap[1]) { el(x, X, y, 7, 7, '#d8d4dc', 0, INK, 3); continue; } at(x, X + r() * 10, y + r() * 14, () => { hang(x, 0, 0, .3, n); if (r() < .75) { line(x, [[0, 8], [18, 60]], '#e8dcc0', 2.5); box(x, 2, 58, 36, 24, '#ecdcb4', 3, INK, 2.5); line(x, [[8, 70], [30, 70]], '#4a3a6a', 2.5); } }, (r() - .5) * .12, s); } });
+}
+export function glints(g, T, n = 26, seed = 2) { const r = rng(seed); g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < n; i++) { const x = r() * W, y = r() * H, k = Math.max(0, Math.sin(T * (1 + r() * 2) + r() * 9)) ** 6; if (k < .02) continue; g.globalAlpha = k; line(g, [[x - 26 * k, y], [x + 26 * k, y]], '#fff2c0', 4); line(g, [[x, y - 26 * k], [x, y + 26 * k]], '#fff2c0', 4); el(g, x, y, 7, 7, '#ffffff'); } g.restore(); }
+export function panel(g, k) { // фальшивая стенка: отъезжает влево, k = 0…1
+  const x = -240 - k * 1180; box(g, x, -200, 1520, H + 400, lg(g, x, 0, x + 1520, 0, '#54695a', '#465a4c', '#33453f')); for (let i = 0; i < 15; i++) line(g, [[x + i * 104, -200], [x + i * 104, H + 200]], '#141c1caa', 8); box(g, x + 1480, -200, 46, H + 400, '#8a5c3a', 0, INK, 8); box(g, x + 1000, 500, 330, 440, '#f2e8d0', 6, INK, 7); text(g, 'МАЙ', x + 1165, 560, 74, '#a02c30'); text(g, '1994', x + 1165, 632, 50, '#3a2a3a'); for (let d = 1, i = 6; d < 32; d++, i++) text(g, String(d), x + 1036 + (i % 7) * 43, 692 + (i / 7 | 0) * 44, 28, i % 7 > 4 ? '#c83a40' : '#3a2a3a'); if (k < 1) { g.fillStyle = lg(g, x + 1526, 0, x + 1700, 0, '#000000aa', '#00000000'); g.fillRect(x + 1526, -200, 180, H + 400); }
+}
+export function pair(g, T, { soapy = 1, sw = 0 } = {}) { // крупно: ключ Нины с мылом в зубьях и пустой гвоздь справа
+  const nail = (x, y) => { el(g, x + 6, y + 10, 20, 12, '#00000066'); el(g, x, y, 19, 19, lg(g, x - 18, y - 18, x + 18, y + 18, '#f4f4f8', '#8a8c98'), 0, INK, 6); }; nail(770, 610); path(g, 'M770 610 m-70 150 C-20 60 40 60 70 150', null, '#0000', 1);
+  at(g, 390, 610, () => { at(g, 0, 40, () => { key(g, { h: NINA, n: 2, c: BRASS }); if (soapy) { const r = rng(6); for (let i = 0; i < 5; i++) { const x = 172 + i * 50, z = 13 + r() * 9; path(g, `M${x - z} 30 C${x - z} ${-4 - r() * 14} ${x + z} ${-2 - r() * 10} ${x + z + 3} 28 C${x + z} ${40 + r() * 10} ${x - z + 4} ${42 + r() * 8} ${x - z} 30 Z`, i % 2 ? '#e8bc7c' : '#d8a45c', '#7a4a24', 4); el(g, x - 3, 14, 5, 4, '#ffeabf'); } for (let i = 0; i < 7; i++) el(g, 120 + r() * 300, -18 + r() * 20, 4 + r() * 5, 3 + r() * 3, '#e8bc7c', 0, '#7a4a24', 2.5); } }, Math.PI / 2 + sw, 1.5, -1.5); at(g, 0, -52, () => nail(0, 0), 0, 1.3); at(g, 110, 110, () => { path(g, 'M-108 -156 Q-20 -130 6 0', null, '#e8dcc0', 7); box(g, -20, 0, 240, 130, '#f0e2c0', 10, INK, 6); text(g, 'НИНА', 100, 68, 66, '#3a2a5a'); }, .08 + sw); });
+}
+export { fore };

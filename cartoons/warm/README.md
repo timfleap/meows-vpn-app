@@ -10,7 +10,7 @@
 | `src/body.js` | `arm`, `cap`, `tube`, кисти `fist`, `palm`, `grip`, торсы `tank`, `suit` |
 | `src/extras.js` | `glasses`, `stache`, `beard`, `back` (волосы сзади), `peaked` (фуражка) |
 | `src/wear.js` | `uniform`, `robe`, `sweater`, палитры ткани `CLOTH` |
-| `src/light.js` | `back` — размытый задник с кэшем, `rim` — кант, `warm` и `cold` — свет дня и ночи, `air` — пыль и виньетка, `subs` — субтитры |
+| `src/light.js` | `back` — размытый задник с кэшем, `rim` — кант, `warm` и `cold` — свет дня и ночи, `air` — пыль и виньетка, `subs` — субтитры (цвета героев можно передать третьим аргументом) |
 | `sheet.cjs` | лист стиля: `NODE_PATH=$(npm root -g) node sheet.cjs` → `out/sheet.jpg` |
 
 Новая причёска или одежда добавляется сюда, а место действия и предметы — в папку ролика. Образцы: `../20-tv-fight/` (короткий), `../22-censor-1/` (сериал, много героев и мест).
