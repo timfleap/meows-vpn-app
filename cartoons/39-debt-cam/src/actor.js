@@ -5,6 +5,7 @@ const A = {}; await Promise.all(['front-head', 'front-body', 'fear-head', 'back-
 const NECK = { front: [527, 322], back: [529, 262], side: [500, 300] };
 // закрытые веки поверх спокойного лица
 A['shut-head'] = layer(1024, 1024, g => { g.drawImage(A['front-head'], 0, 0); for (const x of [483, 571]) { g.save(); g.filter = 'blur(1.4px)'; g.fillStyle = '#8f6a56'; g.beginPath(); g.ellipse(x, 172, 25, 13, 0, 0, 7); g.fill(); g.restore(); g.strokeStyle = '#1c1210'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 23, 175); g.quadraticCurveTo(x, 188, x + 23, 175); g.stroke(); } });
+export const SHUT = A['shut-head'];
 const HAIR = ['none', 'grayscale(.75) brightness(1.25)', 'sepia(.45) brightness(1.2)', 'sepia(.3) hue-rotate(-12deg) saturate(1.3) brightness(1.05)', 'brightness(.6)'], C = {};
 const head = (v, i) => i ? C[v + i] ??= layer(1024, 1024, g => { g.filter = HAIR[i % 5]; g.drawImage(A[v + '-head'], 0, 0); }) : A[v + '-head'];
 const body = (v, i) => i && v === 'front' ? C['b'] ??= layer(1024, 1024, g => { g.drawImage(A['front-body'], 0, 0); g.fillStyle = '#b4602c'; g.fillRect(604, 548, 92, 58); }) : A[v + '-body'];
