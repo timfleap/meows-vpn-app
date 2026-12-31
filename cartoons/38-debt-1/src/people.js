@@ -26,3 +26,4 @@ export const mom = mk({ ...F, adult: 1, bag: .8, old: 1, iris: '#7a5a40', brow: 
 export const goon = mk({ adult: 1, ...T, blush: .05, bag: .4, stub: .5, iris: '#4a3020', brow: HK[0], head: all(buzz(HK[0]), stache(HK[0])), body: robe('#2c2430', '#8a6a3c'), sleeve: '#2c2430', leg: '#24202c', shoe: '#120e16', fat: 1.12 });
 export const coatman = mk({ adult: 1, ...F, bag: .7, stub: .42, iris: '#3f7a6a', brow: HB[0], head: all(hair(HB), knit('#3a3f4c')), ...coat('#4a5240', '#30362a'), glove: undefined });
 export const pass = [[F, HY, '#54485a'], [P, HG, '#4a5450'], [T, HK, '#584a40'], [P, HR, '#3f4a60'], [F, HB, '#604440']].map(([S, H, c], i) => mk({ adult: 1, ...S, bag: .7, brow: H[0], head: i % 2 ? (i === 3 ? long(H) : hair(H)) : all(hair(H), knit(c)), body: robe(c, '#2c2832'), sleeve: c, leg: '#2a2832' }));
+export const HE = kid(P, HK, '#4a5a78', '#2a3448', '#a8483c'); // водящий

@@ -57,12 +57,16 @@ for sh, k in re.findall(r"(\w+): '(\w+)'", re.search(r"CUTS = \{(.*?)\}", open("
     if k == "guard": m.whoosh(q - .26, .55, .4, 80, 900); [m.stamp(q + x, .28) for x in (-.18, .2)]
     if k == "zoom": m.whoosh(q - .16, .3, .3, 250, 4500); m.boom(q, .45, 1)
     if k == "whip": m.whoosh(q - .14, .28, .34, 600, 7000)
+k = S['yard2'] + (E['yard2'] - S['yard2']) * .85; m.boom(k, .8, 1.6); m.whoosh(k - .2, .3, .3, 200, 3000); m.stamp(S['yard2'] + (E['yard2'] - S['yard2']) * .46, .5); m.heart(S['yard2'] + (E['yard2'] - S['yard2']) * .5, k - .2, .5, .5)
 mu = np.zeros((2, N))
 for q, x, vol in MU: i = int(q * SR); x = x[:N - i]; mu[:, i:i + len(x)] += x * vol; [mu.__setitem__((c, slice(i + s, min(N, i + s + len(x)))), mu[c, i + s:i + s + len(x)] + x[:max(0, N - i - s)] * vol * .3) for c, s in ((0, 9000), (1, 14000))]
 hush = np.ones(N)   # тишина перед словом «чихнул» и после «звонил»
 for a, b in ((S["sneeze2"] + .02, E["sneeze2"] - .1),): hush *= np.interp(tt, [a, a + .4, b, b + .1], [1, .25, .25, 1])
 en = np.convolve(np.abs(v), np.ones(9600) / 9600, "same"); duck = 1 - .55 * np.clip(en / .045, 0, 1)
-back = (m.bg * .34 + np.tanh(m.hits * 1.05) * .5 * (.6 + .4 * duck) + mu * .9) * duck ** .6 * hush * np.interp(tt, [0, .05, TOT - .7, TOT], [0, 1, 1, 0]); y = np.tanh((m.vox * 1.3 + back) * 1.1) * .87
+back = (m.bg * .34 + np.tanh(m.hits * 1.05) * .5 * (.6 + .4 * duck) + mu * .9) * duck ** .6 * hush * np.interp(tt, [0, .05, TOT - .7, TOT], [0, 1, 1, 0]); G = np.zeros(N)   # под каждой репликой фон опускается ровно настолько, чтобы голос был громче на 10 дБ
+for l in D["lines"]:
+    a, b = int(l["start"] * SR), int(l["end"] * SR); d = 20 * np.log10(np.sqrt((v[a:b] ** 2).mean()) * 1.3 / (np.sqrt((back[:, a:b] ** 2).mean()) + 1e-9)); G = np.minimum(G, np.interp(tt, [l["start"] - .12, l["start"], l["end"], l["end"] + .15], [0, min(0, d - 10.5), min(0, d - 10.5), 0]))
+back = back * 10 ** (G / 20); y = np.tanh((m.vox * 1.3 + back) * 1.1) * .87
 pcm = (np.clip(y.T, -1, 1) * 32767).astype("<i2"); w = wave.open("out/mix.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
 for l in D["lines"]:
     a, b = int(l["start"] * SR), int(l["end"] * SR); d = 20 * np.log10(np.sqrt((v[a:b] ** 2).mean()) * 1.3 / (np.sqrt((back[0][a:b] ** 2).mean()) + 1e-9))
