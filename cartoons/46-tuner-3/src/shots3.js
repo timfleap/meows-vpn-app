@@ -1,0 +1,28 @@
+// Ловушка: Бах с фальшивой нотой, похвала деда. «Вы врёте» — вслух за спиной и без звука в лицо.
+import { H, W, arm, at, back, blink, box, breath, clamp, dark, down, ease, el, glow, grip, jolt, lerp, lg, out, palm, path, push, red, rim, ring, scene, warm } from '../../41-tuner/src/kit.js';
+import { CORD, INK, SKIN, arkady, host } from '../../41-tuner/src/people.js';
+import { board, follow, hand, kx, lacquer } from '../../41-tuner/src/grand.js';
+import { CR, GLOOM } from '../../44-tuner-2/src/shots1.js';
+import { den } from './den.js';
+import { DEN, DUSK, cold, ded, near } from './shots1.js';
+import { LOW } from './shots2.js';
+const play = (g, T, t, { z0 = 1.1, x0 = LOW.x0, bad = () => 0 } = {}) => { // пианино деда сверху: рука Аркадия, фальшивая нота краснеет
+  const [a, b, k] = follow(T, 't'), x = lerp(kx(a, LOW.from, LOW.w, x0), kx(b, LOW.from, LOW.w, x0), k), isB = m => m === 61 || m === 63, black = isB(a) ? 1 - k : isB(b) ? k : 0; g.save(); push(g, z0 + t * .05, 480, 1040); board(g, T, { ...LOW, x0, hot: '#ff3a3a', bad }); warm(g, T, { x: 200, y: 240, amb: '#a88c84', a: .5 }); rim(g, q => at(q, x, 1120 - black * 190 - Math.sin(k * Math.PI) * 20, () => hand(q, SKIN.warm, CORD, { press: down(T, a) * (1 - k), cuff: '#6a8a7a' }), -.04, 1.2), { a: .6 }); g.restore();
+};
+const MUTE = [[0, .05], [.1, .25], [.22, .05], [.32, .1], [.42, .75], [.62, .7], [.72, .1], [.82, .5], [.98, .45], [1.12, 0]], say = t => { const i = MUTE.findLastIndex(q => t >= q[0]); if (i < 0) return 0; const a = MUTE[i], b = MUTE[i + 1]; return b ? lerp(a[1], b[1], (t - a[0]) / (b[0] - a[0])) : 0; }; // губы: «вы врё-те»
+export { say };
+export default {
+  sit(g, { t, T }) { scene(g, T, t, den(9), q => { at(q, 175, 560 + breath(T, 2), () => host(q, { dir: -1, look: [.3, .5], smile: 0, sad: .3 }), 0, .86); at(q, 905, 560 + breath(T), () => ded(q, { look: [-.3, .5], smile: .9 }), 0, .86); }, { light: DEN, z: .05, post: q => { rim(q, p => at(p, 540, 900 + breath(T, 1), () => arkady(p, { dir: 1, look: [lerp(.1, -.6, ease(t, 1.3, 1.6)), .6], smile: .2 * ease(t, 1.5, 1.9), rage: .2 }), 0, 1.6)); lacquer(q, 1330, { frame: 0 }); } }); },
+  toc(g, { t, T }) { play(g, T, t, { x0: -270 }); glow(g, 620, 1000, 700, '#ffd890', .5 * Math.exp(-t * 3)); },
+  toc2(g, { t, T }) { const b = m => m === 63 ? Math.max(down(T, 63), ring(T, 63)) : 0, k = ring(T, 63) * (down(T, 63) > 0 || ring(T, 63) > .01 ? 1 : 0), j = jolt(1 - k > 0 && k > 0 ? (1 - k) * .6 : 0, 26, .4); g.save(); g.translate(j, 0); play(g, T, t, { z0: 1.16, bad: b }); g.restore(); red(g, .4 * k, 400, 1000); },
+  flinch(g, { t, T }) { const j = jolt(t, 30, .5); g.save(); g.translate(j, j * .4); cold(g, T, t, host, { dir: -1, look: [-.3, .3], smile: 0, rage: .5, sad: .7, teeth: t < .55 ? 1 : 0, blink: t < .5, sweat: .4 }, { s: 2.5, x: 590, y: 950, rm: CR, light: GLOOM }); g.restore(); red(g, .3 * Math.exp(-t * 2) + .08, 1000, 800); },
+  askp(g, { t, T, m }) { near(g, T, t, arkady, { dir: 1, look: [.4, .05], smile: .35, mouth: m('t') * .6 }, { s: 2.3, x: 520, y: 930 }); },
+  praise(g, { t, T, m }) { const c = Math.max(0, Math.sin(t * 9)) ** .6 * (t < 1.6); scene(g, T, t, den(11), q => at(q, 540, 800 + breath(T), () => ded(q, { look: [-.05, .05], smile: 1, mouth: m('d') * .85 }), 0, 1.8), { light: DEN, z: .06, post: q => { for (const s of [-1, 1]) rim(q, p => at(p, 540 + s * (62 + c * 130), 1330, () => palm(p, SKIN.warm), s * .25, s * 1.05, 1.05)); } }); },
+  always(g, { t, T, m }) { scene(g, T, t, den(10), q => at(q, 800, 640 + breath(T, 2), () => host(q, { dir: -1, look: [-.5, .2], smile: 0, fear: .8 * ease(t, .4, .8), sad: .7 }), 0, 1.15), { light: DEN, rm: CR, z: .05, post: q => rim(q, p => at(p, 390, 960 + breath(T), () => ded(p, { dir: 1, look: [.15, .05], smile: 1, mouth: m('d') * .8 }), 0, 1.75)) }); },
+  beat(g, { t, T }) { const k = ease(t, .1, .5); near(g, T, t, arkady, { dir: 1, look: [lerp(.4, 0, k), 0], smile: .35 * (1 - k), fear: k, sad: k * .5, sweat: k * .6 }, { s: 3, x: 555, y: 1000, z: .2, light: DUSK }); red(g, .2 * k); },
+  turnb(g, { t, T, m }) { const k = out(t, .1, .6); scene(g, T, t, den(8), q => at(q, 800, 640 + breath(T), () => ded(q, { look: [-.25, .3], smile: 1, blink: blink(T, 1) }), 0, 1.25), { light: DEN, z: .05, post: q => rim(q, p => at(p, lerp(470, 380, k), 1000 + breath(T, 1), () => arkady(p, { dir: k > .4 ? -1 : 1, look: [lerp(.3, -.1, k), .05], rage: .35, sweat: .4, mouth: m('t') * .8, blink: k > .2 && k < .7 }), 0, 1.75)) }); },
+  smile(g, { t, T }) { near(g, T, t, ded, { look: [-.03, .05], smile: 1, blink: t > .8 && t < .92 }, { s: 2.6, x: 575, y: 960, z: .05 }); },
+  turn2(g, { t, T }) { const k = ease(t, .35, .8); near(g, T, t, arkady, { dir: k > .5 ? 1 : -1, look: [lerp(-.1, .1, k), 0], rage: .4, sweat: .6, blink: k > .25 && k < .75 }, { s: 2.6, x: 540, y: 960, z: .1, light: DUSK }); },
+  lips(g, { t, T }) { const u = t - .95, mo = say(u); scene(g, T, t, den(14), q => at(q, 400, 330 + breath(T) * .5, () => arkady(q, { body: 1, dir: 1, mouth: mo, rage: .3 }), 0, 5.6), { light: DUSK, z: .03 }); dark(g, .12 + .18 * ease(t, .6, 1.1), '#0a0614'); const a = ease(u, .05, .3) * (1 - ease(u, 1.25, 1.5)); if (a > 0) { g.save(); g.globalAlpha = a * .5; g.font = '900 88px MB'; g.letterSpacing = '8px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('вы врёте', 544, 1500); g.restore(); } },
+  drop(g, { t, T }) { const k = ease(t, .7, 1.5), r = ease(t, 1.4, 2.2); near(g, T, t, ded, { look: [-.03, lerp(.45, 0, r)], smile: 1 - k, rage: .6 * r, blink: t > .45 && t < .55 }, { s: 2.9, x: 590, y: 980, z: .09, light: DUSK }); dark(g, .3 * r, '#10060c'); red(g, .3 * r, 1000, 700); },
+};

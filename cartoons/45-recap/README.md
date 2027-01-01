@@ -17,4 +17,5 @@
 (cd ../41-tuner && python3 story.py) && (cd ../44-tuner-2 && python3 story.py) && python3 story.py
 python3 audio.py 1 && NODE_PATH=$(npm root -g) node render.cjs 1 && ./encode.sh 1
 ./encode.sh join 1 ../44-tuner-2 false-note-2    # вторая серия с вставкой в начале
+./encode.sh join 2 ../46-tuner-3 false-note-3    # третья серия с вставкой в начале
 ```
