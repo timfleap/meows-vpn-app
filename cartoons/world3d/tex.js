@@ -18,6 +18,9 @@ const MAKE = {
   wood: () => bake(512, (u, v) => { const k = fbm(u * 1, v, 3, 2, 1), g = noise(u, v * .0625 + k * .02, 128, 5) * .6 + noise(u, v * .125, 64, 2) * .4; return gray(.58 + g * .42, g); }),
   snow: () => bake(1024, (u, v) => { const a = fbm(u, v, 5, 5, 2), b = fbm(u, v, 60, 2, 9); return tint([.97, .98, 1], .86 + a * .16, a * .75 + b * .25); }),
   hull: () => bake(1024, (u, v) => { const X = u * 6, Y = v * 6, h = hash(Math.floor(X) * 3.7 + Math.floor(Y) * 9.1), sx = h > .5 ? X * 2 : X, sy = h > .75 ? Y * 2 : Y, fx = sx % 1, fy = sy % 1, e = Math.min(fx, 1 - fx, fy, 1 - fy), k = sat((e - .02) * 30), q = hash(Math.floor(sx) * 1.9 + Math.floor(sy) * 4.3), g = .74 + q * .2 + fbm(u, v, 12, 3, 3) * .1, riv = Math.hypot(Math.min(fx, 1 - fx) - .09, Math.min(fy, 1 - fy) - .09) < .022 ? .25 : 0; return gray(g * lerp(.45, 1, k) - riv * .6, k * .6 + q * .3 + riv * .5); }),
+  dots: () => bake(512, (u, v) => { const X = u * 6, Y = v * 6, o = Math.floor(Y) % 2 * .5, d = Math.hypot(((X + o) % 1) - .5, (Y % 1) - .5), k = sat((.17 - d) * 22), g = .85 + fbm(u, v, 6, 3, 1) * .3; return [lerp(.3, .97, k) * g, lerp(.5, .96, k) * g, lerp(.86, .94, k) * g, fbm(u, v, 6, 3, 5)]; }),
+  crust: () => bake(512, (u, v) => { const a = fbm(u, v, 5, 4, 2), b = fbm(u, v, 40, 2, 8), fl = sat((fbm(u, v, 9, 3, 15) - .6) * 7); return [sat(.66 + a * .5 + fl * .2), sat(.5 + a * .55 + fl * .35), sat(.38 + a * .5 + fl * .5), a * .5 + b * .5]; }),
+  crumb: () => bake(512, (u, v) => { const a = noise(u, v, 26, 3) * .6 + noise(u, v, 60, 6) * .4, h = sat((a - .3) * 3.2), g = .62 + h * .38; return [g, g * .985, g * .95, h]; }),
   quilt: () => bake(512, (u, v) => { const f = Math.abs(Math.sin(v * Math.PI * 7 + Math.sin(u * 6.283) * .5)), a = fbm(u, v, 6, 4, 3); return gray(.84 + f * .1 + a * .1, f * .7 + a * .5); })
 };
 const done = {}; export const tex = k => done[k] ??= MAKE[k]();

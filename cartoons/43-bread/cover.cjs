@@ -1,0 +1,7 @@
+// node cover.cjs кадр.jpg — обложка out/cover.jpg: кадр и название
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), F = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(__dirname, '../04-zero-gravity/node_modules/@fontsource/montserrat/files', f)).toString('base64');
+(async () => {
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }), img = 'data:image/jpeg;base64,' + fs.readFileSync(process.argv[2]).toString('base64');
+  await p.setContent(`<style>@font-face{font-family:M;font-weight:900;src:url(${F('montserrat-cyrillic-900-normal.woff2')})}@font-face{font-family:L;font-weight:900;src:url(${F('montserrat-latin-900-normal.woff2')})}body{margin:0;width:1080px;height:1920px;background:url(${img}) center/cover;font:900 100px M,L;text-align:center;color:#fff}div{position:absolute;left:0;right:0;paint-order:stroke;-webkit-text-stroke:26px #140c1c;line-height:1}</style><body><div style="top:1300px;font-size:168px">КУСОК</div><div style="top:1465px;font-size:168px;color:#ffd23f">ХЛЕБА</div><div style="top:1665px;font-size:54px;-webkit-text-stroke-width:16px">Зачем она подняла его с пола?</div>`);
+  await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); await p.screenshot({ path: path.join(__dirname, 'out/cover.jpg'), type: 'jpeg', quality: 92 }); await b.close();
+})();
