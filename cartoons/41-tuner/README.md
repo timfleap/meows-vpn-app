@@ -11,6 +11,8 @@
 | `src/people.js`, `room.js`, `grand.js`, `notes.js` | герои, дом, рояль, ноты и плитки с буквами |
 | `src/shots1–4.js`, `cover.js`, `main.js` | планы, обложка, проигрыватель |
 
+Эти модули берёт и серия 2 (`../44-tuner-2/`). Ноты серии каждая передаёт сама: `useNotes(timing.notes)` в `main.js`.
+
 **Рояль:** Salamander Grand Piano, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Лицензия просит указать автора: строку «Piano samples: Salamander Grand Piano by Alexander Holm (CC BY 3.0)» добавить в описание ролика. Сами записи в git не лежат.
 
 Сборка:

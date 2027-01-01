@@ -2,12 +2,12 @@
 import { W, H, TAU, clamp, lerp, rng } from '../../04-zero-gravity/src/kit.js';
 const C = {}, cv = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 export const layer = (n, w = W, h = H) => C[n + w] ??= cv(w, h);
-// Рисует fn на отдельном слое и добавляет светящуюся кромку со стороны (dx, dy): фигура отделяется от тёмного фона
+// Рисует fn на отдельном слое и добавляет светящуюся кромку со стороны (dx, dy): фигура отделяется от тёмного фона. У границы кадра кромки нет
 export function lit(g, fn, { rim = '#a9c8ff', dx = -7, dy = -5, a = .9, soft = .4, shade } = {}) {
   const A = layer('litA'), B = layer('litB'), a1 = A.getContext('2d'), b = B.getContext('2d'); a1.setTransform(1, 0, 0, 1, 0, 0); a1.globalCompositeOperation = 'source-over'; a1.globalAlpha = 1; a1.clearRect(0, 0, W, H); a1.setTransform(g.getTransform()); a1.save(); fn(a1); a1.restore(); a1.setTransform(1, 0, 0, 1, 0, 0);
   if (shade) { a1.globalCompositeOperation = 'source-atop'; a1.fillStyle = shade; a1.fillRect(0, 0, W, H); a1.globalCompositeOperation = 'source-over'; }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(A, 0, 0);
-  for (const [k, q] of [[1, a], [3.4, a * soft]]) { b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, W, H); b.drawImage(A, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = rim; b.fillRect(0, 0, W, H); b.globalCompositeOperation = 'destination-out'; b.drawImage(A, -dx * k, -dy * k); g.globalAlpha = q; g.globalCompositeOperation = 'screen'; g.drawImage(B, 0, 0); }
+  for (const [k, q] of [[1, a], [3.4, a * soft]]) { b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, W, H); b.drawImage(A, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = rim; b.fillRect(0, 0, W, H); b.globalCompositeOperation = 'destination-out'; b.drawImage(A, -dx * k, -dy * k); b.clearRect(dx < 0 ? 0 : W - dx * k, 0, Math.abs(dx * k), H); b.clearRect(0, dy < 0 ? 0 : H - dy * k, W, Math.abs(dy * k)); g.globalAlpha = q; g.globalCompositeOperation = 'screen'; g.drawImage(B, 0, 0); }
   g.restore();
 }
 function cloud() { // бесшовный шум 512
